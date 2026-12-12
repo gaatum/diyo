@@ -138,11 +138,19 @@ in person" and names the desk to ask.
 
 ## How well does it read photos?
 
-See [`eval/RESULTS.md`](eval/RESULTS.md). On 120 invented rows rendered to
-look like phone photos of lists on walls, the vision model read 100% of names exactly; on 48 rows
-in very poor photos, 94% of names but only 71% of ages. The free offline OCR
-engine (Tesseract) read 34% and 0%. Read the limits of that test before
-quoting it.
+On real handwriting from public research datasets, the vision model read
+about half the words on 44 handwritten Nepali lines (character error about
+30%), 58% of Hindi words, 78% of Tamil words and 88% of English names
+exactly. It cannot read handwritten Tibetan, so Tibetan lists are typed in by
+a person. Tesseract, the free offline engine, read almost none of them. These
+were read outside the app, mostly on clean single words, so real wall lists
+will be harder. Every row is still checked by a volunteer. Full table and
+caveats: [docs/LIMITATIONS.md](docs/LIMITATIONS.md#reading-photos-ocr).
+
+On invented lists rendered as wall photos with handwriting fonts, the model
+read 100% of names on 120 rows and 94% on 48 very poor rows
+([`eval/RESULTS.md`](eval/RESULTS.md)). Those font-based numbers are far
+kinder than real handwriting.
 
 Matching: on 91 made-up family searches for listed people, the right person
 ranked first 89 times (`python eval/match_eval.py`). Namesakes are common, so
@@ -185,8 +193,11 @@ needed). Reading test: `eval/score.py`, `eval/run_vision.py`. Matching test:
   humanitarian partner (for example the Nepal Red Cross, under ICRC Restoring
   Family Links rules), consent and deletion rules, and people on the ground.
   We do not have that partner.
-* **Handwriting is untested on real handwriting.** Our test used handwriting
-  fonts. Ages are the weakest field in poor photos.
+* **Real handwriting is read imperfectly.** About half the words on real
+  handwritten Nepali lines were right, and the model sometimes swaps or
+  invents a name. A volunteer must check every row. Tibetan is not read at
+  all, Telugu handwriting is untested, and no real handwritten name list has
+  been tested. Ages are the weakest field in poor photos.
 * **The privacy gate raises the bar; it is not a lock.** Someone who already
   knows a family's home village can pass it. Rate limits are per IP and in
   memory.
