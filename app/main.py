@@ -19,6 +19,8 @@ VOLUNTEER_CODE = os.environ.get("VOLUNTEER_CODE", "demo")
 DEMO_MODE = os.environ.get("DEMO_MODE", "1") == "1"
 LIST_TYPES = {"injured", "rescued", "sheltered", "missing", "dead", "unidentified"}
 MAX_PHOTO_BYTES = 15 * 1024 * 1024
+Image.MAX_IMAGE_PIXELS = 60_000_000  # refuse huge images instead of running out of memory
+SAMPLES = os.path.join(ROOT, "seed", "img")
 
 app = FastAPI(title="Diyo", docs_url=None, redoc_url=None)
 
@@ -106,13 +108,15 @@ def clean_query(body):
 # ---------- volunteer ----------
 
 @app.post("/api/scan")
-async def scan(photo: UploadFile = File(...), site: str = Form(...), list_type: str = Form(...),
-               photo_date: str = Form(""), hint_script: str = Form(""),
-               x_volunteer_code: str = Header(None)):
+def scan(photo: UploadFile = File(...), site: str = Form(...), list_type: str = Form(...),
+         photo_date: str = Form(""), hint_script: str = Form(""),
+         x_volunteer_code: str = Header(None)):
+    # A plain (not async) route: FastAPI runs it off the event loop, so a slow
+    # read never blocks other requests or the health check.
     require_volunteer(x_volunteer_code)
     if list_type not in LIST_TYPES:
         raise HTTPException(400, "Unknown list type")
-    data = await photo.read()
+    data = photo.file.read(MAX_PHOTO_BYTES + 1)
     if not data or len(data) > MAX_PHOTO_BYTES:
         raise HTTPException(400, "Photo missing or larger than 15 MB")
     try:
@@ -122,14 +126,40 @@ async def scan(photo: UploadFile = File(...), site: str = Form(...), list_type: 
     try:
         result = extract.extract_rows(data, hint_script or None)
     except extract.ExtractError as e:
-        raise HTTPException(502, str(e))
+        raise HTTPException(422, str(e))
+    except Exception:  # noqa: BLE001
+        raise HTTPException(422, "This photo could not be read. Try another photo or enter the rows by hand.")
     up = os.path.join(db.DATA_DIR, "uploads")
     os.makedirs(up, exist_ok=True)
+    try:
+        img = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+    except Exception:  # noqa: BLE001
+        raise HTTPException(422, "That file could not be read as a photo. Try taking the picture again.")
     pid = db.create_posting(site.strip()[:200], list_type, photo_date[:10], None, result)
     path = os.path.join(up, f"{pid}.jpg")
-    ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB").save(path, "JPEG", quality=90)
+    img.save(path, "JPEG", quality=90)
     db.execute("UPDATE postings SET photo_path=? WHERE id=?", (path, pid))
     return {"posting_id": pid, "extraction": result, "photo_url": f"/api/postings/{pid}/photo"}
+
+
+@app.get("/api/samples")
+def samples():
+    """Sample list photos a visitor can scan in the public demo (not yet published)."""
+    if not DEMO_MODE:
+        return {"samples": []}
+    try:
+        from . import seed
+        posts = seed.load_postings()
+    except Exception:  # noqa: BLE001
+        return {"samples": []}
+    out = []
+    for p in posts:
+        if p.get("publish"):
+            continue
+        name = os.path.basename(p["file"])
+        out.append({"id": p.get("list_id") or name, "file": f"/samples/{name}", "site": p["site"],
+                    "list_type": p["list_type"], "photo_date": p.get("photo_date") or ""})
+    return {"samples": out}
 
 
 @app.get("/api/postings/{pid}/photo")
@@ -236,5 +266,7 @@ def health():
     return {"ok": True, "vision": bool(os.environ.get("ANTHROPIC_API_KEY")), "demo": DEMO_MODE}
 
 
+if DEMO_MODE and os.path.isdir(SAMPLES):
+    app.mount("/samples", StaticFiles(directory=SAMPLES), name="samples")
 if os.path.isdir(STATIC):
     app.mount("/", StaticFiles(directory=STATIC, html=True), name="static")

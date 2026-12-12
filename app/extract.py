@@ -21,7 +21,12 @@ MAX_EDGE = 2576
 MAX_TOKENS_VISUAL = 4784
 DEFAULT_MODEL = "claude-opus-5-5"
 
-LANGS = {"deva": "nep+eng", "tam": "tam+eng", "tel": "tel+eng", "latn": "eng"}
+LANGS = {"deva": "nep+eng", "tam": "tam+eng", "tel": "tel+eng", "latn": "eng",
+         "devanagari": "nep+eng", "tamil": "tam+eng", "telugu": "tel+eng", "latin": "eng"}
+TESSERACT_TIMEOUT = 25
+TESSERACT_MAX_EDGE = 1600
+DEMO_NO_READER = ("This public demo has no photo-reading service, so it can only read the sample "
+                  "lists. Tap \"Use a sample list\" above, or try L04 or L05 from the repo's seed/img folder.")
 FIELDS = ["row_no", "name", "age", "sex", "place", "note"]
 
 PROMPT = (
@@ -216,15 +221,28 @@ def _tesseract(image_bytes, im, hint_script, extra_warning=None):
             "No reading service is set up: there is no ANTHROPIC_API_KEY and Tesseract is not installed. "
             "Enter the rows by hand, or ask the site admin to set a key.")
     lang = LANGS.get((hint_script or "").lower(), "nep+eng")
+    # Shrink large photos and keep Tesseract to one CPU core with a short timeout,
+    # so one upload cannot tie up a small server.
+    scale = min(1.0, TESSERACT_MAX_EDGE / max(im.width, im.height, 1))
+    small = im.convert("RGB")
+    if scale < 1.0:
+        small = small.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))))
+    env = dict(os.environ, OMP_THREAD_LIMIT="1")
+
+    def run(lng):
+        return subprocess.run(["tesseract", path, "-", "-l", lng, "--psm", "4", "tsv"],
+                              capture_output=True, text=True, timeout=TESSERACT_TIMEOUT, env=env)
+
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "in.png")
-        im.convert("RGB").save(path)
-        r = subprocess.run(["tesseract", path, "-", "-l", lang, "--psm", "4", "tsv"],
-                           capture_output=True, text=True, timeout=120)
-        if r.returncode != 0 and lang != "eng":
-            warnings.append(f"Language data for {lang} missing; used English only.")
-            r = subprocess.run(["tesseract", path, "-", "-l", "eng", "--psm", "4", "tsv"],
-                               capture_output=True, text=True, timeout=120)
+        small.save(path)
+        try:
+            r = run(lang)
+            if r.returncode != 0 and lang != "eng":
+                warnings.append(f"Language data for {lang} missing; used English only.")
+                r = run("eng")
+        except subprocess.TimeoutExpired as e:
+            raise ExtractError("Reading this photo took too long. Enter the rows by hand.") from e
         if r.returncode != 0:
             raise ExtractError("Tesseract could not read this photo. Enter the rows by hand.")
     lines = {}
@@ -234,8 +252,8 @@ def _tesseract(image_bytes, im, hint_script, extra_warning=None):
         if t.get("level") != "5" or not txt:
             continue
         key = (t["block_num"], t["par_num"], t["line_num"])
-        x0, y0 = int(t["left"]), int(t["top"])
-        x1, y1 = x0 + int(t["width"]), y0 + int(t["height"])
+        x0, y0 = int(int(t["left"]) / scale), int(int(t["top"]) / scale)
+        x1, y1 = x0 + int(int(t["width"]) / scale), y0 + int(int(t["height"]) / scale)
         L = lines.setdefault(key, {"words": [], "box": [x0, y0, x1, y1]})
         L["words"].append(txt)
         b = L["box"]
@@ -258,6 +276,10 @@ def extract_rows(image_bytes: bytes, hint_script: str | None = None) -> dict:
     cached = _cache_lookup(image_bytes)
     if cached is not None:
         return cached
+    if not os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("DEMO_MODE", "1") == "1":
+        # Public demo without a key: do not run the slow offline reader on a shared,
+        # small server. Only the sample lists (served from the cache above) work.
+        raise ExtractError(DEMO_NO_READER)
     im = _open(image_bytes)
     if os.environ.get("ANTHROPIC_API_KEY"):
         try:

@@ -19,6 +19,22 @@ SAMPLE = next((ROOT / "eval" / "samples" / "normal" / "img").glob("*.jpg"))
 @pytest.fixture(autouse=True)
 def no_key(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("DEMO_MODE", "0")
+
+
+def test_demo_without_key_reads_only_samples(monkeypatch):
+    monkeypatch.setenv("DEMO_MODE", "1")
+    monkeypatch.setattr(extract, "SEED_FILE", Path("/nonexistent"))
+    called = []
+    monkeypatch.setattr(extract, "_tesseract", lambda *a, **k: called.append(1))
+    with pytest.raises(ExtractError) as e:
+        extract_rows(SAMPLE.read_bytes())
+    assert "sample" in str(e.value) and not called
+
+
+def test_hint_script_names_from_the_form():
+    for v in ("devanagari", "tamil", "telugu", "latin"):
+        assert v in extract.LANGS
 
 
 def test_cache_hit(tmp_path, monkeypatch):
