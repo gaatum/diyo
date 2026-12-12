@@ -33,8 +33,9 @@ watching.
 In Nepal the headlines have moved on. On 2 Dec 2026 the government declared
 3,915 missing people dead ([Annapurna Express][ae], [Malay Mail][mm]), while
 5,285 people had been officially reported missing in October and only 112
-bodies had been formally identified; about 1,370 people are neither declared
-dead nor reported found, with no public accounting ([Nepalnews][nn]). 288-290
+bodies had been formally identified. By our count from those public figures,
+about 1,370 people are neither declared dead nor reported found, and we found
+no public accounting for them ([Nepalnews][nn]). 288-290
 Indian nationals were also reported missing ([The Wire][wire]), which is why
 the demo includes Tamil and Telugu lists. Families who are still searching, or who want to contest a
 declaration, now have no volunteers, no news crews and lists that are
