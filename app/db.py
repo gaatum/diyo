@@ -46,6 +46,10 @@ CREATE TABLE IF NOT EXISTS matches (
   reveal_key TEXT, seen INTEGER NOT NULL DEFAULT 0, created_at REAL,
   UNIQUE(record_id, watch_id)
 );
+CREATE TABLE IF NOT EXISTS wrong_answers (
+  record_id INTEGER NOT NULL REFERENCES records(id), at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS wrong_answers_record ON wrong_answers(record_id, at);
 """
 
 

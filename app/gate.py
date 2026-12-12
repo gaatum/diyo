@@ -7,11 +7,13 @@ never revealed here; the family is sent to a protection desk instead.
 """
 import json
 import secrets
+import time
 from datetime import date
 
 from . import db, match
 
 MAX_TRIES = 3
+LOCK_SECONDS = 3600  # wrong answers count per listed person, across all searches, for this long
 MINOR_AGE = 18
 
 LIST_KIND = {
@@ -78,8 +80,29 @@ def kind(row):
 
 
 def is_minor(rec):
+    """A child on the list, or a child being searched for. Either way, never revealed here.
+
+    Lists often leave the age blank, so the age the searcher typed counts too."""
     age = match.parse_age(rec["r_age"])
-    return age is not None and age < MINOR_AGE
+    if age is not None and age < MINOR_AGE:
+        return True
+    if "query_json" in rec.keys():
+        try:
+            typed = match.parse_age(str(json.loads(rec["query_json"] or "{}").get("age") or ""))
+        except (TypeError, ValueError):
+            typed = None
+        if typed is not None and typed < MINOR_AGE:
+            return True
+    return False
+
+
+def wrong_tries(row):
+    """Wrong answers about this listed person in the last hour, from any search.
+
+    Counting per person, not per match, stops a fresh search from resetting the count."""
+    since = time.time() - LOCK_SECONDS
+    r = db.q1("SELECT COUNT(*) AS n FROM wrong_answers WHERE record_id=? AND at>?", (row["record_id"], since))
+    return max(r["n"] if r else 0, row["tries"])
 
 
 def ref_code(mid):
@@ -100,7 +123,7 @@ def public_view(row):
         "minor": minor,
         "check_question": None if (minor or desk) else (QUESTIONS[field] if field else None),
         "list_kind": kind(row),
-        "locked": row["tries"] >= MAX_TRIES,
+        "locked": wrong_tries(row) >= MAX_TRIES,
     }
     if minor:
         view["protection"] = (
@@ -143,12 +166,14 @@ def check(mid, answer):
         return 404, {"error": "unknown match"}
     if is_minor(row) or needs_desk(row):
         return 200, {"ok": False, "minor": True, "protection": public_view(row)["protection"]}
-    if row["tries"] >= MAX_TRIES:
+    tries = wrong_tries(row)
+    if tries >= MAX_TRIES:
         return 200, {"ok": False, "tries_left": 0, "locked": True}
     field = check_field(json.loads(row["query_json"]), row)
     if not answer_ok(field, answer, row):
         db.execute("UPDATE matches SET tries = tries + 1 WHERE id=?", (mid,))
-        left = MAX_TRIES - row["tries"] - 1
+        db.execute("INSERT INTO wrong_answers(record_id, at) VALUES (?,?)", (row["record_id"], time.time()))
+        left = MAX_TRIES - tries - 1
         return 200, {"ok": False, "tries_left": left, "locked": left <= 0}
     key = row["reveal_key"] or secrets.token_urlsafe(12)
     db.execute("UPDATE matches SET reveal_key=?, seen=1 WHERE id=?", (key, mid))

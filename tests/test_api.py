@@ -105,3 +105,55 @@ def test_wrong_person_not_strong(client):
     publish(client)
     m = client.post("/api/search", json={"name": "Ram Tamang", "place": "Rasuwa"}).json()["matches"]
     assert all(x["band"] != "strong" for x in m)
+
+
+BLANK_AGE = [
+    {"row_no": "1", "name": "श्रीनिभास वेमुला", "age": "", "sex": "पु", "place": "हैदराबाद, तेलंगाना", "box": [10, 100, 900, 140], "checked": True},
+]
+
+
+def test_child_searched_for_is_never_revealed_when_list_has_no_age(client):
+    publish(client, BLANK_AGE)
+    m = client.post("/api/search", json={"name": "Shrinivas Vemula", "age": "12", "sex": "M"}).json()["matches"]
+    assert m, "the row should still be found"
+    for x in m:
+        assert x["minor"] is True and x["check_question"] is None
+        r = client.post(f"/api/match/{x['match_id']}/check", json={"answer": "Hyderabad, Telangana"}).json()
+        assert r["ok"] is False and r["minor"] is True and "reveal" not in r
+
+
+def test_child_crop_refused_even_with_a_key(client):
+    publish(client, BLANK_AGE)
+    mid = client.post("/api/search", json={"name": "Shrinivas Vemula", "age": "12", "sex": "M"}).json()["matches"][0]["match_id"]
+    db.execute("UPDATE matches SET reveal_key='k' WHERE id=?", (mid,))
+    assert client.get(f"/api/match/{mid}/crop?k=k").status_code == 403
+
+
+def test_adult_search_on_blank_age_row_still_asks_a_question(client):
+    publish(client, BLANK_AGE)
+    m = client.post("/api/search", json={"name": "Shrinivas Vemula", "age": "40", "sex": "M"}).json()["matches"][0]
+    assert m["minor"] is False and m["check_question"]
+
+
+def test_lock_survives_a_new_search(client):
+    publish(client)
+    q = {"name": "Meena Adhikari", "age": "28"}
+    mid = client.post("/api/search", json=q).json()["matches"][0]["match_id"]
+    for _ in range(3):
+        client.post(f"/api/match/{mid}/check", json={"answer": "Biratnagar"})
+    again = client.post("/api/search", json=q).json()["matches"][0]
+    assert again["match_id"] != mid and again["locked"] is True
+    r = client.post(f"/api/match/{again['match_id']}/check", json={"answer": "Pokhara"}).json()
+    assert r["ok"] is False and r["locked"] is True
+
+
+def test_scan_in_demo_mode_without_key_refuses_unknown_photo(client, monkeypatch):
+    import io as _io
+    monkeypatch.setenv("DEMO_MODE", "1")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    buf = _io.BytesIO()
+    Image.new("RGB", (300, 200), "white").save(buf, "JPEG")
+    r = client.post("/api/scan", headers=V, files={"photo": ("x.jpg", buf.getvalue(), "image/jpeg")},
+                    data={"site": "Somewhere", "list_type": "injured"})
+    assert r.status_code == 422 and "sample" in r.json()["detail"]
+    assert client.get("/api/stats").status_code == 200
