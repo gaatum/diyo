@@ -15,12 +15,71 @@ Read this before quoting any number from Diyo.
   the two sample lists (L04 and L05) shows a reading stored with the made-up
   data, and any other photo gets a clear message instead of being read. The
   real reading path (vision model, then a person checks every row) is in
-  `app/extract.py`; it was tested separately, with the caveats below, and it
-  runs only when an API key is set.
+  `app/extract.py`; it runs only when an API key is set. The reading tests
+  below were run outside the app, with the caveats given there.
 
 ## Reading photos (OCR)
 
-Full results and method: [`eval/RESULTS.md`](../eval/RESULTS.md).
+We ran two kinds of reading test. Neither went through the app's own API
+call (see caveat 1), so treat every number here as an estimate of what the
+app would do, not a measurement of it.
+
+### Real handwriting on public datasets
+
+We scored real handwritten images from public, labelled research datasets
+against each dataset's own labels. Each sample was drawn at random with a
+fixed seed, and the readings were written down before the labels were
+opened. The images are not in this repository: several datasets state no
+license and some are for research use only.
+
+| Script | What was read | n | Read exactly | Within 1 character | Character error | Tesseract: exact / character error |
+|---|---|---|---|---|---|---|
+| Nepali (Devanagari) | handwritten lines, phone photos of notebooks and forms | 44 lines | 14% of lines, 47% of words | 20% of lines | about 30% | 0% / 84% |
+| Hindi (Devanagari) | handwritten words (IIIT-INDIC-HW-WORDS) | 40 | 58% | 80% | 13% | 2% / 82% |
+| Tamil | handwritten words (IIIT-INDIC-HW-WORDS) | 40 | 78% | 88% | 7% | 5% / 70% |
+| English | handwritten names in capitals on paper forms | 40 | 88% | 98% | 2% | 18% / 69% |
+| English | handwritten words (IAM) | 32 | 88% | 100% | 3% | 16% / 74% |
+| Chinese | handwritten sentence lines (CASIA-HWDB2) | 40 lines | 48% | 68% | 8% | 0% / 84% |
+| Chinese | three random handwritten characters, as a stand-in for names (CASIA-HWDB1.0) | 40 | 40% | 82% | 28% | 0% / 98% |
+| Telugu | **printed** book lines, not handwriting | 40 lines | 68% | 85% | 2% | 35% / 5% |
+| Tibetan | handwritten cursive lines | 42 lines | 0% | 0% | 97% | 0% / 94% |
+| Telugu | handwritten words | 6 | too few to quote | | | |
+
+What this means for Diyo:
+
+* **Nepali, the language that matters most here, is the hardest of the
+  scripts that work.** About half the words on real Nepali handwriting were
+  read correctly. The Nepali dataset's own labels are often wrong, so the
+  true figure is probably somewhat better, but we did not re-label it
+  ourselves. Details: [`eval/RESULTS.md`](../eval/RESULTS.md).
+* **Stricter reading instructions did not make Nepali more accurate.** On 22
+  held-out lines the character error went from 21% to 33%. What they did
+  change is that wrong words are now mostly marked unclear: 3 of 37 unmarked
+  words were wrong, against 22 of 62 before, and 17 of the 22 words marked
+  unclear were indeed wrong. Those instructions are in `app/extract.py`.
+* **The model can swap or invent names.** It turned an unusual spelling into
+  a more common word, read one capital as a similar one (JADE as SADE), wrote
+  the Sherpa name Sonam and the name Gopal where neither was on the page, and
+  on Chinese once wrote 某 ("so-and-so") for a name it could not read and
+  added a name that was not there. This is why a volunteer checks every row
+  against its crop of the photo, why fields marked unclear are highlighted,
+  and why matching allows a one-character difference.
+* **Diyo does not read Tibetan.** The model produced fluent-looking Tibetan
+  that was almost entirely made up, which a non-reader could not spot. A
+  Tibetan list must be typed in by a person who reads Tibetan. The app does
+  not yet detect Tibetan on its own, so the volunteer has to know this.
+* **Telugu handwriting is untested.** The public Telugu handwriting sets were
+  hosted where we could not download them; 6 words is an anecdote, not a
+  result.
+* **Bikram Sambat dates and digits are unreliable** (2079 read for 2063).
+  The app marks impossible ages and years as unclear, but a plausible wrong
+  digit still gets through.
+
+### Made-up wall photos
+
+Full results and method: [`eval/RESULTS.md`](../eval/RESULTS.md). These are
+invented lists rendered to look like phone photos of wall lists, with
+handwriting fonts.
 
 | Engine | Test set | Rows | Names read exactly | Ages right |
 |---|---|---|---|---|
@@ -29,23 +88,35 @@ Full results and method: [`eval/RESULTS.md`](../eval/RESULTS.md).
 | Tesseract 5 (offline) | ordinary wall photos | 120 | 34% | n/a |
 | Tesseract 5 (offline) | very poor photos | 48 | 0% | n/a |
 
-Caveats:
+These numbers are far higher than the real-handwriting ones above. Quote the
+real-handwriting numbers, not these.
 
-1. **The "handwriting" is a handwriting font**, not real handwriting. Real
-   handwritten lists will be harder. We have not tested lists written by hand.
-2. **The vision numbers did not go through the app's own API call.** We had no
-   API key during the test, so the same model family read each image directly,
-   without the answer key, and the readings were scored with `eval/score.py`.
-   The name lists the generator draws from were prepared with the same model
-   family, which may make the names easier for it to read. With a key,
-   `eval/run_vision.py` scores the app's own pipeline; we have not run it yet.
-3. **168 rows is small**, and the lists are tidy tables. Real wall lists have
-   crossed-out rows, margin notes, overlapping sheets and glare.
-4. **Ages are the weakest field** in poor photos (digits such as १/९ and ३/५
+### Caveats for both tests
+
+1. **Not the app pipeline.** We had no API key during testing, so the same
+   model family the app uses read each image directly, without the answer
+   key, rather than through `app/extract.py`, its prompt and its parsing. With
+   a key, `eval/run_vision.py` scores the app's own pipeline; we have not run
+   it yet.
+2. **Clean words are easier than wall photos.** Most public samples are neat,
+   cropped single words or lines. Real wall lists add tilt, glare, columns,
+   crossed-out rows, overlapping sheets and the risk of putting a value in the
+   wrong row. Only the Nepali set comes close to a phone photo of paper.
+3. **Dictionary words are easier than names.** Most public samples are
+   ordinary words, where the model can lean on its knowledge of the language.
+   Names, especially rare ones, get no such help.
+4. **Small samples.** 40 items gives roughly plus or minus 15 percentage
+   points on an exact-match rate.
+5. **Noisy labels.** Some dataset labels are wrong (clearly so for Nepali,
+   and probably for two of the English names). We did not correct them, so they count
+   against the model.
+6. **No name lists.** We found no public, labelled set of handwritten Nepali
+   name lists (name, age, village in rows), which is what Diyo reads.
+7. **Ages are the weakest field** in poor photos (digits such as १/९ and ३/५
    blur together). The matcher therefore treats age as a loose hint.
-5. **Without an API key, new photos are not read well, or at all.** In demo
+8. **Without an API key, new photos are not read well, or at all.** In demo
    mode (the default) they are refused; with `DEMO_MODE=0` they fall back to
-   Tesseract, which scored far lower (table above). Disaster areas often have
+   Tesseract, which scored far lower on every test. Disaster areas often have
    neither internet nor a key; offline capture with later reading is not
    built.
 
@@ -113,4 +184,5 @@ by a native speaker.
 
 SMS or email alerts (alerts appear only on the family's private page), face
 matching, user accounts, translated interface (English only), PFIF export,
-offline capture, real handwriting, and real deployment.
+offline capture, reading Tibetan, and real deployment. It has not been tested
+on real handwritten name lists, only on the public handwriting samples above.
