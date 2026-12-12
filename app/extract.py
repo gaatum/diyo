@@ -26,7 +26,7 @@ LANGS = {"deva": "nep+eng", "tam": "tam+eng", "tel": "tel+eng", "latn": "eng",
 TESSERACT_TIMEOUT = 25
 TESSERACT_MAX_EDGE = 1600
 DEMO_NO_READER = ("This public demo has no photo-reading service, so it can only read the sample "
-                  "lists. Tap \"Use a sample list\" above, or try L04 or L05 from the repo's seed/img folder.")
+                  "lists. Tap a \"Use sample list\" button above, or try L04 or L05 from the repo's seed/img folder.")
 FIELDS = ["row_no", "name", "age", "sex", "place", "note"]
 
 PROMPT = (
