@@ -1,0 +1,107 @@
+import json
+import os
+
+import pytest
+from PIL import Image
+
+os.environ["DEMO_MODE"] = "0"
+os.environ["DB_PATH"] = ":memory:"
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app import db, main  # noqa: E402
+
+V = {"X-Volunteer-Code": "demo"}
+
+ROWS = [
+    {"row_no": "1", "name": "मीना अधिकारी", "age": "२७", "sex": "म", "place": "कास्की, पोखरा-१२", "box": [10, 100, 900, 140], "checked": True},
+    {"row_no": "2", "name": "राम थापा", "age": "४०", "sex": "पु", "place": "रसुवा, कालिका-५", "box": [10, 150, 900, 190], "checked": True},
+    {"row_no": "3", "name": "निमा घले", "age": "१२", "sex": "म", "place": "रसुवा, उत्तरगया-२", "box": [10, 200, 900, 240], "checked": True},
+]
+
+
+@pytest.fixture()
+def client(tmp_path):
+    db.init(":memory:")
+    photo = tmp_path / "p.jpg"
+    Image.new("RGB", (1000, 400), "white").save(photo)
+    c = TestClient(main.app)
+    pid = db.create_posting("Teaching Hospital, Maharajgunj", "injured", "2026-08-29", str(photo), {"rows": ROWS})
+    c.pid = pid
+    return c
+
+
+def publish(c, rows=ROWS):
+    return c.post(f"/api/postings/{c.pid}/publish", json={"rows": rows}, headers=V)
+
+
+def test_publish_refuses_unchecked(client):
+    rows = [dict(r) for r in ROWS]
+    rows[1]["checked"] = False
+    r = publish(client, rows)
+    assert r.status_code == 400
+    assert publish(client).status_code == 200
+
+
+def test_publish_needs_code(client):
+    r = client.post(f"/api/postings/{client.pid}/publish", json={"rows": ROWS})
+    assert r.status_code == 401
+
+
+def test_search_needs_two_fields(client):
+    publish(client)
+    assert client.post("/api/search", json={"name": "Meena"}).status_code == 400
+
+
+def test_search_leaks_nothing_before_check(client):
+    publish(client)
+    r = client.post("/api/search", json={"name": "Meena Adhikari", "age": "28"})
+    assert r.status_code == 200
+    m = r.json()["matches"]
+    assert len(m) == 1
+    blob = json.dumps(r.json(), ensure_ascii=False)
+    for secret in ("Teaching", "मीना", "Pokhara", "पोखरा", "photo", "crop"):
+        assert secret not in blob
+    assert m[0]["check_question"].startswith("What is their home")
+
+
+def test_gate_reveal_and_crop(client):
+    publish(client)
+    mid = client.post("/api/search", json={"name": "Meena Adhikari", "age": "28"}).json()["matches"][0]["match_id"]
+    assert client.get(f"/api/match/{mid}/crop").status_code == 403
+    r = client.post(f"/api/match/{mid}/check", json={"answer": "Pokhara"}).json()
+    assert r["ok"] is True
+    assert r["reveal"]["site"].startswith("Teaching")
+    assert client.get(r["reveal"]["crop_url"]).status_code == 200
+
+
+def test_gate_locks_after_three(client):
+    publish(client)
+    mid = client.post("/api/search", json={"name": "Meena Adhikari", "age": "28"}).json()["matches"][0]["match_id"]
+    for _ in range(3):
+        assert client.post(f"/api/match/{mid}/check", json={"answer": "Biratnagar"}).json()["ok"] is False
+    r = client.post(f"/api/match/{mid}/check", json={"answer": "Pokhara"}).json()
+    assert r["ok"] is False and r.get("locked")
+
+
+def test_minor_never_revealed(client):
+    publish(client)
+    m = client.post("/api/search", json={"name": "Nima Ghale", "sex": "F"}).json()["matches"][0]
+    assert m["minor"] is True and m["check_question"] is None
+    r = client.post(f"/api/match/{m['match_id']}/check", json={"answer": "Uttargaya"}).json()
+    assert r["ok"] is False and r["minor"] is True
+
+
+def test_watch_alert_on_publish(client):
+    tok = client.post("/api/watch", json={"name": "Ram Thapa", "place": "Rasuwa"}).json()["token"]
+    assert client.get(f"/api/watch/{tok}").json()["alerts"] == []
+    res = publish(client).json()
+    assert res["alerts_created"] == 1
+    alerts = client.get(f"/api/watch/{tok}").json()["alerts"]
+    assert len(alerts) == 1 and alerts[0]["seen"] is False
+
+
+def test_wrong_person_not_strong(client):
+    publish(client)
+    m = client.post("/api/search", json={"name": "Ram Tamang", "place": "Rasuwa"}).json()["matches"]
+    assert all(x["band"] != "strong" for x in m)

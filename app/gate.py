@@ -1,0 +1,154 @@
+"""Privacy gate: what a searcher may see, and when.
+
+Before the check: only the confidence and an explanation phrased in terms of
+what the searcher typed. After a correct answer to a detail the searcher did
+not give: the site, list type, date and a crop of that one row. Children are
+never revealed here; the family is sent to a protection desk instead.
+"""
+import json
+import secrets
+from datetime import date
+
+from . import db, match
+
+MAX_TRIES = 3
+MINOR_AGE = 18
+
+LIST_KIND = {
+    "injured": "a list of people being treated",
+    "rescued": "a list of people who were rescued",
+    "sheltered": "a list of people staying at a shelter or camp",
+    "missing": "a list of people reported missing",
+    "dead": "a list posted at a morgue or about people not yet identified",
+    "unidentified": "a list posted at a morgue or about people not yet identified",
+}
+
+NEXT_STEP = {
+    "injured": "Ask at the ward or reception desk of {site}",
+    "rescued": "Ask at the desk of {site} that keeps the rescue register",
+    "sheltered": "Ask the camp or shelter manager at {site}",
+    "missing": "Ask whoever posted this list at {site}; they may hold the report",
+    "dead": "Ask the staff at {site}. Bring someone with you if you can",
+    "unidentified": "Ask the staff at {site}. Bring someone with you if you can",
+}
+
+# common short forms people type for places (lower case, Latin)
+PLACE_ALIASES = {
+    "trichy": "tiruchirappalli", "tiruchi": "tiruchirappalli", "tiruchy": "tiruchirappalli",
+    "ktm": "kathmandu", "kathmandu valley": "kathmandu",
+    "madras": "chennai", "bezawada": "vijayawada", "rajahmundry": "rajamahendravaram",
+}
+
+QUESTIONS = {
+    "place": "What is their home village, town or ward?",
+    "age": "About how old are they?",
+    "sex": "Are they male or female?",
+}
+
+
+def _given(query, field):
+    return bool(str(query.get(field) or "").strip())
+
+
+def check_field(query, rec):
+    """Pick a detail the searcher has not typed yet and the list does hold."""
+    for field, rec_key in (("place", "r_place"), ("age", "r_age"), ("sex", "r_sex")):
+        if not _given(query, field) and str(rec[rec_key] or "").strip():
+            return field
+    return None  # searcher already gave everything the list holds
+
+
+def is_minor(rec):
+    age = match.parse_age(rec["r_age"])
+    return age is not None and age < MINOR_AGE
+
+
+def ref_code(mid):
+    return mid[2:8].upper()
+
+
+def public_view(row):
+    """What a searcher sees before any check."""
+    query = json.loads(row["query_json"])
+    field = check_field(query, row)
+    minor = is_minor(row)
+    view = {
+        "match_id": row["id"],
+        "confidence": row["confidence"],
+        "band": match.band(row["confidence"]),
+        "why": json.loads(row["why_json"]),
+        "minor": minor,
+        "check_question": None if minor else (QUESTIONS[field] if field else None),
+        "list_kind": LIST_KIND.get(row["list_type"], "a posted list"),
+        "locked": row["tries"] >= MAX_TRIES,
+    }
+    if minor:
+        view["protection"] = (
+            "This may be a child. For their safety, details are shared only through the Red Cross "
+            f"or police desk. Give them reference {ref_code(row['id'])}.")
+    return view
+
+
+def _expand_place(text):
+    t = (text or "").strip().lower()
+    for short, full in PLACE_ALIASES.items():
+        if short in t:
+            t = t + " " + full
+    return t
+
+
+def answer_ok(field, answer, row):
+    if field is None:
+        return True
+    if field == "place":
+        s = match.place_similarity(_expand_place(answer), row["r_place"])
+        return s is not None and s >= 0.75
+    if field == "age":
+        a, b = match.parse_age(answer), match.parse_age(row["r_age"])
+        return a is not None and b is not None and abs(a - b) <= 5
+    if field == "sex":
+        return match.norm_sex(answer) is not None and match.norm_sex(answer) == match.norm_sex(row["r_sex"])
+    return False
+
+
+def check(mid, answer):
+    """Returns (status_code, body)."""
+    row = db.get_match(mid)
+    if row is None:
+        return 404, {"error": "unknown match"}
+    if is_minor(row):
+        return 200, {"ok": False, "minor": True, "protection": public_view(row)["protection"]}
+    if row["tries"] >= MAX_TRIES:
+        return 200, {"ok": False, "tries_left": 0, "locked": True}
+    field = check_field(json.loads(row["query_json"]), row)
+    if not answer_ok(field, answer, row):
+        db.execute("UPDATE matches SET tries = tries + 1 WHERE id=?", (mid,))
+        left = MAX_TRIES - row["tries"] - 1
+        return 200, {"ok": False, "tries_left": left, "locked": left <= 0}
+    key = row["reveal_key"] or secrets.token_urlsafe(12)
+    db.execute("UPDATE matches SET reveal_key=?, seen=1 WHERE id=?", (key, mid))
+    return 200, {"ok": True, "reveal": reveal(row, key)}
+
+
+def _nice_date(iso):
+    try:
+        d = date.fromisoformat(iso)
+        return d.strftime("%-d %b %Y")
+    except (TypeError, ValueError):
+        return iso or "an unknown date"
+
+
+def reveal(row, key):
+    has_box = bool(json.loads(row["box_json"] or "null"))
+    when = _nice_date(row["photo_date"])
+    step = NEXT_STEP.get(row["list_type"], "Ask at {site}").format(site=row["site"])
+    return {
+        "site": row["site"],
+        "list_type": row["list_type"],
+        "list_kind": LIST_KIND.get(row["list_type"], "a posted list"),
+        "photo_date": row["photo_date"],
+        "listed_name": row["r_name"],
+        "crop_url": f"/api/match/{row['id']}/crop?k={key}" if has_box else None,
+        "next_step": f"{step}, and show them this list photo from {when}. "
+                     "This is a possible match, not a confirmation. Lists can be wrong or out of date.",
+    }

@@ -1,0 +1,219 @@
+"""HTTP API. See BUILD_PLAN.md section 3.2 for the contract."""
+import io
+import json
+import os
+import time
+from collections import defaultdict, deque
+
+from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+from PIL import Image, ImageOps
+
+from . import db, gate, match
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+VOLUNTEER_CODE = os.environ.get("VOLUNTEER_CODE", "demo")
+DEMO_MODE = os.environ.get("DEMO_MODE", "1") == "1"
+LIST_TYPES = {"injured", "rescued", "sheltered", "missing", "dead", "unidentified"}
+MAX_PHOTO_BYTES = 15 * 1024 * 1024
+
+app = FastAPI(title="WallFind", docs_url=None, redoc_url=None)
+
+
+@app.on_event("startup")
+def startup():
+    db.init(os.environ.get("DB_PATH"))
+    if DEMO_MODE and not db.q1("SELECT id FROM postings LIMIT 1"):
+        try:
+            from . import seed
+        except ImportError:
+            return
+        seed.run()
+
+
+# ---------- helpers ----------
+
+def require_volunteer(code):
+    if code != VOLUNTEER_CODE:
+        raise HTTPException(401, "Volunteer code needed")
+
+
+def abs_path(p):
+    return p if os.path.isabs(p) else os.path.join(ROOT, p)
+
+
+def crop_row(photo_path, box, pad=0.45):
+    img = ImageOps.exif_transpose(Image.open(abs_path(photo_path))).convert("RGB")
+    x0, y0, x1, y1 = box
+    h = max(1, y1 - y0)
+    w = max(1, x1 - x0)
+    cx0 = max(0, int(x0 - 0.03 * w))
+    cx1 = min(img.width, int(x1 + 0.03 * w))
+    cy0 = max(0, int(y0 - pad * h))
+    cy1 = min(img.height, int(y1 + pad * h))
+    out = io.BytesIO()
+    img.crop((cx0, cy0, cx1, cy1)).save(out, "JPEG", quality=85)
+    return out.getvalue()
+
+
+_hits = defaultdict(deque)
+
+
+def rate_limit(request: Request, bucket: str, limit: int, per: float):
+    """Small in-memory limiter so nobody can walk the index by brute force."""
+    ip = request.client.host if request.client else "?"
+    key = (bucket, ip)
+    now = time.time()
+    dq = _hits[key]
+    while dq and dq[0] < now - per:
+        dq.popleft()
+    if len(dq) >= limit:
+        raise HTTPException(429, "Too many searches. Please wait a few minutes.")
+    dq.append(now)
+
+
+def clean_query(body):
+    q = {k: str(body.get(k) or "").strip()[:120] for k in ("name", "age", "sex", "place")}
+    if not q["name"]:
+        raise HTTPException(400, "Type the name you are looking for.")
+    if not any(q[k] for k in ("age", "sex", "place")):
+        raise HTTPException(400, "Add at least one more detail: age, sex or home area.")
+    return q
+
+
+# ---------- volunteer ----------
+
+@app.post("/api/scan")
+async def scan(photo: UploadFile = File(...), site: str = Form(...), list_type: str = Form(...),
+               photo_date: str = Form(""), hint_script: str = Form(""),
+               x_volunteer_code: str = Header(None)):
+    require_volunteer(x_volunteer_code)
+    if list_type not in LIST_TYPES:
+        raise HTTPException(400, "Unknown list type")
+    data = await photo.read()
+    if not data or len(data) > MAX_PHOTO_BYTES:
+        raise HTTPException(400, "Photo missing or larger than 15 MB")
+    try:
+        from . import extract
+    except ImportError:
+        raise HTTPException(503, "Extraction is not installed on this server")
+    try:
+        result = extract.extract_rows(data, hint_script or None)
+    except extract.ExtractError as e:
+        raise HTTPException(502, str(e))
+    up = os.path.join(db.DATA_DIR, "uploads")
+    os.makedirs(up, exist_ok=True)
+    pid = db.create_posting(site.strip()[:200], list_type, photo_date[:10], None, result)
+    path = os.path.join(up, f"{pid}.jpg")
+    ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB").save(path, "JPEG", quality=90)
+    db.execute("UPDATE postings SET photo_path=? WHERE id=?", (path, pid))
+    return {"posting_id": pid, "extraction": result, "photo_url": f"/api/postings/{pid}/photo"}
+
+
+@app.get("/api/postings/{pid}/photo")
+def posting_photo(pid: int, x_volunteer_code: str = Header(None), code: str = ""):
+    require_volunteer(x_volunteer_code or code)
+    p = db.get_posting(pid)
+    if not p or not p["photo_path"]:
+        raise HTTPException(404)
+    return FileResponse(abs_path(p["photo_path"]), media_type="image/jpeg")
+
+
+@app.get("/api/postings/{pid}/rowcrop/{i}")
+def posting_rowcrop(pid: int, i: int, x_volunteer_code: str = Header(None), code: str = ""):
+    require_volunteer(x_volunteer_code or code)
+    p = db.get_posting(pid)
+    if not p:
+        raise HTTPException(404)
+    rows = json.loads(p["extraction_json"] or "{}").get("rows", [])
+    if i < 0 or i >= len(rows) or not rows[i].get("box"):
+        raise HTTPException(404)
+    return Response(crop_row(p["photo_path"], rows[i]["box"]), media_type="image/jpeg")
+
+
+@app.post("/api/postings/{pid}/publish")
+async def publish(pid: int, request: Request, x_volunteer_code: str = Header(None)):
+    require_volunteer(x_volunteer_code)
+    p = db.get_posting(pid)
+    if not p:
+        raise HTTPException(404)
+    if p["status"] == "published":
+        raise HTTPException(409, "Already published")
+    body = await request.json()
+    rows = body.get("rows") or []
+    if not rows:
+        raise HTTPException(400, "No rows to publish")
+    unchecked = [r.get("row_no") or str(i + 1) for i, r in enumerate(rows) if r.get("checked") is not True]
+    if unchecked:
+        raise HTTPException(400, f"Check every row against the photo first (unchecked: {', '.join(unchecked[:10])})")
+    res = db.publish_posting(pid, rows)
+    return {"published": pid, **res}
+
+
+# ---------- families ----------
+
+@app.post("/api/search")
+async def search(request: Request):
+    rate_limit(request, "search", 30, 3600)
+    q = clean_query(await request.json())
+    ids = db.search(q)
+    return {"matches": [gate.public_view(db.get_match(m)) for m in ids]}
+
+
+@app.post("/api/watch")
+async def watch(request: Request):
+    rate_limit(request, "watch", 10, 3600)
+    body = await request.json()
+    q = clean_query(body)
+    token = db.create_watch(q, (body.get("contact") or "").strip()[:200] or None)
+    return {"token": token, "watch_url": f"/watch.html#{token}"}
+
+
+@app.get("/api/watch/{token}")
+def watch_get(token: str):
+    w = db.q1("SELECT * FROM watches WHERE token=?", (token,))
+    if not w:
+        raise HTTPException(404, "This saved search does not exist")
+    rows = db.q("SELECT id, created_at, seen FROM matches WHERE watch_id=? ORDER BY created_at DESC", (w["id"],))
+    alerts = []
+    for r in rows:
+        v = gate.public_view(db.get_match(r["id"]))
+        v["found_at"] = r["created_at"]
+        v["seen"] = bool(r["seen"])
+        alerts.append(v)
+    return {"search": json.loads(w["query_json"]), "created_at": w["created_at"], "alerts": alerts}
+
+
+@app.post("/api/match/{mid}/check")
+async def match_check(mid: str, request: Request):
+    rate_limit(request, "check", 40, 3600)
+    body = await request.json()
+    status, out = gate.check(mid, str(body.get("answer") or "")[:120])
+    return JSONResponse(out, status_code=status)
+
+
+@app.get("/api/match/{mid}/crop")
+def match_crop(mid: str, k: str = ""):
+    row = db.get_match(mid)
+    if not row or not row["reveal_key"] or k != row["reveal_key"] or gate.is_minor(row):
+        raise HTTPException(403)
+    box = json.loads(row["box_json"] or "null")
+    if not box:
+        raise HTTPException(404)
+    return Response(crop_row(row["photo_path"], box), media_type="image/jpeg")
+
+
+@app.get("/api/stats")
+def stats():
+    return db.stats()
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True, "vision": bool(os.environ.get("ANTHROPIC_API_KEY")), "demo": DEMO_MODE}
+
+
+if os.path.isdir(STATIC):
+    app.mount("/", StaticFiles(directory=STATIC, html=True), name="static")

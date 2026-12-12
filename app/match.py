@@ -63,7 +63,7 @@ RULES = [
     (r"e", "i"), (r"o", "u"),
     (r"(.)\1+", r"\1"),
     (r"(?<=[^aeiu ])a\b", ""),  # drop final schwa: rama -> ram, lama -> lam
-    (r"(?<=[^aeiu ])a(?=[^aeiu ]{1}[aeiu])", ""),  # some medial schwa
+    (r"(?<=[^aeiuy ])u\b", "u"),
 ]
 
 
