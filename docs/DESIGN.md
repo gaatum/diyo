@@ -20,8 +20,8 @@ code should check their change against it first.
 A web app that turns phone photos of paper lists posted after a disaster
 into checked, searchable records, and lets a family search those records
 across scripts, or keep a search running, without the lists themselves
-ever being exposed. The demo is set after the 2026 Rasuwa flood in Nepal and
-uses only made-up people.
+ever being exposed. The demo is set after the 26 Aug 2026 Bhotekoshi flood in
+Rasuwa, Nepal, and uses only made-up people.
 
 ### What Diyo is not
 
@@ -194,6 +194,39 @@ Keys are compared with fuzzy token similarity, so "Shrestha", "श्रेष�
 Chinese and Tibetan renderings are not transliterated and only match text in
 the same script.
 
+### Why three outcomes, and a person decides
+
+The design follows the oldest idea in record linkage. Fellegi and Sunter
+(1969) sort each pair of records into three groups: a link, a non-link, and
+a "possible link" that goes to a person for review [53]. Binette and Steorts
+(2022) review how the field has built on that since [54]. Diyo uses the same
+three-way split, but moves the line so that nothing is ever a link on its
+own:
+
+* Below the threshold (0.7, and a name similarity under 0.7 caps the score):
+  a non-match, never shown.
+* At or above it: a possible match, shown in a band (`strong`, `medium`,
+  `weak`) with its "why" lines.
+* Confirmed: only by a person, in person, at the ward desk, Red Cross or
+  police. Diyo has no "confirmed" state.
+
+Diyo borrows the decision structure, not the statistics. Fellegi-Sunter
+weights come from estimated agreement probabilities; Diyo's score is a
+hand-set weighted similarity (name 0.6, age 0.15, sex 0.1, place 0.15) that
+has not been fitted to data. Its error rates on made-up data are in
+[LIMITATIONS.md](LIMITATIONS.md#matching).
+
+Names are the hard part. Work on Indian datasets shows that one Devanagari
+name becomes several Latin spellings ("Bhairoo", "Bheru") and that standard
+fuzzy matching built for Latin script gives many false matches on them
+[55]. That is why Diyo compares sound keys after transliteration rather
+than raw strings, and why it reports false alarms (16 of 20 searches for
+people on no list still showed a possible match) instead of only the demo
+that works.
+
+Numbers in square brackets refer to [SOURCES.md](SOURCES.md). Research by
+Sai Giridhar Chitturi.
+
 ## 6. HTTP API
 
 All JSON. Volunteer endpoints need the header `X-Volunteer-Code`.
@@ -212,8 +245,8 @@ All JSON. Volunteer endpoints need the header `X-Volunteer-Code`.
 | `GET /api/stats` | | counts only |
 | `GET /api/health` | | `{"ok", "vision", "demo"}` |
 
-A `Match` holds a match id, confidence, band (`strong` / `possible` /
-`unlikely`), the "why" lines, whether the person may be a minor, the check
+A `Match` holds a match id, confidence, band (`strong` / `medium` /
+`weak`), the "why" lines, whether the person may be a minor, the check
 question, and a gentle phrase for the kind of list. It holds no site, no
 listed name and no photo link. A `Reveal` holds the site, list type, photo
 date, the name as written, a link to the one-row crop and the next step,
@@ -236,6 +269,19 @@ list photo from 30 Aug 2026. This is a possible match, not a confirmation."
 6. The app never says a person is dead. Lists of the dead or unidentified
    are described as "a list posted at a morgue or about people not yet
    identified", and every reveal says "possible match, confirm in person".
+
+Why these rules. In 2026, scammers took phone numbers and photos that
+families had posted publicly and used them to ask contacts for money [33].
+After the 2015 earthquakes, at least 245 children were stopped from being
+trafficked or wrongly placed in care homes within two months [34], and by
+5 Oct 2026, 542 unaccompanied or separated children had been profiled [32].
+The rules above follow the principles of the Family Links Network Code of
+Conduct on Data Protection [56] and the ICRC Handbook on Data Protection in
+Humanitarian Action [57]: collect only what tracing needs, show it only to
+the person it concerns, and protect children first. A real deployment would
+have to be run by a member of that network (for example the Nepal Red Cross)
+under its own data protection rules, with consent and deletion rules that
+this prototype does not have.
 
 ## 8. Saved searches and alerts
 
