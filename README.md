@@ -20,7 +20,7 @@ pinned: false
 
 ### Try it in two minutes
 
-1. On the home page, search for `செல்வம்` (Tamil for Selvam), age `62`, sex
+1. On the home page, tap "Search for someone" (or open `/search.html`), then search for `செல்வம்` (Tamil for Selvam), age `62`, sex
    Male. Tap "Watch for new lists" and keep the private link it gives you.
 2. Open **Volunteer** in the menu (`/scan.html`), enter the code `demo`, tap
    "Use sample list L05", then "Read list". In this public demo, "Read list"
@@ -56,6 +56,7 @@ What is being built, what is out of scope and what remains: see
 | [docs/RELATED_WORK.md](docs/RELATED_WORK.md) | Other projects working on this and how Diyo differs |
 | [docs/SOURCES.md](docs/SOURCES.md) | Every source we rely on |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | The two-minute demo, shot by shot |
+| [docs/VISUAL_DESIGN.md](docs/VISUAL_DESIGN.md) | The visual design: colors, type, and why a match is the only gold on the page |
 | [dataset/README.md](dataset/README.md) | The made-up demo dataset and how it was built |
 | [eval/RESULTS.md](eval/RESULTS.md) | Photo-reading test results |
 

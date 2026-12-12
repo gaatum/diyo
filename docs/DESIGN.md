@@ -38,7 +38,7 @@ Rasuwa, Nepal, and uses only made-up people.
 | Volunteer scan: photo upload with site, list type and date | `scan.html`, `POST /api/scan` |
 | Reading rows from the photo: demo cache, vision model, Tesseract fallback | `app/extract.py` |
 | Row-by-row check against the photo; publish refused until every row is ticked | `scan.html`, `POST /api/postings/{id}/publish` |
-| Search by name in Nepali, Tamil, Telugu or English, plus one more detail | `index.html`, `POST /api/search`, `app/match.py` |
+| Search by name in Nepali, Tamil, Telugu or English, plus one more detail | `search.html`, `POST /api/search`, `app/match.py` |
 | "Why this matched" lines in terms of what the family typed | `app/match.py` |
 | Privacy gate: a check question before any reveal, three tries, one-row crop only | `app/gate.py` |
 | Children's records never revealed; a reference code for the Red Cross or police desk instead | `app/gate.py` |

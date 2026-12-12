@@ -1,24 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About - Diyo</title><link rel="stylesheet" href="style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-</head><body>
+</head><body class="page-app">
 <div class="demo-banner" role="note">Demo. Every person and list here is made up.</div>
-<header class="site"><a class="brand" href="index.html">Diyo</a><nav aria-label="Main"><a href="index.html">Search</a><a href="watch.html">My watches</a><a href="scan.html">Volunteer</a><a href="about.html" aria-current="page">About</a></nav></header>
-<main>
+<header class="site"><a class="brand" href="index.html"><svg viewBox="5 4 22 23.5" aria-hidden="true" focusable="false"><path d="M16 4.5c2.6 3.4 4.4 6 4.4 8.6a4.4 4.4 0 0 1-8.8 0c0-2.6 1.8-5.2 4.4-8.6z" fill="#eebc4a"/><path d="M16 10.2c1 1.4 1.6 2.4 1.6 3.4a1.6 1.6 0 0 1-3.2 0c0-1 .6-2 1.6-3.4z" fill="#fdedc9"/><path d="M5 18.5h22c-.6 5-5.2 8.5-11 8.5S5.6 23.5 5 18.5z" fill="#b85a36"/><path d="M5.8 18.5h20.4" stroke="#d47c54" stroke-width="1.6" stroke-linecap="round"/></svg>Diyo</a><nav aria-label="Main"><a href="search.html">Search</a><a href="watch.html">My watches</a><a href="scan.html">Volunteer</a><a href="about.html" aria-current="page">About</a></nav></header>
+<main class="about">
 <h1>About Diyo</h1>
+<div class="about-layout">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#problem">The problem</a></li><li><a href="#flood">The flood behind this demo</a></li><li><a href="#how">How it works</a></li><li><a href="#demo">What this public demo shows</a></li><li><a href="#score">What the score means</a></li><li><a href="#limits">Limits</a></li><li><a href="#data">Data</a></li></ol></nav>
+<div class="about-body">
 <div class="msg info"><strong>Every person, name and list in this demo is synthetic.</strong> No real data was used, and nobody here is a real missing person.</div>
-<h2>The problem</h2>
+<h2 id="problem">The problem</h2>
 <p>After a flood or earthquake, families walk from hospital to camp to morgue reading paper lists taped to walls. The lists are in different scripts and spellings, change daily, and are never in one place. A relative who is not at the right wall on the right day misses the name.</p>
-<h2>The flood behind this demo</h2>
+<h2 id="flood">The flood behind this demo</h2>
 <p>On 26 August 2026 an ice-rock avalanche in Nepal's Langtang region dammed and then burst into the Bhotekoshi River, flooding Rasuwa, Nuwakot and districts downstream. In early December Nepal declared 3,915 missing people dead. The official missing count had moved by thousands, and the disaster authority warned that its count of 5,285 may include unidentified bodies, rescued people and duplicate entries; by 8 November verified details had been published for only 2,294 of them. Families were still reading paper lists. Every figure is sourced in <a href="https://github.com/gaatum/diyo/blob/main/docs/SOURCES.md">SOURCES.md</a>. Research by Sai Giridhar Chitturi.</p>
-<h2>How it works</h2>
+<h2 id="how">How it works</h2>
 <ol><li>A volunteer photographs a posted list.</li><li>A vision model reads the rows. The volunteer checks every row against the photo before it is published.</li><li>Names are compared by sound across Devanagari, Tamil, Telugu and Latin letters.</li><li>A family searches, or saves the search and is alerted when a newly photographed list holds a possible match.</li><li>Before anything is revealed, the searcher answers a detail question. Only the one matching line is shown.</li></ol>
-<h2>What this public demo shows</h2>
+<h2 id="demo">What this public demo shows</h2>
 <p><strong>No model runs in this demo.</strong> It has no API key, so "Read list" on the two sample lists (L04 and L05) shows a reading stored with the made-up demo data, and any other photo gets a message instead of being read. The real reading path, where a vision model reads the photo and a volunteer checks every row, exists in the code and runs only when an API key is set. It was tested separately on made-up lists rendered as wall photos: 100% of names read exactly on 120 rows, and 94% of names but 71% of ages on 48 very poor rows. That test used handwriting fonts, not real handwriting, and was not run through the app itself. Details: <a href="https://github.com/gaatum/diyo/blob/main/eval/RESULTS.md">test results</a> and <a href="https://github.com/gaatum/diyo/blob/main/docs/LIMITATIONS.md">limitations</a>.</p>
-<h2>What the score means</h2>
+<h2 id="score">What the score means</h2>
 <p>The confidence score reflects how similar the typed name, age, sex and place are to a row. It is a guide, not a probability that the person is the same. Every result says why it matched so you can judge for yourself.</p>
-<h2>Limits</h2>
+<h2 id="limits">Limits</h2>
 <ul><li>A match is never a confirmation. Confirm in person with the ward desk, Red Cross or police.</li><li>Reading handwriting and angled photos makes mistakes; that is why a human checks each row.</li><li>Name matching can miss unusual spellings and often suggests wrong people with similar names: in our test, 16 of 20 searches for people on no list still showed a possible match.</li><li>Children are not revealed through this tool when an age under 18 is on the list or typed in the search. A child on a list with no age, searched for without an age, is not caught.</li><li>No SMS, accounts, face matching or real deployment. This is a hackathon prototype.</li><li>The interface is in English only.</li><li>This public demo reads only its sample lists, and resets to the demo data when the server sleeps or restarts, so saved links stop working after that.</li><li>The tool never says a person is dead.</li></ul>
-<h2>Data</h2>
+<h2 id="data">Data</h2>
 <p>All lists are generated for the demo from invented names. Real use would need partners such as the Red Cross, consent rules and local legal review.</p>
+</div>
+</div>
 </main>
-<footer><a href="index.html">Back to search</a></footer></body></html>
+<footer class="site-foot"><div class="foot-inner"><p><strong>Demo.</strong> Every person, list and photo here is made up. Diyo is a hackathon prototype, not an official tracing service.</p><nav aria-label="Footer"><a href="about.html">About and limits</a><a href="https://github.com/gaatum/diyo">Source code</a><a href="https://github.com/gaatum/diyo/blob/main/docs/LIMITATIONS.md">Limitations</a></nav></div></footer>
+<script src="site.js"></script></body></html>
