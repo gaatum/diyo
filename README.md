@@ -20,7 +20,7 @@ pinned: false
 
 ### Try it in two minutes
 
-1. On the home page, search for `செல்வம்` (Tamil for Selvam), age `62`, sex
+1. On the home page, tap "Search for someone" (or open `/search.html`), then search for `செல்வம்` (Tamil for Selvam), age `62`, sex
    Male. Tap "Watch for new lists" and keep the private link it gives you.
 2. Open **Volunteer** in the menu (`/scan.html`), enter the code `demo`, tap
    "Use sample list L05", then "Read list". In this public demo, "Read list"

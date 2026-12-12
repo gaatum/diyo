@@ -24,7 +24,7 @@ How each adjective becomes a visual choice:
 ## Aesthetic
 
 - **Direction:** Clay, not flame. The colors come from the diya's fired clay, the soot it leaves, ochre pigment and handmade lokta paper. Its festival flame is not the source.
-- **Defining rule:** gold means light, and light means hope. Lamp gold appears only where a possible match is shown, plus the small flame in the logo.
+- **Defining rule:** gold means light, and light means hope. Lamp gold appears only where a possible match is shown, plus the small flame in the logo and the one large lamp in the landing hero, whose light is the brand's single glow.
 - **Signature move: "the lamp is lit only for a match."** A possible-match card has a gold rule along its top edge and a small flame beside its band label. A strong match also gets a warm glow-tinted background. Nothing else on the site is gold, so a match is the only warm light on the page. The flame never flickers or animates: grief is not the moment for effects.
 - **Second detail: the slip.** The revealed one-row crop sits in a frame with dashed top and bottom edges, like a strip cut from the posted list. It is a reminder that the record came from a real sheet of paper.
 - **Brand mark:** a simple clay diya: a terracotta bowl with a small gold flame (`app/static/favicon.svg`, and inline in each page header).
@@ -41,7 +41,9 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
 
 | Step | Size | Line height | Face | Use |
 |---|---|---|---|---|
-| display | 2.2rem (35px) | 1.15 | Tiro | Home page title |
+| hero | clamp(2.3rem, 4.8vw, 3.7rem) | 1.06 | Tiro | Landing title only |
+| section | clamp(1.8rem, 3vw, 2.4rem) | 1.15 | Tiro | Landing section titles |
+| figure | clamp(2.2rem, 4vw, 3.2rem) | 1.05 | Tiro | The three figures in "After the headlines" |
 | h1 | 1.84rem (29px) | 1.2 | Tiro | Page titles |
 | h2 | 1.53rem (24px) | 1.25 | Tiro | Sections, result count |
 | h3 | 1.28rem (20px) | 1.3 | Anek 650 | Card titles ("Confidence 86%") |
@@ -75,12 +77,16 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
 | `--soot` | Header band | `oklch(0.22 0.01 50)` | `#1f1916` |
 | `--on-soot` | Text on the header | `oklch(0.93 0.012 78)` | `#ece7df` |
 | `--on-soot-muted` | Nav links on the header | `oklch(0.76 0.015 70)` | `#b7b0a7` |
+| `--sand` | Alternating landing band ("How it works") | `oklch(0.915 0.024 68)` | `#eee0d2` |
+| `--on-clay` / `--on-clay-muted` | Text on the terracotta band | `oklch(0.97 0.01 75)` / `oklch(0.91 0.025 60)` | `#f9f4ee` / `#eeded1` |
 | `--error` / `--error-bg` | Errors (crimson, apart from clay) | `oklch(0.45 0.16 20)` / `oklch(0.96 0.02 20)` | `#9a1c2e` / `#ffedec` |
 | `--success` / `--success-bg` | "Saved", "Checked" | `oklch(0.48 0.09 150)` / `oklch(0.96 0.025 150)` | `#346c42` / `#e7f7e9` |
 
 - **Rules:**
   - Gold is never used for buttons, links, headings or decoration. If a screen has no match on it, it has no gold except the logo flame and the focus ring.
   - The child-protection notice is neutral (soot border on surface), never error red. It is a safeguard, not a failure.
+  - Paper areas carry a fine grain (an inline SVG `feTurbulence` tile, `--grain`, about 7% alpha), so the paper reads as paper and not flat fill.
+  - Landing bands alternate: soot hero, sand, terracotta, paper, soot footer. Terracotta is used as a full band once, for the facts, never behind interactive controls other than links.
   - The demo banner uses `--sunk` with a dashed rule, not yellow. It must stay readable and present on every page.
   - Errors always say what went wrong in text. Color is never the only signal.
 - **Dark mode:** out of scope for this build.
@@ -93,11 +99,12 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
 
 ## Layout and composition
 
-- **Grid:** one centred column, `max-width: 42rem`, 16px side padding on phones. The header band runs full width; its content aligns with the column.
-- **Rhythm:** each page is title, short lead, then one primary card. Results stack below with 24px between cards.
-- **Signature layout move:** the header is a soot band, like the dark of evening, and the page below is paper. Possible matches are the only lit things on that paper.
+- **Shell:** content width `--wide: 72rem`; reading text stays within `--col: 42rem`. Header and footer are full-bleed soot bands whose content aligns with the shell.
+- **Landing (`index.html`):** kept short. A soot hero with the lamp, the title, one lead line, live demo counts and the button "Search for someone" above the fold; then How it works (sand), After the headlines (terracotta), privacy and related work (paper, two columns), and a closing button. It describes, then hands off to the app.
+- **App screens split at 960px and wider:** search (`search.html`: sticky form left, results right, a dashed empty state before the first search); watch (who is being watched left, alerts right); volunteer (once a list is read: photo and steps left, sticky and scrollable, row cards right; before that one 46rem column); about (sticky contents list left, reading column right). Below 960px every screen is one column.
+- **Signature layout move:** evening above, paper below. The hero and header are soot like dusk, the working pages are paper, and possible matches are the only lit things on that paper.
 - **Density:** airy for families (one task per screen); balanced for the volunteer review (many rows, but each row is one card).
-- **Responsive:** mobile first. Works at 360px. Two-column field rows collapse to one below 480px.
+- **Responsive:** mobile first. Works at 360px. Two-column field rows collapse to one below 480px; landing grids collapse below 860px, with the lamp moving above the title at 120px wide.
 
 ## Components and states
 
@@ -114,20 +121,31 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
 - **Reveal (`.reveal`):** "Answer accepted" line, a definition list, the listed name in Tiro at h2 size, and the row crop in the slip frame (dashed top and bottom border, `--sunk` padding).
 - **Messages (`.msg`):** info uses a `--sunk` background; ok and error use the success and error pairs. All of them are text first.
 - **Badge (`.badge`, "2 new"):** gold pill with `--fg` text. It counts as match light, so gold is correct here.
-- **Empty states:** a plain sentence on what will happen next ("When a volunteer posts a new list..."), never a sad illustration.
+- **Empty states:** a plain sentence on what will happen next ("When a volunteer posts a new list..."), never a sad illustration. The search results area uses a dashed box with the "one line found" drawing.
 - **Volunteer row card:** surface card. Unclear fields use `--sunk` with a dashed `--ochre` border and the text "unclear, please check". Checked rows get a `--success` border and a `--success-bg` tint.
 
 ## Motion
 
-- Durations: `--t-fast: 150ms` for color changes on hover and press, `--t-normal: 200ms` for match cards fading in.
-- Easing: `cubic-bezier(0.2, 0, 0, 1)` (ease-out).
-- Only `opacity`, `color`, `background-color` and `border-color` animate. Nothing moves position.
-- `prefers-reduced-motion: reduce` turns all of it off.
-- The flame is never animated.
+Quick, once, and only where it says something. Nothing loops.
+
+| What | How | Time |
+|---|---|---|
+| Hover and press colors | color, background, border | 150ms |
+| Landing sections entering view | opacity and 8px rise, once (`site.js` IntersectionObserver), 60ms stagger | 250ms |
+| The hero lamp's light | fades up once on load | 500ms |
+| Match cards | fade and 6px rise, 60ms stagger | 200ms |
+| Confidence meter | fills from the left (`transform: scaleX`) | 300ms |
+| The revealed row crop | unrolls like a paper slip (`clip-path`) | 300ms |
+
+- Easing: `cubic-bezier(0.2, 0, 0, 1)` (ease-out) throughout.
+- Content is never hidden without JS: the hidden-until-revealed state only applies once `site.js` has added `js-reveal` to `<html>`.
+- `prefers-reduced-motion: reduce` turns all of it off, including smooth scrolling.
+- The flame itself never flickers or moves.
 
 ## Iconography
 
-- No icon library. The only pictorial marks are the diya logo and the small flame on match bands, both drawn from the same two shapes (bowl and teardrop) in `favicon.svg`.
+- No icon library. Pictorial marks: the diya logo and the small flame on match bands (bowl and teardrop shapes, `favicon.svg`), the large hero lamp, and three "how it works" line drawings.
+- Line drawings: inline SVG on a 48px grid, `stroke-width: 1.5`, round caps and joins, `--fg` stroke with one `--clay` accent; gold only for a flame that marks a match. No people.
 
 ## Imagery
 
@@ -136,7 +154,7 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
 
 ## Accessibility
 
-- **Contrast (checked with a script from the OKLCH values above):** fg on bg 14.5:1, muted on bg 5.3:1, clay on bg 5.6:1, surface on clay 6.2:1, gold-ink on glow 6.7:1, on-soot on soot 14.1:1, on-soot-muted on soot 8.1:1, error on error-bg 7.2:1, success on success-bg 5.6:1, input border on surface 3.6:1, ochre meter on sunk 3.2:1, gold focus ring on soot 9.9:1.
+- **Contrast (checked with a script from the OKLCH values above):** fg on bg 14.5:1, muted on bg 5.3:1, clay on bg 5.6:1, surface on clay 6.2:1, gold-ink on glow 6.7:1, on-soot on soot 14.1:1, on-soot-muted on soot 8.1:1, error on error-bg 7.2:1, success on success-bg 5.6:1, input border on surface 3.6:1, ochre meter on sunk 3.2:1, gold focus ring on soot 9.9:1, fg on sand 12.8:1, muted on sand 4.7:1, clay on sand 4.9:1, on-clay on clay 5.8:1, on-clay-muted on clay 4.8:1.
 - Keyboard: every action is reachable by Tab; the focus ring is always visible.
 - Targets: 48px minimum.
 - Color independence: band words, "Confidence N%", "new" text and error text always carry the meaning.
@@ -162,13 +180,16 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
   --gold-ink: oklch(0.45 0.09 75);
   --soot: oklch(0.22 0.01 50);      --on-soot: oklch(0.93 0.012 78);
   --on-soot-muted: oklch(0.76 0.015 70);
+  --sand: oklch(0.915 0.024 68);    --on-clay: oklch(0.97 0.01 75);
+  --on-clay-muted: oklch(0.91 0.025 60);
   --error: oklch(0.45 0.16 20);     --error-bg: oklch(0.96 0.02 20);
   --success: oklch(0.48 0.09 150);  --success-bg: oklch(0.96 0.025 150);
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --r: 6px; --r-pill: 999px;
   --t-fast: 150ms; --t-normal: 200ms; --ease: cubic-bezier(0.2, 0, 0, 1);
-  --col: 42rem;
+  --col: 42rem; --wide: 72rem;
+  --grain: url("data:image/svg+xml,...feTurbulence..."); /* full value in style.css */
 }
 ```
 
@@ -176,11 +197,13 @@ Adapter: plain CSS custom properties in `app/static/style.css` (no build step, m
 
 ## Slop audit
 
-- Date: 2026-12-12 | Result: pass after 4 fixes, checked in the running app.
+- Round 2, 2026-12-12: pass after 4 fixes. Checked landing, search, watch, volunteer and about at desktop width and 360px; no horizontal scroll; the hero button is above the fold at 360x700. Fixed: (1) the hero glow showed rectangular edges, now a centred circle fading to nothing; (2) the closing divider ran wider than the text column; (3) spacing under the watch page's notifications button; (4) on phones the glow was cut by the top of the hero, now smaller with more top padding.
+- Round 1, 2026-12-12: pass after 4 fixes, checked in the running app.
 - No Inter/Roboto/system face as primary; no indigo or purple; no gradients, glassmorphism, glows on buttons or drop shadows; no hero plus feature cards; no stock or AI imagery; radius 6px; color never the only signal; focus visible; reduced motion respected.
 - Checked: search in Tamil, publishing sample list L05, the watch alert, the reveal with the slip frame, the child-protection notice. Desktop width and 360px; no horizontal scroll at 360px. Fonts load per script (the Tamil face only downloads when Tamil text is on the page).
 - Fixed during the check: (1) the flame vanished on the gold strong-band pill, so the strong pill became soot with gold text; (2) the glow tint was too yellow, so it was lowered from chroma 0.05 to 0.032; (3) the empty question area on children's records drew a stray divider, now hidden; (4) the nav wrapped to two lines at 360px, now tighter below 480px.
 
 ## Changelog
 
+- 2026-12-12 (round 2): A short landing page with the "Lamplit evening" hero and a button straight to the app; search moved to `search.html`. Split layouts on wide screens for search, watch, volunteer and about, because one narrow column left laptops mostly empty. Paper grain, sand and terracotta bands, and quick one-time motion. Gold rule extended to the hero lamp only.
 - 2026-12-12: First version. "Clay, not flame" chosen over the festive red/orange/gold diya palette, a notice-board look and a cool slate look, because it keeps the diya meaning without reading as a celebration.
