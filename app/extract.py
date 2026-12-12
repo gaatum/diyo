@@ -10,9 +10,11 @@ import io
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +42,23 @@ PROMPT = (
     "give a tight bounding box [x0, y0, x1, y1] in pixels of the image you "
     "see, covering that whole row. Also give the list title and date if "
     "printed (null if absent)."
+)
+
+# Extra guidance for handwritten Nepali lists. On a test with real handwritten
+# Nepali lines, the model sometimes replaced an unclear word with a common name
+# or dictionary word, and misread handwritten digits in years.
+NEPALI_GUIDE = (
+    " Most lists are handwritten in Nepali (Devanagari). Copy each name letter "
+    "by letter as the writer spelled it, even if it looks unusual or misspelled. "
+    "Never replace a hard-to-read name or word with a more common name or a "
+    "dictionary word, and never fill a gap with a name you know: write only the "
+    "letters you can see and mark the field unclear. Handwritten Devanagari "
+    "digits are easy to confuse (०-९, especially ६/८, ३/९, ७/९, "
+    "१/९ and ४/५): mark the age unclear unless every digit is plain. "
+    "Dates are often in Bikram Sambat (years such as २०८३); copy them as "
+    "written and do not convert them. When in doubt, mark the field unclear: a "
+    "volunteer checks every unclear field, but a confident wrong reading can "
+    "hide a missing person."
 )
 
 SCHEMA = {
@@ -117,6 +136,74 @@ def _clean_row(r, i, sx, sy, w, h):
     return row
 
 
+# ---------------------------------------------------------------- checks
+
+MAX_AGE = 110
+
+
+def _digits(text):
+    """(value, scripts) for the digits in text, or (None, set()) if none.
+
+    scripts holds one entry per digit script used, so mixed scripts show up.
+    """
+    value, scripts, seen = 0, set(), False
+    for ch in text:
+        if ch.isdigit():
+            try:
+                d = unicodedata.digit(ch)
+            except (TypeError, ValueError):
+                continue
+            seen = True
+            value = value * 10 + d
+            scripts.add(unicodedata.name(ch, "").rsplit("DIGIT", 1)[0])
+    return (value if seen else None), scripts
+
+
+def _check_row(row):
+    """Mark fields that cannot be right as unclear. Returns the fields marked."""
+    marked = []
+
+    def mark(field):
+        if field not in row["unclear"]:
+            row["unclear"].append(field)
+            marked.append(field)
+
+    age = row["age"].strip()
+    if age:
+        value, scripts = _digits(age)
+        if value is None or value > MAX_AGE or len(scripts) > 1:
+            mark("age")
+    if any(c.isdigit() for c in row["name"]):
+        mark("name")
+    return marked
+
+
+def _check_date(list_date):
+    """Warn when a 4-digit year in the list date is outside any plausible range."""
+    if not list_date:
+        return None
+    for run in re.findall(r"\d{4,}", list_date):
+        value, _ = _digits(run)
+        if len(run) != 4 or not 1900 <= value <= 2099:
+            return (f"The list date \"{list_date}\" has a year that looks wrong; "
+                    "check it against the photo.")
+    return None
+
+
+def _check_all(rows, list_date, warnings):
+    fixed = sum(1 for r in rows if _check_row(r))
+    if fixed:
+        warnings.append(f"{fixed} row(s) had an age or name that cannot be right as read; "
+                        "those fields are marked unclear.")
+    w = _check_date(list_date)
+    if w:
+        warnings.append(w)
+    unclear = sum(1 for r in rows if r["unclear"])
+    if unclear:
+        warnings.append(f"{unclear} of {len(rows)} rows have fields the reader was unsure of "
+                        "(highlighted). Check those against the photo first.")
+
+
 # ---------------------------------------------------------------- cache
 
 def _cache_lookup(image_bytes):
@@ -155,7 +242,7 @@ def _resize_for_vision(im):
 
 
 def _call_model(client, model, b64, hint_script):
-    prompt = PROMPT
+    prompt = PROMPT + NEPALI_GUIDE
     if hint_script:
         prompt += f" The main script of the list is probably: {hint_script}."
     messages = [{"role": "user", "content": [
@@ -202,6 +289,7 @@ def _vision(image_bytes, im, hint_script):
     sx, sy = im.width / nw, im.height / nh
     rows = [_clean_row(r, i, sx, sy, im.width, im.height)
             for i, r in enumerate(parsed.get("rows") or []) if isinstance(r, dict)]
+    _check_all(rows, parsed.get("list_date"), warnings)
     out = _empty("vision", getattr(resp, "model", None) or model, im, warnings)
     out.update(title=parsed.get("title") or "", list_date=parsed.get("list_date"), rows=rows)
     return out

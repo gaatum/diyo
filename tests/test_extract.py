@@ -111,3 +111,66 @@ def test_vision_refusal(monkeypatch):
     monkeypatch.setattr(anthropic, "Anthropic", lambda **kw: _fake_client({}, stop="refusal"))
     with pytest.raises(ExtractError):
         extract_rows(buf.getvalue())
+
+
+def test_prompt_guides_nepali_reading(monkeypatch):
+    sent = {}
+
+    def create(**kw):
+        sent.update(kw)
+        return SimpleNamespace(stop_reason="end_turn", model="m", content=[
+            SimpleNamespace(type="text", text=json.dumps({"title": "", "list_date": None, "rows": []}))])
+
+    client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=create)))
+    extract._call_model(client, "m", "", None)
+    text = sent["messages"][0]["content"][1]["text"]
+    assert "Bikram Sambat" in text and "never fill a gap with a name" in text
+
+
+@pytest.mark.parametrize("age,flag", [
+    ("६३", False), ("63", False), ("६३ वर्ष", False), ("", False),
+    ("६3", True), ("२००", True), ("अज्ञात", True), ("?", True)])
+def test_impossible_ages_are_marked_unclear(age, flag):
+    row = {"name": "के. सेल्भम", "age": age, "unclear": []}
+    extract._check_row(row)
+    assert ("age" in row["unclear"]) is flag
+
+
+def test_digits_in_a_name_are_marked_unclear():
+    row = {"name": "राम ३", "age": "", "unclear": []}
+    assert extract._check_row(row) == ["name"]
+
+
+def test_list_date_year_check():
+    assert extract._check_date("२०८३/०८/१२") is None
+    assert extract._check_date("2026-12-12") is None
+    assert extract._check_date(None) is None
+    assert "year" in extract._check_date("३०८३ चैत")
+
+
+def test_vision_rows_are_checked(monkeypatch):
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (400, 200), "white").save(buf, "PNG")
+    monkeypatch.setattr(extract, "SEED_FILE", Path("/nonexistent"))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    payload = {"title": "T", "list_date": "२०८३", "rows": [
+        {"row_no": "1", "name": "मीना", "age": "२७", "sex": "म", "place": "", "note": "", "box": None, "unclear": []},
+        {"row_no": "2", "name": "राम", "age": "६००", "sex": "पु", "place": "", "note": "", "box": None, "unclear": []}]}
+    import anthropic
+    monkeypatch.setattr(anthropic, "Anthropic", lambda **kw: _fake_client(payload))
+    out = extract_rows(buf.getvalue())
+    assert out["rows"][0]["unclear"] == [] and out["rows"][1]["unclear"] == ["age"]
+    assert any("1 of 2 rows" in w for w in out["warnings"])
+
+
+def test_cached_reading_is_not_changed(tmp_path, monkeypatch):
+    data = SAMPLE.read_bytes()
+    seed = tmp_path / "postings.json"
+    seed.write_text(json.dumps([{"sha256": hashlib.sha256(data).hexdigest(), "extraction": {
+        "engine": "cache", "model": None, "image_w": 1, "image_h": 1, "title": "t", "list_date": None,
+        "rows": [{"row_no": "1", "name": "मीना", "age": "९९९", "sex": "", "place": "", "note": "",
+                  "box": None, "unclear": []}], "warnings": []}}]), encoding="utf-8")
+    monkeypatch.setattr(extract, "SEED_FILE", seed)
+    out = extract_rows(data)
+    assert out["rows"][0]["unclear"] == [] and out["warnings"] == []
