@@ -1,24 +1,101 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find someone - Diyo</title><link rel="stylesheet" href="style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-</head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diyo - find someone named on a posted list</title><meta name="description" content="Volunteers photograph the paper lists posted after a disaster. Families search them across scripts, safely, after the headlines move on."><link rel="stylesheet" href="style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head><body class="page-landing">
 <div class="demo-banner" role="note">Demo. Every person and list here is made up.</div>
-<header class="site"><a class="brand" href="index.html"><svg viewBox="5 4 22 23.5" aria-hidden="true" focusable="false"><path d="M16 4.5c2.6 3.4 4.4 6 4.4 8.6a4.4 4.4 0 0 1-8.8 0c0-2.6 1.8-5.2 4.4-8.6z" fill="#eebc4a"/><path d="M16 10.2c1 1.4 1.6 2.4 1.6 3.4a1.6 1.6 0 0 1-3.2 0c0-1 .6-2 1.6-3.4z" fill="#fdedc9"/><path d="M5 18.5h22c-.6 5-5.2 8.5-11 8.5S5.6 23.5 5 18.5z" fill="#b85a36"/><path d="M5.8 18.5h20.4" stroke="#d47c54" stroke-width="1.6" stroke-linecap="round"/></svg>Diyo</a><nav aria-label="Main"><a href="index.html" aria-current="page">Search</a><a href="watch.html">My watches</a><a href="scan.html">Volunteer</a><a href="about.html">About</a></nav></header>
+<header class="site"><a class="brand" href="index.html" aria-current="page"><svg viewBox="5 4 22 23.5" aria-hidden="true" focusable="false"><path d="M16 4.5c2.6 3.4 4.4 6 4.4 8.6a4.4 4.4 0 0 1-8.8 0c0-2.6 1.8-5.2 4.4-8.6z" fill="#eebc4a"/><path d="M16 10.2c1 1.4 1.6 2.4 1.6 3.4a1.6 1.6 0 0 1-3.2 0c0-1 .6-2 1.6-3.4z" fill="#fdedc9"/><path d="M5 18.5h22c-.6 5-5.2 8.5-11 8.5S5.6 23.5 5 18.5z" fill="#b85a36"/><path d="M5.8 18.5h20.4" stroke="#d47c54" stroke-width="1.6" stroke-linecap="round"/></svg>Diyo</a><nav aria-label="Main"><a href="search.html">Search</a><a href="watch.html">My watches</a><a href="scan.html">Volunteer</a><a href="about.html">About</a></nav></header>
 <main id="main">
-<h1>Looking for someone after a disaster?</h1>
-<p class="lead">Volunteers photograph lists posted on walls. Type what you know, in any script (Devanagari, Tamil, Telugu or English letters). We show possible matches without revealing the lists.</p>
-<form id="search-form" class="card" novalidate>
-<label for="name">Name <span class="hint">- any script, spelling can be rough</span></label>
-<input id="name" name="name" type="text" required autocomplete="off" dir="auto" lang="und">
-<div class="row"><div><label for="age">Age <span class="hint">- if you know</span></label><input id="age" name="age" type="text" inputmode="numeric" autocomplete="off"></div>
-<div><label for="sex">Sex</label><select id="sex" name="sex"><option value="">Not sure</option><option value="F">Female</option><option value="M">Male</option></select></div></div>
-<label for="place">Home village, ward or district</label>
-<input id="place" name="place" type="text" autocomplete="off" dir="auto">
-<p class="hint">A name plus at least one more detail is needed. This keeps people's names from being browsed.</p>
-<div class="actions"><button type="submit">Search</button></div>
-<div id="form-status" aria-live="polite"></div>
-</form>
-<div id="results" aria-live="polite"></div>
-<section class="card"><h2>How your privacy is protected</h2><ul><li>You only see "possible match" with a score and the reasons.</li><li>To see where a person is listed, you must answer a question only family would know.</li><li>Only the one matching line is ever shown, never the whole list.</li><li>Children are never shown; you are pointed to the Red Cross or police desk.</li></ul></section>
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">After the 2026 Rasuwa flood, Nepal</p>
+      <h1 id="hero-h">Find someone named on a posted list</h1>
+      <p class="hero-lead">Volunteers photograph the paper lists taped to hospital, camp and ward walls. Families search them in Nepali, Tamil, Telugu or English, safely, long after the news crews have gone.</p>
+      <div class="hero-actions">
+        <a class="btn btn-lamp" href="search.html">Search for someone</a>
+        <a class="btn btn-ghost" href="scan.html">I'm a volunteer</a>
+      </div>
+      <p id="demo-counts" class="hero-counts" hidden><span id="count-postings">0</span> lists · <span id="count-records">0</span> names · <span id="count-sites">0</span> sites, all made up for this demo</p>
+    </div>
+    <div class="hero-lamp" aria-hidden="true">
+      <svg viewBox="0 0 200 165" focusable="false">
+        <path d="M100 14C114 36 124 52 124 70a24 24 0 0 1-48 0c0-18 10-34 24-56z" fill="#eebc4a"/>
+        <path d="M100 44c7 11 11 18 11 27a11 11 0 0 1-22 0c0-9 4-16 11-27z" fill="#fdedc9"/>
+        <path d="M100 91v9" stroke="#3a2418" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 100h160c-4 32-38 52-80 52S24 132 20 100z" fill="#a5502f"/>
+        <path d="M40 118q6 6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7d3a20" stroke-width="2" stroke-linecap="round"/>
+        <path d="M58 133h84" stroke="#7d3a20" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 7"/>
+        <ellipse cx="100" cy="100" rx="80" ry="9" fill="#c46b43"/>
+        <ellipse cx="100" cy="100" rx="69" ry="5.5" fill="#2e1d14"/>
+        <path d="M80 151h40l6 9H74z" fill="#8a3f24"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand" aria-labelledby="how-h">
+  <div class="section-inner">
+    <h2 id="how-h" data-reveal>How it works</h2>
+    <ol class="steps">
+      <li data-reveal>
+        <svg viewBox="0 0 48 48" aria-hidden="true" class="line-art"><rect x="5" y="5" width="24" height="32" rx="1.5"/><path d="M10 12h14M10 17h14M10 22h10M10 27h12"/><rect x="25" y="16" width="18" height="28" rx="3" class="fill-band"/><circle cx="34" cy="25" r="3.5" class="accent"/><path d="M31 39h6"/></svg>
+        <h3>A volunteer photographs a list</h3>
+        <p>One phone, one photo of the sheet on the wall. A vision model reads every row in the script it was written in.</p>
+      </li>
+      <li data-reveal>
+        <svg viewBox="0 0 48 48" aria-hidden="true" class="line-art"><rect x="6" y="8" width="7" height="7" rx="1.5"/><path d="M17 11.5h25"/><rect x="6" y="20.5" width="7" height="7" rx="1.5"/><path d="M17 24h25"/><rect x="6" y="33" width="7" height="7" rx="1.5"/><path d="M17 36.5h18"/><path d="M7.5 11.5l2 2 3.5-4M7.5 24l2 2 3.5-4" class="accent"/></svg>
+        <h3>A person checks every row</h3>
+        <p>The volunteer compares each row with the photo and fixes it. Nothing is published until every row is ticked.</p>
+      </li>
+      <li data-reveal>
+        <svg viewBox="0 0 48 48" aria-hidden="true" class="line-art"><path d="M6 12h22M6 19h16M6 37h20"/><rect x="4" y="24" width="30" height="8" rx="1.5" class="accent"/><path d="M8 28h20" class="accent"/><path class="flame" d="M41 21c2 3 3.5 5 3.5 7a3.5 3.5 0 0 1-7 0c0-2 1.5-4 3.5-7z"/></svg>
+        <h3>A family finds the one line</h3>
+        <p>Names match across scripts and spellings. A saved search checks every new list, and shows only the matching line, after a question only family would know.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-clay" aria-labelledby="after-h">
+  <div class="section-inner">
+    <h2 id="after-h" data-reveal>After the headlines</h2>
+    <p class="section-lead" data-reveal>On 2 December 2026 Nepal declared 3,915 missing people dead. It was the last big headline about the flood. For many families the search is not over, and the lists are coming down from the walls.</p>
+    <dl class="figures">
+      <div data-reveal><dt>3,915</dt><dd>missing people declared dead on 2 Dec 2026</dd></div>
+      <div data-reveal><dt>112 <span>of</span> 1,451</dt><dd>recovered bodies formally identified</dd></div>
+      <div data-reveal><dt>about 1,370</dt><dd>reported missing, but in neither count. Our own arithmetic (5,285 minus 3,915); the totals may overlap.</dd></div>
+    </dl>
+    <p class="sources" data-reveal>Sources: <a href="https://www.malaymail.com/news/world/2026/12/03/nepal-declares-3915-missing-dead-after-august-glacier-flood-54-of-them-malaysians/245766">Malay Mail (AFP), 3 Dec</a>, <a href="https://theannapurnaexpress.com/story/69266/">Annapurna Express</a>, <a href="https://ekantipur.com/news/2026/10/08/en/179145471290229291.html">Kantipur, 8 Oct</a>, <a href="https://english.onlinekhabar.com/ndrrma-details-missing-bhotekoshi-floods.html">Onlinekhabar, 8 Nov</a>. <a href="https://github.com/gaatum/diyo/blob/main/docs/IMPORTANCE.md">Why this matters</a>.</p>
+  </div>
+</section>
+
+<section class="section section-paper" aria-label="Privacy and related work">
+  <div class="section-inner two-col">
+    <div data-reveal>
+      <h2>Built to protect the people on the lists</h2>
+      <ul class="promises">
+        <li>You only see "possible match", with a score and the reasons.</li>
+        <li>To see where a person is listed, you answer a question only family would know.</li>
+        <li>Only the one matching line is ever shown, never the whole list.</li>
+        <li>Children are never shown. You are pointed to the Red Cross or police desk.</li>
+      </ul>
+    </div>
+    <div data-reveal>
+      <h2>Others working on this</h2>
+      <ul class="others">
+        <li><strong>Nepal Red Cross and ICRC Family Links</strong> run the official tracing services.</li>
+        <li><strong>Khoj, MILAN, rasuwa-flood-finder and Central Missing-Person Resolution</strong> search records that are already typed.</li>
+        <li><strong>rasuwaflood.org</strong> archives the news.</li>
+      </ul>
+      <p>Diyo is the step before them all: paper lists into checked records. It points families to the Red Cross or police desk; it does not replace them.</p>
+    </div>
+  </div>
+  <div class="section-inner closing" data-reveal>
+    <a class="btn" href="search.html">Search for someone</a>
+    <a href="about.html">About Diyo and its limits</a>
+  </div>
+</section>
+
 </main>
-<footer>All people are invented for this demo. <a href="about.html">About and limits</a></footer>
-<script src="search.js"></script></body></html>
+<footer class="site-foot"><div class="foot-inner"><p><strong>Demo.</strong> Every person, list and photo here is made up. Diyo is a hackathon prototype, not an official tracing service.</p><nav aria-label="Footer"><a href="about.html">About and limits</a><a href="https://github.com/gaatum/diyo">Source code</a><a href="https://github.com/gaatum/diyo/blob/main/docs/LIMITATIONS.md">Limitations</a></nav></div></footer>
+<script src="site.js"></script></body></html>
