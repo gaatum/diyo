@@ -123,7 +123,7 @@
     add('Name as written on the list', r.listed_name, 'listed-name');
     add('Where the list was posted', r.site);
     add('Date of the photo', r.photo_date);
-    add('Kind of list', r.list_type);
+    add('Kind of list', r.list_kind || r.list_type);
     box.appendChild(dl);
     if (r.crop_url) box.appendChild(el('img', { src: r.crop_url, alt: 'Photo of the single line on the posted list' }));
     if (r.next_step) box.appendChild(el('p', { text: r.next_step }));

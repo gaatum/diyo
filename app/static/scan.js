@@ -35,14 +35,41 @@
   $('photo').addEventListener('change', function () {
     var f = $('photo').files[0], p = $('preview');
     if (p.src) URL.revokeObjectURL(p.src);
-    if (f) { p.src = URL.createObjectURL(f); show(p, true); } else { show(p, false); }
+    if (f) { sampleFile = null; show($('sample-chosen'), false); p.src = URL.createObjectURL(f); show(p, true); } else if (!sampleFile) { show(p, false); }
   });
+
+  // ---- sample lists (public demo without a reading service)
+  var sampleFile = null;
+  fetch('/api/samples').then(function (r) { return r.ok ? r.json() : { samples: [] }; }).then(function (j) {
+    var list = (j && j.samples) || [];
+    if (!list.length) return;
+    list.forEach(function (s) {
+      $('samples').appendChild(el('button', { type: 'button', class: 'secondary', text: 'Use sample list ' + s.id, on: { click: function () { useSample(s); } } }));
+    });
+    show($('sample-box'), true);
+  }).catch(function () {});
+
+  function useSample(s) {
+    showErr('scan-err', '');
+    fetch(s.file).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }).then(function (b) {
+      var name = s.file.split('/').pop();
+      sampleFile = new File([b], name, { type: b.type || 'image/jpeg' });
+      $('photo').value = '';
+      var p = $('preview');
+      if (p.src) URL.revokeObjectURL(p.src);
+      p.src = URL.createObjectURL(sampleFile); show(p, true);
+      $('site').value = s.site; $('list_type').value = s.list_type;
+      if (s.photo_date) $('photo_date').value = s.photo_date;
+      $('sample-chosen').textContent = 'Sample list ' + s.id + ' chosen. Now tap "Read list".';
+      show($('sample-chosen'), true);
+    }).catch(function () { showErr('scan-err', 'Could not load the sample list. Try again.'); });
+  }
 
   // ---- scan
   $('scan-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     showErr('scan-err', '');
-    var f = $('photo').files[0];
+    var f = $('photo').files[0] || sampleFile;
     if (!code()) return showErr('scan-err', 'Enter the volunteer code first.');
     if (!f) return showErr('scan-err', 'Take or choose a photo of the list.');
     if (!$('site').value.trim()) return showErr('scan-err', 'Say where the list is posted.');
@@ -88,7 +115,7 @@
     state = { postingId: resp.posting_id, img: img, rows: [] };
     (x.rows || []).forEach(function (r) { state.rows.push(makeRow(r)); });
     $('list-info').textContent = [x.title, x.list_date].filter(Boolean).join(' · ') +
-      (x.engine ? '  (read by: ' + x.engine + ')' : '');
+      (x.engine ? '  (read by: ' + ({ cache: 'saved demo reading', vision: 'vision model', tesseract: 'Tesseract' }[x.engine] || x.engine) + ')' : '');
     var w = $('warnings'); w.textContent = '';
     (x.warnings || []).forEach(function (t) { w.appendChild(el('div', { class: 'warnbox', role: 'status', text: t })); });
     if (!state.rows.length) w.appendChild(el('div', { class: 'warnbox', text: 'No rows were found. You can add rows by hand, or go back and try a clearer photo.' }));
@@ -224,7 +251,7 @@
   $('again').addEventListener('click', function () {
     if (state && state.img && state.img.blobUrl) URL.revokeObjectURL(state.img.blobUrl);
     state = null; $('cards').textContent = ''; show($('cards'), true);
-    $('photo').value = ''; show($('preview'), false); $('fullphoto').removeAttribute('src');
+    $('photo').value = ''; sampleFile = null; show($('sample-chosen'), false); show($('preview'), false); $('fullphoto').removeAttribute('src');
     ['s-photo', 's-code'].forEach(function (id) { show($(id), true); });
     show($('s-done'), false); window.scrollTo(0, 0);
   });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scan a posted list</title>
+<title>Scan a posted list - Diyo</title>
 <style>
 :root{--bg:#f6f4ef;--ink:#1d2330;--mute:#5b6372;--line:#d4d0c6;--card:#fff;--accent:#1b5e9b;--ok:#17703a;--warn:#fff1c2;--warnline:#c98a00;--bad:#a4262c}
 *{box-sizing:border-box}
@@ -51,18 +51,24 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .fullphoto{margin-top:.6rem}
 .fullphoto img{max-width:100%;border:1px solid var(--line);border-radius:8px}
 .sr{position:absolute;left:-9999px}
+.topnav{max-width:760px;margin:0 auto;padding:.8rem 1rem 0;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline}
+.topnav .brand{font-weight:700;font-size:1.3rem;color:var(--accent);text-decoration:none;margin-right:auto}
+.topnav a{color:var(--ink);padding:.4rem 0}
+.topnav a[aria-current=page]{font-weight:700;border-bottom:3px solid var(--accent)}
+.samples{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 .2rem}
 @media (max-width:420px){.grid{grid-template-columns:1fr}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="banner">Demo. Every person and list here is made up.</div>
+<header class="topnav"><a class="brand" href="index.html">Diyo</a><nav aria-label="Main"><a href="index.html">Search</a> <a href="watch.html">My watches</a> <a href="scan.html" aria-current="page">Volunteer</a> <a href="about.html">About</a></nav></header>
 <main>
 <h1>Scan a posted list</h1>
 
 <section id="s-code" aria-labelledby="h-code">
   <h2 id="h-code">1. Volunteer code</h2>
-  <p class="hint">Only volunteers can scan lists. The code is kept on this phone.</p>
+  <p class="hint">Only volunteers can scan lists. The code is kept on this phone. In this demo the code is <strong>demo</strong>.</p>
   <label for="code">Volunteer code</label>
   <input id="code" type="password" autocomplete="off">
   <div id="code-saved" class="hint" hidden></div>
@@ -71,6 +77,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section id="s-photo" aria-labelledby="h-photo">
   <h2 id="h-photo">2. Photo of the list</h2>
   <form id="scan-form" novalidate>
+    <div id="sample-box" hidden>
+      <p class="hint">This demo can read only its sample lists (it has no photo-reading service for new photos). Pick one to scan:</p>
+      <div id="samples" class="samples"></div>
+      <div id="sample-chosen" class="hint" role="status" hidden></div>
+    </div>
     <label for="photo">Take or choose a photo</label>
     <input id="photo" type="file" accept="image/*" capture="environment">
     <p class="hint">Hold the phone square to the paper, in good light, with the whole sheet in view.</p>

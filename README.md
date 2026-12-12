@@ -16,7 +16,22 @@ pinned: false
 
 > Demo only. Every person, list and photo in this app is made up.
 
-**Live demo:** _link added after deploy_ (volunteer code: `demo`)
+**Live demo:** https://diyo.onrender.com (volunteer code: `demo`)
+
+### Try it in two minutes
+
+1. On the home page, search for `செல்வம்` (Tamil for Selvam), age `62`, sex
+   Male. Tap "Watch for new lists" and keep the private link it gives you.
+2. Open **Volunteer** in the menu (`/scan.html`), enter the code `demo`, tap
+   "Use sample list L05", then "Read list".
+3. Tick "Checked against photo" on all 12 rows and tap "Publish".
+4. Open your private link: a new possible match. Answer the home-town
+   question with `Trichy` to see the one row from the photo.
+
+The free server sleeps after about 15 idle minutes, so the first visit can
+take up to a minute. When it sleeps or restarts, everything resets to the demo
+data. This demo has no photo-reading service, so it reads only the sample
+lists; see [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Documentation
 

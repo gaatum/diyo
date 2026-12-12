@@ -11,6 +11,9 @@ Read this before quoting any number from Diyo.
   and trained volunteers on the ground. We do not have that partner.
 * **The public demo uses the volunteer code `demo`**, so anyone can publish
   a list. A real deployment would give codes only to trained volunteers.
+* **The public demo has no photo-reading service** (no API key is set), so
+  it reads only the two sample lists it ships with (L04 and L05), from a saved
+  reading. Any other photo gets a clear message instead of being read.
 
 ## Reading photos (OCR)
 
@@ -83,16 +86,23 @@ by a native speaker.
 * **The privacy gate raises the bar; it is not a lock.** Someone who already
   knows a family's home village can pass it. Rate limits are per IP and kept
   in memory.
-* Records of children are never revealed, but they are still stored.
+* Three wrong answers lock a listed person for an hour, counted across all
+  searches. The flip side: a stranger guessing wrong can also lock out the
+  real family for that hour. They can still go to a Red Cross or police desk.
+* Records of children are never revealed, but they are still stored. A match
+  is treated as a child when the list gives an age under 18 or when the
+  searcher typed an age under 18. A child on a list with no age, searched for
+  without an age, is not caught by this rule.
 
 ## Deploy
 
-* The app has been run and tested from the same files the Docker image
-  holds, but the Docker image build itself has not been tested in our
-  environment. If the Tesseract language packages fail to install, pin the
-  base image to `python:3.12-slim-bookworm`.
-* On a free host, data published live is lost when the service restarts;
-  the demo lists reload on start.
+* The Docker image builds and runs on Render's free plan
+  (https://diyo.onrender.com). If the Tesseract language packages fail to
+  install elsewhere, pin the base image to `python:3.12-slim-bookworm`.
+* On a free host, data published live is lost when the service restarts or
+  goes to sleep (after about 15 idle minutes); the demo lists and the demo
+  saved search reload on start, so saved-search links made by visitors stop
+  working after a restart.
 
 ## What the demo does not do
 

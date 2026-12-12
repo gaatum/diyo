@@ -28,4 +28,6 @@ USER app
 EXPOSE 7860
 
 # ANTHROPIC_API_KEY (optional) and SCAN_MODEL come from the host's environment.
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-7860}"]
+# --proxy-headers: behind the host's proxy, take each visitor's address from
+# X-Forwarded-For so rate limits are per visitor, not shared by everyone.
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-7860} --proxy-headers --forwarded-allow-ips='*'"]
