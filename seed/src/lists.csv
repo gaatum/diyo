@@ -1,0 +1,13 @@
+list_id,site,district,date,list_type,script,style,image,n_rows
+L01,"District hospital, injured ward (demo)",Chitwan,2026-08-28,injured,dev,printed,L01_hospital_injured_printed.png,16
+L02,Unidentified bodies photo board (demo),Kaski,2026-08-29,unidentified_body,dev,printed,L02_unidentified_bodies_board.png,12
+L03,Army camp rescued register (demo),Rasuwa,2026-08-29,rescued,lat,typed,L03_rescue_camp_typed.png,18
+L04,Teaching hospital admissions (demo),Kathmandu,2026-08-30,injured,dev,printed_angled_photo,L04_teaching_hospital_angled_photo.jpg,15
+L05,Relief camp arrivals (demo),Chitwan,2026-08-31,rescued,dev,handwritten,L05_relief_camp_handwritten.jpg,12
+L06,"State helpline, family reports (demo)",Chennai,2026-09-01,missing,ta,printed,L06_tamil_helpline_missing.png,14
+L07,"Community association, family reports (demo)",Hyderabad,2026-09-02,missing,te,handwritten,L07_telugu_association_handwritten.jpg,12
+L08,"Ward office: missing list before death declaration, 3-day objection notice (demo)",Rasuwa,2026-10-20,declaration_notice,dev,printed,L08_ward_declaration_notice.png,16
+L09,"Consular list, nationals unaccounted for (demo)",Kathmandu,2026-09-05,missing,lat,data_only,,60
+L10,District office missing register (demo),Nuwakot,2026-09-10,missing,dev,data_only,,70
+L11,District office missing register (demo),Rasuwa,2026-09-12,missing,dev,data_only,,90
+L12,Hospital discharge list (demo),Kathmandu,2026-09-04,injured,lat,data_only,,40

@@ -2,7 +2,8 @@
 phone-style wall photos, with a hidden answer key.
 
 Usage: python make_lists.py OUT_DIR [seed] [hard]
-Writes OUT_DIR/img/*.jpg and OUT_DIR/truth.json
+Writes OUT_DIR/img/*.jpg and OUT_DIR/truth.json (each row also has "box" [x0,y0,x1,y1]
+and "quad" (4 corner points) in pixels of the written image)
 """
 import json
 import math
@@ -143,7 +144,10 @@ def render(script, style, rows, title, rng):
             else:
                 f = ImageFont.truetype(font_path, 38, layout_engine=ImageFont.Layout.RAQM)
                 d.text((x, y + 14), val, font=f, fill=ink)
-    return img
+    # one box per data row, in pixels of this flat page: [x0, y0, x1, y1]
+    boxes = [[40 if hand else 50, y0 + (i + 1) * row_h, W - (40 if hand else 50), y0 + (i + 2) * row_h]
+             for i in range(len(rows))]
+    return img, boxes
 
 
 def find_coeffs(dst, src):
@@ -156,7 +160,12 @@ def find_coeffs(dst, src):
     return np.linalg.solve(A, B).tolist()
 
 
-def wall_photo(paper, rng, severity):
+def _project(c, pt):
+    den = c[6] * pt[0] + c[7] * pt[1] + 1
+    return (c[0] * pt[0] + c[1] * pt[1] + c[2]) / den, (c[3] * pt[0] + c[4] * pt[1] + c[5]) / den
+
+
+def wall_photo(paper, rng, severity, boxes=None):
     """Paste paper on a wall, apply perspective, uneven light, blur, noise, JPEG."""
     pw, ph = paper.size
     margin = 260
@@ -164,7 +173,8 @@ def wall_photo(paper, rng, severity):
     wall = Image.new("RGB", (W, H), (rng.randint(150, 185), rng.randint(140, 170), rng.randint(120, 150)))
     noise = (np.random.default_rng(rng.randint(0, 10**6)).normal(0, 9, (H, W, 1))).repeat(3, 2)
     wall = Image.fromarray(np.clip(np.asarray(wall, dtype=float) + noise, 0, 255).astype("uint8"))
-    wall.paste(paper.rotate(rng.uniform(-2, 2) * severity, expand=False, fillcolor=(160, 150, 130)), (margin, margin))
+    ang = rng.uniform(-2, 2) * severity
+    wall.paste(paper.rotate(ang, expand=False, fillcolor=(160, 150, 130)), (margin, margin))
     # perspective: shrink one side as if shot from an angle
     s = 0.10 + 0.16 * severity
     k = rng.choice([0, 1])
@@ -190,7 +200,28 @@ def wall_photo(paper, rng, severity):
     # phone-ish resolution
     target_w = int(1600 - 500 * severity)
     img = img.resize((target_w, int(H * target_w / W)), Image.LANCZOS)
-    return img
+    if boxes is None:
+        return img
+    # forward-map each row box (paper -> rotated -> pasted -> perspective -> resized)
+    fwd = find_coeffs(src, dst)
+    th = math.radians(ang)
+    c, sn = math.cos(th), math.sin(th)
+    sc = target_w / W
+
+    def fmap(pt):
+        dx, dy = pt[0] - pw / 2, pt[1] - ph / 2
+        x, y = pw / 2 + dx * c + dy * sn + margin, ph / 2 - dx * sn + dy * c + margin
+        x, y = _project(fwd, (x, y))
+        return x * sc, y * sc
+
+    out = []
+    for (x0, y0, x1, y1) in boxes:
+        pts = [fmap(q) for q in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        out.append({"box": [max(0, round(min(xs))), max(0, round(min(ys))),
+                            min(img.width, round(max(xs))), min(img.height, round(max(ys)))],
+                    "quad": [[round(q[0]), round(q[1])] for q in pts]})
+    return img, out
 
 
 def main():
@@ -218,8 +249,14 @@ def main():
     for i, (script, style, cond, sev) in enumerate(plan):
         rows = make_rows(script, 12, rng)
         title = rng.choice(POOLS[script]["titles"])
-        paper = render(script, style, rows, title, rng)
-        img = paper if cond == "flat" else wall_photo(paper, rng, sev)
+        paper, flat_boxes = render(script, style, rows, title, rng)
+        if cond == "flat":
+            img = paper
+            boxes = [{"box": b, "quad": [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]} for b in flat_boxes]
+        else:
+            img, boxes = wall_photo(paper, rng, sev, flat_boxes)
+        for r, b in zip(rows, boxes):
+            r["box"], r["quad"] = b["box"], b["quad"]
         name = f"list{i:02d}.jpg"
         img.save(os.path.join(out, "img", name), quality=72 if cond == "wall" else 90)
         truth.append({"file": name, "script": script, "style": style, "condition": cond, "severity": sev, "title": title, "rows": rows})

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: wallfind
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/stats
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      - key: VOLUNTEER_CODE
+        value: demo
+      - key: SCAN_MODEL
+        value: claude-opus-5-5
+      - key: ANTHROPIC_API_KEY
+        sync: false   # optional: leave empty for demo mode with pre-read scans
