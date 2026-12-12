@@ -1,0 +1,5 @@
+list00.jpg deva print wall sev=1.6 name_found=1.00 name_cer=0.00 age_ok=0.67 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list01.jpg deva hand  wall sev=1.6 name_found=0.92 name_cer=0.03 age_ok=0.75 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list02.jpg tam  hand  wall sev=1.6 name_found=0.83 name_cer=0.03 age_ok=0.92 sex_ok=1.00 place_cer=0.08 row_count=12/12
+list03.jpg tel  hand  wall sev=1.6 name_found=1.00 name_cer=0.00 age_ok=0.50 sex_ok=1.00 place_cer=0.00 row_count=12/12
+ALL 48 rows: name_found=0.938 name_cer=0.016 age_ok=0.708 sex_ok=1.000 place_cer=0.021

@@ -60,11 +60,11 @@ def score_rows(truth_rows, out_rows):
     base = score_text(truth_rows, lines)
     age_ok = sex_ok = 0
     place_cer = []
-    for r in truth_rows:
-        # match to the output row with the closest name
-        best, bo = 9e9, None
-        for o in out_rows:
-            d = Levenshtein.distance(norm(r["name"]), norm(o.get("name", "")))
+    for ti, r in enumerate(truth_rows):
+        # match to the output row with the closest name; ties (repeated names) go to the nearest position
+        best, bo = (9e9, 9e9), None
+        for oi, o in enumerate(out_rows):
+            d = (Levenshtein.distance(norm(r["name"]), norm(o.get("name", ""))), abs(oi - ti))
             if d < best:
                 best, bo = d, o
         if bo is None:

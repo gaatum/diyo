@@ -1,0 +1,5 @@
+list00.jpg deva print wall sev=1.6 name_found=0.00 name_cer=0.71
+list01.jpg deva hand  wall sev=1.6 name_found=0.00 name_cer=0.76
+list02.jpg tam  hand  wall sev=1.6 name_found=0.00 name_cer=0.69
+list03.jpg tel  hand  wall sev=1.6 name_found=0.00 name_cer=0.63
+ALL 48 rows: name_found=0.000 name_cer=0.698

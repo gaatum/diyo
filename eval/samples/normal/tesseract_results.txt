@@ -1,0 +1,11 @@
+list00.jpg deva print flat sev=0.0 name_found=0.83 name_cer=0.01
+list01.jpg deva print wall sev=0.5 name_found=0.58 name_cer=0.07
+list02.jpg deva print wall sev=1.0 name_found=0.08 name_cer=0.36
+list03.jpg deva hand  flat sev=0.0 name_found=0.25 name_cer=0.19
+list04.jpg deva hand  wall sev=0.6 name_found=0.33 name_cer=0.12
+list05.jpg tam  print wall sev=0.5 name_found=0.17 name_cer=0.16
+list06.jpg tam  hand  wall sev=0.6 name_found=0.00 name_cer=0.35
+list07.jpg tel  print wall sev=0.5 name_found=0.50 name_cer=0.13
+list08.jpg tel  hand  wall sev=0.6 name_found=0.00 name_cer=0.21
+list09.jpg latn print wall sev=0.5 name_found=0.67 name_cer=0.13
+ALL 120 rows: name_found=0.342 name_cer=0.172

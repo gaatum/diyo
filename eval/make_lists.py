@@ -1,7 +1,7 @@
 """Generate synthetic posted lists (fictional people) as clean scans and as
 phone-style wall photos, with a hidden answer key.
 
-Usage: python make_lists.py OUT_DIR [seed]
+Usage: python make_lists.py OUT_DIR [seed] [hard]
 Writes OUT_DIR/img/*.jpg and OUT_DIR/truth.json
 """
 import json
@@ -211,6 +211,9 @@ def main():
         ("tel", "hand", "wall", 0.6),
         ("latn", "print", "wall", 0.5),
     ]
+    if len(sys.argv) > 3 and sys.argv[3] == "hard":
+        plan = [("deva", "print", "wall", 1.6), ("deva", "hand", "wall", 1.6),
+                ("tam", "hand", "wall", 1.6), ("tel", "hand", "wall", 1.6)]
     truth = []
     for i, (script, style, cond, sev) in enumerate(plan):
         rows = make_rows(script, 12, rng)

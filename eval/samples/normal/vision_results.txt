@@ -1,0 +1,11 @@
+list00.jpg deva print flat sev=0.0 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list01.jpg deva print wall sev=0.5 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list02.jpg deva print wall sev=1.0 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list03.jpg deva hand  flat sev=0.0 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list04.jpg deva hand  wall sev=0.6 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list05.jpg tam  print wall sev=0.5 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list06.jpg tam  hand  wall sev=0.6 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list07.jpg tel  print wall sev=0.5 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list08.jpg tel  hand  wall sev=0.6 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+list09.jpg latn print wall sev=0.5 name_found=1.00 name_cer=0.00 age_ok=1.00 sex_ok=1.00 place_cer=0.00 row_count=12/12
+ALL 120 rows: name_found=1.000 name_cer=0.000 age_ok=1.000 sex_ok=1.000 place_cer=0.000
