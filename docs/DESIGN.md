@@ -10,6 +10,75 @@ This document describes how the app works. For why it exists see
 [IMPORTANCE.md](IMPORTANCE.md); for what it cannot do see
 [LIMITATIONS.md](LIMITATIONS.md).
 
+## Scope and status
+
+This section is the agreed definition of what Diyo is. Anyone changing the
+code should check their change against it first.
+
+### What Diyo is
+
+A web app that turns phone photos of paper lists posted after a disaster
+into checked, searchable records, and lets a family search those records
+across scripts, or keep a search running, without the lists themselves
+ever being exposed. The demo is set after the 2026 Rasuwa flood in Nepal and
+uses only made-up people.
+
+### What Diyo is not
+
+* Not a registry of the missing or the dead, and not an official tracing
+  service. It never says a person is alive or dead.
+* Not a place to browse lists. There is no list view and no export.
+* Not a replacement for the Red Cross, the police or other tracing services;
+  it points families to them.
+
+### Built and working now
+
+| Feature | Where |
+|---|---|
+| Volunteer scan: photo upload with site, list type and date | `scan.html`, `POST /api/scan` |
+| Reading rows from the photo: demo cache, vision model, Tesseract fallback | `app/extract.py` |
+| Row-by-row check against the photo; publish refused until every row is ticked | `scan.html`, `POST /api/postings/{id}/publish` |
+| Search by name in Nepali, Tamil, Telugu or English, plus one more detail | `index.html`, `POST /api/search`, `app/match.py` |
+| "Why this matched" lines in terms of what the family typed | `app/match.py` |
+| Privacy gate: a check question before any reveal, three tries, one-row crop only | `app/gate.py` |
+| Children's records never revealed; a reference code for the Red Cross or police desk instead | `app/gate.py` |
+| Saved searches with alerts when a newly published list holds a possible match | `watch.html`, `POST /api/watch` |
+| Made-up demo data (8 list images, 2 saved searches) loaded on start | `seed/`, `app/seed.py` |
+| Tests, photo-reading test and matching test | `tests/`, `eval/` |
+| Docker image and Render configuration | `Dockerfile`, `render.yaml` |
+
+### Out of scope, on purpose
+
+* Photos of people or face matching.
+* User accounts and logins for families.
+* Scraping or importing lists from websites, social media or news.
+* DNA, fingerprints or any biometric data.
+* Real people's data of any kind.
+* SMS or email alerts, and a translated interface.
+
+### Remaining before the deadline
+
+1. Deploy on Render and check the demo flow on the live site.
+2. Add the live-demo link to the README.
+3. Test reading on lists written by hand by real people, and report the result.
+4. Reduce false alarms for people who are on no list (see
+   [LIMITATIONS.md](LIMITATIONS.md)) without losing the right person in the
+   demo story.
+5. Record the demo video from [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+
+### Rules for any change
+
+* The demo story must keep working end to end: the saved search for
+  "செல்வம்" fires when the handwritten camp list L05 is published, the check
+  question asks for his home town, "Trichy" passes, and only row 10 is shown.
+  The near-namesake (R. Selvam, 31, Salem) must not rank first.
+* The privacy gate must not get weaker: no list view or export, a name plus
+  one more detail to search, the check question before any reveal, three
+  tries, one row per reveal, and no reveal for children.
+* Nothing is published without a person checking every row.
+* All data stays made up.
+* `pytest` must pass.
+
 ## 1. Architecture
 
 ```

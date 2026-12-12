@@ -20,6 +20,9 @@ pinned: false
 
 ## Documentation
 
+What is being built, what is out of scope and what remains: see
+[Scope and status](docs/DESIGN.md#scope-and-status).
+
 | Document | What is in it |
 |---|---|
 | [docs/IMPORTANCE.md](docs/IMPORTANCE.md) | Why this problem matters, with numbers and sources |
