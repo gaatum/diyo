@@ -1,38 +1,54 @@
-# Demo video script (target 1:50, hard limit 2:00)
+# Demo video script
 
-English narration, no faces needed. About 250 spoken words, 1:45 to 1:50 at a
-calm pace. Everyone in the story is made up: the daughter is "Kavitha" and her
-father is "K. Selvam", 63, a pilgrim from Tiruchirappalli (Trichy).
+Target 1:48, hard stop 2:00 (judges stop watching at 2:00). English narration over screen recording, no faces. Public link (YouTube unlisted or public, or Loom with public view).
 
-Set-up in the running app (volunteer code `demo`):
+Narration is 240 words, about 1:40 at a calm 145 words a minute, plus short pauses. If a read-through runs past 1:52, cut in this order: scene 2, then the second sentence of scene 8.
 
-* Kavitha's saved search is preloaded: open `/watch.html#w_demo_selvam`
-  (name "செல்வம்", age 62, male; home town left out so the check question
-  asks for it).
-* The handwritten camp list `seed/img/L05_relief_camp_handwritten.jpg` is not
-  yet published. Scanning it in the volunteer screen triggers the alert. Its
-  row 10 reads "के. सेल्भम ६३ पु तिरुची, तमिलनाडु".
-* The child in the privacy shot is "Vemula Shrinivas", 12, from Hyderabad
-  (published on the typed army camp list L03).
+Everyone in the story is made up: Kavitha (daughter, Tamil Nadu) and her father K. Selvam, 63, a pilgrim from Tiruchirappalli (Trichy).
 
-| Time | On screen | Narration |
-|---|---|---|
-| 0:00–0:12 | The 3 Dec AFP headline "Nepal declares 3,915 missing dead" (Malay Mail), then a plain card: 1,451 bodies, 112 named, about 1,300 in neither count | "On December 3rd, Nepal declared 3,915 flood victims dead. That was the last headline. But only 112 of 1,451 recovered bodies have names, and about 1,300 people are in neither count." |
-| 0:12–0:24 | Made-up list images: L04 angled photo, L03 typed register, L08 ward notice. Caption: "Made-up examples" | "For families, the answers are on paper: lists taped to walls in districts they may never reach." |
-| 0:24–0:38 | Family view. Kavitha searches "செல்வம்", 62, male. Results show her own helpline report and a different Selvam, aged 31, from Salem, ranked low. She taps "Keep watching" | "Kavitha's father, Selvam, was on a pilgrimage. She searches in Tamil and finds only her own report and a different Selvam, aged 31. She saves the search." |
-| 0:38–0:58 | Volunteer view. Upload L05, the handwritten Nepali camp list. Twelve rows appear, each beside its crop of the photo. The volunteer fixes one field, ticks every row and taps "Publish" | "Two days later, a volunteer at a camp photographs a handwritten list. The app reads every row, and the volunteer checks each one against the photo. Nothing is saved unchecked." |
-| 0:58–1:20 | Kavitha's watch page: a new possible match. The check question asks for his home town. She types "Trichy". The reveal shows the one-row crop "के. सेल्भम ६३ पु तिरुची, तमिलनाडु", the kind of list, the site, the date, and why it matched | "Her page alerts her. First the app asks a detail only family would know: his home town. Then it shows the row exactly as written, in Nepali script, and why it matched: name across scripts, age, and town. It never says alive or dead. It tells her where to ask next." |
-| 1:20–1:30 | Search "Shrinivas Vemula", 12, male. The app says the record may concern a child and gives a reference code for the Red Cross or police desk, with no details. Caption: "No browsing. No bulk export." | "Children's records are never shown; families are sent to the Red Cross. Nobody can browse or export the lists." |
-| 1:30–1:40 | Accuracy card (from `eval/RESULTS.md` and `eval/match_eval.py`) | "On our made-up wall photos, the scanner read every name exactly, and 94% in very poor photos. Searches found the right person first 89 times out of 91. Namesakes are common, so every match must be confirmed in person." |
-| 1:40–1:55 | Names on a card: Khoj, Central Missing-Person Resolution, rasuwa-flood-finder, MILAN, rasuwaflood.org, ICRC Family Links, Nepal Red Cross | "Khoj, Central Missing-Person Resolution, rasuwa-flood-finder, MILAN and rasuwaflood.org work with records that are already typed. ICRC Family Links and the Nepal Red Cross run official tracing. We built the step before theirs: paper into records. All data here is made up, and real use needs a partner like the Red Cross." |
+## Before you record (15 minutes)
 
-## Recording notes
+1. **Warm the site.** Open https://diyo.onrender.com/api/stats about two minutes before recording. The free server sleeps after about 15 idle minutes and the first visit can take 30 to 60 seconds. Reload until it answers.
+2. **Check it is in the fresh state.** /api/stats must say `{"postings":6,"records":88,"sites":6}`. If it says 7 postings, L05 is already published (from a rehearsal) and the alert will not fire again. Reset it: in the Render dashboard, open the diyo service and use Manual Deploy > "Restart service" (or "Deploy latest commit"), wait until /api/stats shows 6 again.
+3. **Mind the rate limit.** 30 searches an hour per visitor address. Rehearse at most twice, then reset as in step 2.
+4. **Browser.** Desktop Chrome, a clean window (no bookmarks bar, no other tabs), window about 1280 x 800, page zoom 125%. Desktop width matters: on a phone the one-row crop is a thin strip that is hard to read.
+5. **Have the Tamil name ready to paste**: `செல்வம்` (keep it in a text file; typing Tamil on camera is slow).
+6. **Make the four cards** (Google Slides or Canva, 16:9, plain dark text on white, big type). Text is in the scenes below.
+7. **Recorder.** OBS, Loom, or the Windows Game Bar (Win + Alt + R). Record the screen first, then record the narration separately and lay it over the video. Speed up slow parts (ticking 12 rows) in the editor; do not rush the voice.
 
-* Record the app first, then lay the narration over it. Cut screen time to fit
-  the voice.
-* Keep the alert and check question (0:58–1:20) at full length.
-* If you are over 2:00, cut the 0:12–0:24 shot first, then the accuracy line.
-* Show the headline as a screenshot with the source visible, or retype it on a
-  card with the source named. Do not show real people's names from news photos.
-* On a free host the app sleeps when idle: open it a minute before recording.
-  A restart reloads the demo lists, so you can run the scene again.
+## Scenes
+
+| # | Time | On screen (URL and clicks) | Narration |
+|---|---|---|---|
+| 1 | 0:00–0:16 | **Card A**: the headline as a screenshot of Malay Mail (AFP), 3 Dec 2026, "Nepal declares 3,915 missing dead after August glacier flood", with the source visible. Do not show any real person's face or name from news photos. Then **Card B**: "3,915 declared dead (2 Dec)  ·  1,451 bodies recovered, 112 named  ·  5,285 reported missing (NDRRMA, Oct)  ·  about 1,370 in neither count (our own arithmetic)" | "On December 3rd, Nepal declared 3,915 flood-missing people dead. That was the last big headline. But only 112 of 1,451 recovered bodies have names, and by our own count about 1,370 people reported missing are in neither number." |
+| 2 | 0:16–0:24 | The made-up list images one after another, 2 to 3 seconds each: `L04_teaching_hospital_angled_photo.jpg`, `L05_relief_camp_handwritten.jpg`, `L08_ward_declaration_notice.png` (from `seed/img/`). Caption: "Made-up lists we generated for this demo" | "Families look for answers on paper lists taped to walls, in districts and scripts they may never reach." |
+| 3 | 0:24–0:36 | https://diyo.onrender.com/ . Paste `செல்வம்` into Name, Age `62`, Sex Male, tap **Search**. Three possible matches appear with "Why this matched" lines (a strong one on a missing-persons list, an 82% one whose age is far off, a weak 71% one on a rescued list). Tap **Watch for new lists**, then **Open my watch page**, and copy the private link into your text file | "Kavitha's father Selvam was a pilgrim from Trichy. She searches in Tamil and finds her own missing report and two weaker namesakes. She saves the search." |
+| 4 | 0:36–0:51 | Click **Volunteer** in the menu (/scan.html). Volunteer code `demo`. Tap **Use sample list L05**, then **Read list**. Twelve rows appear, each beside its crop of the photo; pause on row 10 "के. सेल्भम ६३ पु तिरुची, तमिलनाडु". Tick **Checked against photo** on all 12 rows (speed this up 3x in editing), tap **Publish**. Hold on "12 records published. 2 family searches now have an alert." **Caption for the whole scene (required for honesty):** "Public demo: the reading of this sample list is pre-stored. With an API key, a vision model reads new photos." | "Days later, a volunteer photographs a handwritten Nepali camp list. A vision model reads each row, and the volunteer checks every row against its crop of the photo. Nothing is published unchecked." |
+| 5 | 0:51–1:09 | Open Kavitha's private watch link (backup: https://diyo.onrender.com/watch.html#w_demo_selvam). A new **Strong possible match**, with "compared across scripts (Tamil to Devanagari)" under Why this matched. Tap **See where**. Type `Trichy`, submit. The reveal shows the one-row crop from the photo, the site, the photo date, the kind of list and "This is a possible match, not a confirmation" with where to ask. Zoom in on the crop in editing | "Kavitha's page shows a new possible match, matched across scripts. First it asks something only family would know: his home town. Then it shows just that one line, as written, and where to ask. It never says alive or dead." |
+| 6 | 1:09–1:18 | Back to https://diyo.onrender.com/ . Search `Shrinivas Vemula`, age `12`, Male. The match shows "This may be a child. For their safety, details are shared only through the Red Cross or police desk. Give them reference ..." and no details. Caption: "No browsing. No bulk export." | "Children's records are never shown. Families get a reference for the Red Cross. Nobody can browse or export lists." |
+| 7 | 1:18–1:32 | **Card C, "Honest limits"**: "All people, lists and photos are made up · Right person ranked first: 89 of 91 test searches · False alarms: 16 of 20 searches for people on no list still showed a possible match · Photo reading tested on handwriting fonts, not real handwriting · Nepali text not checked by a native speaker · No humanitarian partner yet" | "Honest limits: everything here is made up. Matching put the right person first in 89 of 91 test searches, but false alarms are common, and we have not tested real handwriting." |
+| 8 | 1:32–1:48 | **Card D, "Others working on this"**: Khoj · MILAN · rasuwa-flood-finder · Central Missing-Person Resolution (search typed records) · rasuwaflood.org (news archive) · ICRC Family Links · Nepal Red Cross (official tracing). Bottom line: "Diyo: paper lists into checked records" | "Khoj, MILAN, rasuwa-flood-finder and Central Missing-Person Resolution search records already typed. rasuwaflood.org archives the news. ICRC Family Links and the Nepal Red Cross run official tracing. Diyo is the step before them all: paper into records." |
+| 9 | 1:48–1:52 | End card, no voice: "Diyo · github.com/gaatum/diyo · diyo.onrender.com (volunteer code: demo) · All data is made up" | (silence) |
+
+Why scene 4 needs the caption: the public demo has no API key, so "Read list" on L05 returns a reading stored with the sample (built from the generator's own row data), not a live model reading. The narration describes how Diyo works; the caption says what this recording shows. The real reading path was tested separately: see [LIMITATIONS.md](LIMITATIONS.md).
+
+
+## Recording checklist
+
+- [ ] /api/stats shows 6 postings right before you start.
+- [ ] Browser at desktop width, 125% zoom, no personal tabs, bookmarks or notifications visible (turn on Do Not Disturb).
+- [ ] Scene 3: three results visible; "Watch for new lists" saved; private link copied.
+- [ ] Scene 4: caption about the pre-stored reading is on screen; row 10 visible; all 12 ticked; publish message visible.
+- [ ] Scene 5: alert, "Tamil to Devanagari" reason, question, "Trichy", reveal with crop. This is the scene judges remember; keep it full length.
+- [ ] Scene 6: child protection message visible, no name or site shown.
+- [ ] Cards A to D spelled exactly as above; numbers match the README and [IMPORTANCE.md](IMPORTANCE.md) (3,915 / 1,451 / 112 / 5,285 / about 1,370 / 89 of 91 / 16 of 20).
+- [ ] Total length under 1:55. Check the exported file, not the editor timeline.
+- [ ] Captions burned in or uploaded, at least the scene 4 caption and Card C.
+- [ ] Upload, set to Public or Unlisted (anyone with the link), open the link in a private window to confirm it plays without signing in.
+- [ ] After recording, restart the Render service so judges see the fresh demo state (L05 unpublished).
+
+## Narration tips
+
+- Read slowly. Say "three thousand nine hundred and fifteen" in full; do not rush numbers.
+- Pronounce "Diyo" as DEE-yo, "Selvam" as SEL-vum, "Rasuwa" as RAH-soo-wah.
+- Record in a small room with soft furnishings; a phone voice memo held 20 cm away is fine.

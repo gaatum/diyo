@@ -23,15 +23,25 @@ pinned: false
 1. On the home page, search for `செல்வம்` (Tamil for Selvam), age `62`, sex
    Male. Tap "Watch for new lists" and keep the private link it gives you.
 2. Open **Volunteer** in the menu (`/scan.html`), enter the code `demo`, tap
-   "Use sample list L05", then "Read list".
+   "Use sample list L05", then "Read list". In this public demo, "Read list"
+   shows a stored reading of this made-up sample list; no model runs (see
+   below).
 3. Tick "Checked against photo" on all 12 rows and tap "Publish".
 4. Open your private link: a new possible match. Answer the home-town
    question with `Trichy` to see the one row from the photo.
 
 The free server sleeps after about 15 idle minutes, so the first visit can
 take up to a minute. When it sleeps or restarts, everything resets to the demo
-data. This demo has no photo-reading service, so it reads only the sample
-lists; see [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+data.
+
+**What the live demo does and does not show.** The public demo has no API
+key, so no vision model runs on it. "Read list" on the two sample lists (L04
+and L05) shows a reading stored with the made-up data, and any other photo
+gets a message instead of being read. The real reading path (vision model,
+then a person checks every row) is in `app/extract.py` and was tested
+separately on made-up wall photos: see [How well does it read
+photos?](#how-well-does-it-read-photos) and
+[docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Documentation
 
@@ -56,7 +66,7 @@ and whose body is waiting to be named is often a sheet of paper taped to a
 wall. Families go from site to site reading them.
 
 * After the 26 Aug 2026 Bhotekoshi flood in Rasuwa, Nepal, families fanned out
-  across more than ten districts. At Kathmandu's Teaching Hospital, "thousands
+  across at least six districts. At Kathmandu's Teaching Hospital, "thousands
   of photographs" were pasted on the walls and lists of the injured were posted
   on hospital walls; photos of 102 unidentified bodies were shown only in
   Pokhara ([Kathmandu Post, 27 Aug][kp27], [Kathmandu Post, 31 Aug][kp31]).
@@ -70,18 +80,20 @@ wall. Families go from site to site reading them.
 ## Why "after the headlines"
 
 The only time this was ever solved at scale, it was solved by headline
-attention: in Japan in 2011, about 5,000 volunteers typed in more than 10,000
-photos of shelter lists by hand because OCR of the time could not read them
+attention: in Japan in 2011, about 5,000 volunteers typed in photos of
+shelter lists by hand because OCR of the time could not read them
 ([Google 3.11 record, ch. 7][g311]). That only works while the world is
 watching.
 
 In Nepal the headlines have moved on. On 2 Dec 2026 the government declared
 3,915 missing people dead ([Annapurna Express][ae], [Malay Mail][mm]), while
-5,285 people had been officially reported missing in October and only 112
-bodies had been formally identified. By our count from those public figures,
-about 1,370 people are neither declared dead nor reported found, and we found
-no public accounting for them ([Nepalnews][nn]). 288-290
-Indian nationals were also reported missing ([The Wire][wire]), which is why
+5,285 people had been reported missing ([Kantipur, 8 Oct][kan],
+[Onlinekhabar, 8 Nov][ok]) and only 112 of 1,451 recovered bodies had been
+formally identified ([Malay Mail][mm]). By our own arithmetic (5,285 minus
+3,915), about 1,370 people are in neither count; officials say the totals may
+overlap, and we found no public accounting for them. Indian pilgrims were among
+the missing, including 37 from Tamil Nadu in the first days ([ThePrint][tp])
+and pilgrims from Telangana and Andhra Pradesh ([Siasat][sia]), which is why
 the demo includes Tamil and Telugu lists. Families who are still searching, or who want to contest a
 declaration, now have no volunteers, no news crews and lists that are
 being taken down from walls.
@@ -105,8 +117,10 @@ saved search checks it.
 5. **Privacy gate.** Before seeing where the list was posted, the family must
    answer one detail they did not type (usually the home village). Three
    wrong answers lock the result. Only the one matching row is ever shown,
-   never the whole sheet. Children (under 18) are never revealed; the family
-   gets a reference code for the Red Cross or police desk.
+   never the whole sheet. Children are never revealed when an age under 18 is
+   on the list or typed by the searcher; the family gets a reference code for
+   the Red Cross or police desk (see [docs/LIMITATIONS.md](docs/LIMITATIONS.md)
+   for the gap when no age is known).
 6. **Saved search with alerts.** A family can keep a search running. When any
    newly scanned list holds a possible match, their private page shows an
    alert.
@@ -116,8 +130,8 @@ in person" and names the desk to ask.
 
 ## How well does it read photos?
 
-See [`eval/RESULTS.md`](eval/RESULTS.md). On 120 invented rows photographed
-on walls at an angle, the vision model read 100% of names exactly; on 48 rows
+See [`eval/RESULTS.md`](eval/RESULTS.md). On 120 invented rows rendered to
+look like phone photos of lists on walls, the vision model read 100% of names exactly; on 48 rows
 in very poor photos, 94% of names but only 71% of ages. The free offline OCR
 engine (Tesseract) read 34% and 0%. Read the limits of that test before
 quoting it.
@@ -146,8 +160,9 @@ The public demo uses the volunteer code `demo`, so anyone can publish a list.
 A real deployment would give codes only to trained volunteers.
 
 Environment: `ANTHROPIC_API_KEY` to read new photos with the vision model
-(without it, the demo lists are served from a cache and new photos fall back
-to Tesseract), `SCAN_MODEL` (default `claude-opus-5-5`), `VOLUNTEER_CODE`
+(without it and with the default `DEMO_MODE=1`, the sample lists are served
+from their stored reading and other photos are refused with a message;
+Tesseract is used as the fallback only with `DEMO_MODE=0`), `SCAN_MODEL` (default `claude-opus-5-5`), `VOLUNTEER_CODE`
 (default `demo`), `DEMO_MODE=1` to load the invented demo lists.
 
 Copy `.env.example` to `.env` to set these locally.
@@ -205,6 +220,8 @@ data scripts. Facts above come from the linked news reports.
 [npr]: https://www.npr.org/2023/04/28/1172684273/quake-survivors-in-turkey-line-up-to-file-damage-claims-missing-person-reports
 [ae]: https://theannapurnaexpress.com/story/69266/
 [mm]: https://www.malaymail.com/news/world/2026/12/03/nepal-declares-3915-missing-dead-after-august-glacier-flood-54-of-them-malaysians/245766
-[nn]: https://english.nepalnews.com/s/feature/buried-under-debris-erased-from-the-record/
-[wire]: https://thewire.in/environment/nepal-tibet-flash-floods-288-indian-nationals-missing-200-stranded-in-china
+[kan]: https://ekantipur.com/news/2026/10/08/en/179145471290229291.html
+[ok]: https://english.onlinekhabar.com/ndrrma-details-missing-bhotekoshi-floods.html
+[tp]: https://theprint.in/india/nepal-floods-37-tourists-from-tamil-nadu-77-isha-foundation-members-among-those-missing/3025952/
+[sia]: https://www.siasat.com/nepal-floods-telangana-andhra-pilgrims-missing-kin-await-word-3535061/amp/
 [kt]: https://www.khaleejtimes.com/world/mena/in-libyas-devastated-derna-families-still-search-for-the-missing

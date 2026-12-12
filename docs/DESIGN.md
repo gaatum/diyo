@@ -58,8 +58,9 @@ uses only made-up people.
 
 ### Remaining before the deadline
 
-1. Deploy on Render and check the demo flow on the live site.
-2. Add the live-demo link to the README.
+1. Done: deployed on Render (https://diyo.onrender.com) and the demo flow
+   checked on the live site.
+2. Done: live-demo link in the README.
 3. Test reading on lists written by hand by real people, and report the result.
 4. Reduce false alarms for people who are on no list (see
    [LIMITATIONS.md](LIMITATIONS.md)) without losing the right person in the
@@ -151,15 +152,17 @@ List types: `injured`, `rescued`, `sheltered`, `missing`, `dead`,
 Engines are tried in this order:
 
 1. **Cache.** If the photo's SHA-256 matches a demo list in
-   `seed/postings.json`, the stored reading is returned. Demo mode works
-   with no key and no network.
+   `seed/postings.json`, the stored reading is returned. This is what the
+   public demo shows: it has no API key, so "Read list" on the sample lists
+   returns this stored reading and no model runs. In demo mode without a key,
+   other photos are refused with a message.
 2. **Vision model.** The photo is resized (long edge at most 2576 px), sent
    with a fixed instruction and a JSON schema, and the model returns rows
    plus a pixel box per row, scaled back to the original photo. It must copy
    text exactly as written in its original script, never translate or
    correct names, and mark fields it is unsure of as `unclear` instead of
    guessing. A refusal or API error becomes a message a volunteer can read.
-3. **Tesseract.** `nep`, `hin`, `tam`, `tel` and `eng` language packs, one
+3. **Tesseract** (only with `DEMO_MODE=0`). `nep`, `hin`, `tam`, `tel` and `eng` language packs, one
    row per text line, whole line in `name`, flagged as low accuracy.
 
 ## 4. Human check before anything is saved

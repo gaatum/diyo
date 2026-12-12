@@ -11,9 +11,12 @@ Read this before quoting any number from Diyo.
   and trained volunteers on the ground. We do not have that partner.
 * **The public demo uses the volunteer code `demo`**, so anyone can publish
   a list. A real deployment would give codes only to trained volunteers.
-* **The public demo has no photo-reading service** (no API key is set), so
-  it reads only the two sample lists it ships with (L04 and L05), from a saved
-  reading. Any other photo gets a clear message instead of being read.
+* **No model runs in the public demo.** No API key is set, so "Read list" on
+  the two sample lists (L04 and L05) shows a reading stored with the made-up
+  data, and any other photo gets a clear message instead of being read. The
+  real reading path (vision model, then a person checks every row) is in
+  `app/extract.py`; it was tested separately, with the caveats below, and it
+  runs only when an API key is set.
 
 ## Reading photos (OCR)
 
@@ -40,9 +43,11 @@ Caveats:
    crossed-out rows, margin notes, overlapping sheets and glare.
 4. **Ages are the weakest field** in poor photos (digits such as १/९ and ३/५
    blur together). The matcher therefore treats age as a loose hint.
-5. **Without an API key, new photos are read badly.** Demo lists still work
-   from a cache. Disaster areas often have neither internet nor a key;
-   offline capture with later reading is not built.
+5. **Without an API key, new photos are not read well, or at all.** In demo
+   mode (the default) they are refused; with `DEMO_MODE=0` they fall back to
+   Tesseract, which scored far lower (table above). Disaster areas often have
+   neither internet nor a key; offline capture with later reading is not
+   built.
 
 ## Matching
 
