@@ -61,7 +61,10 @@ Rasuwa, Nepal, and uses only made-up people.
 1. Done: deployed on Render (https://diyo.onrender.com) and the demo flow
    checked on the live site.
 2. Done: live-demo link in the README.
-3. Test reading on lists written by hand by real people, and report the result.
+3. Done in part: reading tested on public handwriting datasets (Nepali,
+   Hindi, Tamil, English, Chinese, printed Telugu, Tibetan), results in
+   [LIMITATIONS.md](LIMITATIONS.md). Still to do: real handwritten name
+   lists, Telugu handwriting, and a run through the app's own pipeline.
 4. Reduce false alarms for people who are on no list (see
    [LIMITATIONS.md](LIMITATIONS.md)) without losing the right person in the
    demo story.
@@ -164,6 +167,25 @@ Engines are tried in this order:
    guessing. A refusal or API error becomes a message a volunteer can read.
 3. **Tesseract** (only with `DEMO_MODE=0`). `nep`, `hin`, `tam`, `tel` and `eng` language packs, one
    row per text line, whole line in `name`, flagged as low accuracy.
+
+Which scripts are read. The vision path is asked to read Devanagari, Tamil,
+Telugu and Latin. On public handwriting samples it reads clean Tamil and
+English words well, Devanagari words less well, and real handwritten Nepali
+lines only about half right (see [LIMITATIONS.md](LIMITATIONS.md)). It
+cannot read handwritten Tibetan: it writes fluent but made-up text. Tibetan
+lists are therefore read by a person only: a volunteer who reads Tibetan
+adds the rows by hand on the volunteer screen. The app does not yet detect
+Tibetan by itself. Telugu handwriting has not been tested.
+
+The safety net is not the model. Every field the model is unsure of is
+marked `unclear` and highlighted, and a volunteer checks every row against
+its crop of the photo before anything can be matched. For Nepali the
+instruction also says to copy names letter by letter, never to fill a gap
+with a known name or word, and to mark confusable digits and Bikram Sambat
+dates unclear; ages that cannot be right (over 110, no digits, mixed digit
+scripts) and impossible list years are marked unclear by code. On held-out
+Nepali lines this did not make reading more accurate, but it left only 3 of
+37 unmarked words wrong, against 22 of 62 before.
 
 ## 4. Human check before anything is saved
 
@@ -316,4 +338,5 @@ Dockerfile; the API key is optional.
 ## 11. Out of scope
 
 SMS or email alerts, face matching, user accounts, real data, a real
-deployment, Chinese and Tibetan transliteration, and a translated interface.
+deployment, Chinese and Tibetan transliteration, machine reading of Tibetan,
+and a translated interface.
