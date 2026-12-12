@@ -12,7 +12,7 @@ pinned: false
 
 *Diyo (दियो) is Nepali for a small oil lamp, the kind lit to keep watch.*
 
-**Photograph a list on a wall. Let a family find their person in it, safely, weeks later.**
+**Photograph a list on a wall. Let a family find their person in it, safely, even weeks after the formal search is over.**
 
 > Demo only. Every person, list and photo in this app is made up.
 
