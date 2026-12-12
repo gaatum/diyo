@@ -56,6 +56,7 @@ What is being built, what is out of scope and what remains: see
 | [docs/RELATED_WORK.md](docs/RELATED_WORK.md) | Other projects working on this and how Diyo differs |
 | [docs/SOURCES.md](docs/SOURCES.md) | Every source we rely on |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | The two-minute demo, shot by shot |
+| [docs/VISUAL_DESIGN.md](docs/VISUAL_DESIGN.md) | The visual design: colors, type, and why a match is the only gold on the page |
 | [dataset/README.md](dataset/README.md) | The made-up demo dataset and how it was built |
 | [eval/RESULTS.md](eval/RESULTS.md) | Photo-reading test results |
 
