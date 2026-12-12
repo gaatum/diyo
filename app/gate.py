@@ -34,7 +34,8 @@ NEXT_STEP = {
 
 # common short forms people type for places (lower case, Latin)
 PLACE_ALIASES = {
-    "trichy": "tiruchirappalli", "tiruchi": "tiruchirappalli", "tiruchy": "tiruchirappalli",
+    "trichy": "tiruchirappalli tiruchi", "tiruchi": "tiruchirappalli", "tiruchy": "tiruchirappalli tiruchi",
+    "tiruchirappalli": "tiruchi trichy", "tiruchirapalli": "tiruchi trichy",
     "ktm": "kathmandu", "kathmandu valley": "kathmandu",
     "madras": "chennai", "bezawada": "vijayawada", "rajahmundry": "rajamahendravaram",
 }
@@ -58,6 +59,24 @@ def check_field(query, rec):
     return None  # searcher already gave everything the list holds
 
 
+def confirmed_beyond_name(row):
+    """True if a detail other than the name was typed and agrees with the list."""
+    return any(p["field"] != "name" and p["score"] >= 0.7 for p in json.loads(row["why_json"]))
+
+
+def needs_desk(row):
+    """No question can be asked and nothing but the name agrees: too weak to reveal."""
+    field = check_field(json.loads(row["query_json"]), row)
+    return field is None and not confirmed_beyond_name(row)
+
+
+def kind(row):
+    if (row["notice"] if "notice" in row.keys() else None) == "declaration":
+        return ("a ward notice listing missing people who are about to be declared dead; "
+                "families usually have only a few days to object")
+    return LIST_KIND.get(row["list_type"], "a posted list")
+
+
 def is_minor(rec):
     age = match.parse_age(rec["r_age"])
     return age is not None and age < MINOR_AGE
@@ -72,20 +91,26 @@ def public_view(row):
     query = json.loads(row["query_json"])
     field = check_field(query, row)
     minor = is_minor(row)
+    desk = not minor and needs_desk(row)
     view = {
         "match_id": row["id"],
         "confidence": row["confidence"],
         "band": match.band(row["confidence"]),
         "why": json.loads(row["why_json"]),
         "minor": minor,
-        "check_question": None if minor else (QUESTIONS[field] if field else None),
-        "list_kind": LIST_KIND.get(row["list_type"], "a posted list"),
+        "check_question": None if (minor or desk) else (QUESTIONS[field] if field else None),
+        "list_kind": kind(row),
         "locked": row["tries"] >= MAX_TRIES,
     }
     if minor:
         view["protection"] = (
             "This may be a child. For their safety, details are shared only through the Red Cross "
             f"or police desk. Give them reference {ref_code(row['id'])}.")
+    elif desk:
+        view["minor"] = True  # same protected path in the interface
+        view["protection"] = (
+            "Only the name agrees, and this list holds no other detail we can check with you. "
+            f"To protect the person, ask a Red Cross or police desk and give them reference {ref_code(row['id'])}.")
     return view
 
 
@@ -116,7 +141,7 @@ def check(mid, answer):
     row = db.get_match(mid)
     if row is None:
         return 404, {"error": "unknown match"}
-    if is_minor(row):
+    if is_minor(row) or needs_desk(row):
         return 200, {"ok": False, "minor": True, "protection": public_view(row)["protection"]}
     if row["tries"] >= MAX_TRIES:
         return 200, {"ok": False, "tries_left": 0, "locked": True}
@@ -145,7 +170,7 @@ def reveal(row, key):
     return {
         "site": row["site"],
         "list_type": row["list_type"],
-        "list_kind": LIST_KIND.get(row["list_type"], "a posted list"),
+        "list_kind": kind(row),
         "photo_date": row["photo_date"],
         "listed_name": row["r_name"],
         "crop_url": f"/api/match/{row['id']}/crop?k={key}" if has_box else None,

@@ -157,11 +157,14 @@ def place_similarity(query, candidate):
     c = key(candidate)
     if not q or not c:
         return None
-    return max(fuzz.partial_ratio(q, c), fuzz.token_set_ratio(q, c)) / 100.0
+    # best agreement between any one place word typed and any one on the list
+    pair = max((fuzz.ratio(a, b) for a in q.split() for b in c.split() if len(a) > 2 and len(b) > 2), default=0)
+    return max(pair, fuzz.token_set_ratio(q, c)) / 100.0
 
 
 WEIGHTS = {"name": 0.6, "age": 0.15, "sex": 0.1, "place": 0.15}
-THRESHOLD = 0.62
+THRESHOLD = 0.7
+MIN_NAME = 0.7
 
 
 def score(search, record):
@@ -211,7 +214,7 @@ def score(search, record):
 
     final = total / total_w if total_w else 0.0
     # a poor name match cannot be rescued by the other fields
-    if ns < 0.55:
+    if ns < MIN_NAME:
         final = min(final, ns)
     return round(final, 3), parts
 

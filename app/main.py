@@ -3,6 +3,7 @@ import io
 import json
 import os
 import time
+from datetime import datetime, timezone
 from collections import defaultdict, deque
 
 from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
@@ -30,7 +31,7 @@ def startup():
             from . import seed
         except ImportError:
             return
-        seed.run()
+        seed.apply(db.SeedStore())
 
 
 # ---------- helpers ----------
@@ -44,8 +45,23 @@ def abs_path(p):
     return p if os.path.isabs(p) else os.path.join(ROOT, p)
 
 
-def crop_row(photo_path, box, pad=0.45):
+def crop_row(photo_path, box, pad=0.45, quad=None):
     img = ImageOps.exif_transpose(Image.open(abs_path(photo_path))).convert("RGB")
+    if quad and len(quad) == 4:
+        # quad corners: top-left, top-right, bottom-right, bottom-left. Straighten the
+        # one row so tilted photos do not bleed into the rows above and below.
+        (tlx, tly), (trx, try_), (brx, bry), (blx, bly) = quad
+        h = max(bly - tly, bry - try_)
+        e = 0.3 * h
+        tl, tr = (tlx, tly - e), (trx, try_ - e)
+        bl, br = (blx, bly + e), (brx, bry + e)
+        w_out = int(max(trx - tlx, brx - blx))
+        h_out = int(h + 2 * e)
+        out_img = img.transform((max(1, w_out), max(1, h_out)), Image.QUAD,
+                                (tl[0], tl[1], bl[0], bl[1], br[0], br[1], tr[0], tr[1]), Image.BICUBIC)
+        out = io.BytesIO()
+        out_img.save(out, "JPEG", quality=85)
+        return out.getvalue()
     x0, y0, x1, y1 = box
     h = max(1, y1 - y0)
     w = max(1, x1 - x0)
@@ -56,6 +72,10 @@ def crop_row(photo_path, box, pad=0.45):
     out = io.BytesIO()
     img.crop((cx0, cy0, cx1, cy1)).save(out, "JPEG", quality=85)
     return out.getvalue()
+
+
+def iso(ts):
+    return datetime.fromtimestamp(ts or 0, timezone.utc).strftime("%-d %b %Y, %H:%M UTC")
 
 
 _hits = defaultdict(deque)
@@ -130,7 +150,7 @@ def posting_rowcrop(pid: int, i: int, x_volunteer_code: str = Header(None), code
     rows = json.loads(p["extraction_json"] or "{}").get("rows", [])
     if i < 0 or i >= len(rows) or not rows[i].get("box"):
         raise HTTPException(404)
-    return Response(crop_row(p["photo_path"], rows[i]["box"]), media_type="image/jpeg")
+    return Response(crop_row(p["photo_path"], rows[i]["box"], quad=rows[i].get("quad")), media_type="image/jpeg")
 
 
 @app.post("/api/postings/{pid}/publish")
@@ -180,10 +200,10 @@ def watch_get(token: str):
     alerts = []
     for r in rows:
         v = gate.public_view(db.get_match(r["id"]))
-        v["found_at"] = r["created_at"]
+        v["found_at"] = iso(r["created_at"])
         v["seen"] = bool(r["seen"])
         alerts.append(v)
-    return {"search": json.loads(w["query_json"]), "created_at": w["created_at"], "alerts": alerts}
+    return {"search": json.loads(w["query_json"]), "created_at": iso(w["created_at"]), "alerts": alerts}
 
 
 @app.post("/api/match/{mid}/check")
@@ -202,7 +222,8 @@ def match_crop(mid: str, k: str = ""):
     box = json.loads(row["box_json"] or "null")
     if not box:
         raise HTTPException(404)
-    return Response(crop_row(row["photo_path"], box), media_type="image/jpeg")
+    quad = json.loads(row["quad_json"] or "null")
+    return Response(crop_row(row["photo_path"], box, quad=quad), media_type="image/jpeg")
 
 
 @app.get("/api/stats")

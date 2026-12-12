@@ -103,7 +103,7 @@
     return {
       id: ++uid, removed: false, checked: false,
       row_no: r.row_no || '', name: r.name || '', age: r.age || '', sex: r.sex || '',
-      place: r.place || '', note: r.note || '', box: r.box || null,
+      place: r.place || '', note: r.note || '', box: r.box || null, quad: r.quad || null,
       unclear: (r.unclear || []).slice()
     };
   }
@@ -194,11 +194,11 @@
     showErr('pub-err', '');
     var rows = live();
     if (!rows.length || rows.some(function (r) { return !r.checked; })) return showErr('pub-err', 'Tick every row first.');
-    var empty = rows.filter(function (r) { return !r.name.trim(); }).length;
-    if (empty) return showErr('pub-err', empty + ' row(s) have no name. Fill the name in or delete the row.');
+    var empty = rows.filter(function (r) { return !r.name.trim() && !r.note.trim(); }).length;
+    if (empty) return showErr('pub-err', empty + ' row(s) have no name and no description. Fill one in or delete the row.');
     var body = { rows: rows.map(function (r) {
       return { row_no: r.row_no, name: r.name.trim(), age: r.age.trim(), sex: r.sex.trim(),
-               place: r.place.trim(), note: r.note.trim(), box: r.box, checked: true };
+               place: r.place.trim(), note: r.note.trim(), box: r.box, quad: r.quad, checked: true };
     }) };
     var btn = $('publish-btn'); btn.disabled = true; btn.textContent = 'Publishing…';
     fetch('/api/postings/' + state.postingId + '/publish', {

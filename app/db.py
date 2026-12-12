@@ -24,13 +24,13 @@ CREATE TABLE IF NOT EXISTS postings (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   site TEXT NOT NULL, list_type TEXT NOT NULL, photo_date TEXT,
   photo_path TEXT, status TEXT NOT NULL DEFAULT 'draft',
-  extraction_json TEXT, created_at REAL, published_at REAL
+  extraction_json TEXT, notice TEXT, created_at REAL, published_at REAL
 );
 CREATE TABLE IF NOT EXISTS records (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   posting_id INTEGER NOT NULL REFERENCES postings(id),
   row_no TEXT, name TEXT NOT NULL, age TEXT, sex TEXT, place TEXT, note TEXT,
-  box_json TEXT, created_at REAL
+  box_json TEXT, quad_json TEXT, created_at REAL
 );
 CREATE TABLE IF NOT EXISTS watches (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -102,7 +102,7 @@ def new_match_id():
     return "m_" + secrets.token_hex(8)
 
 
-def publish_posting(posting_id, rows):
+def publish_posting(posting_id, rows, alerts=True):
     """Store checked rows as records and run every saved search against them."""
     now = time.time()
     with _lock:
@@ -110,15 +110,19 @@ def publish_posting(posting_id, rows):
         new_ids = []
         for r in rows:
             name = (r.get("name") or "").strip()
-            if not name:
-                continue
+            if not name and not (r.get("note") or "").strip():
+                continue  # unnamed rows are kept only if they describe someone (e.g. unidentified bodies)
             cur = c.execute(
-                "INSERT INTO records(posting_id,row_no,name,age,sex,place,note,box_json,created_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO records(posting_id,row_no,name,age,sex,place,note,box_json,quad_json,created_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
                 (posting_id, str(r.get("row_no") or ""), name, r.get("age") or "", r.get("sex") or "",
-                 r.get("place") or "", r.get("note") or "", json.dumps(r.get("box")), now))
-            new_ids.append(cur.lastrowid)
+                 r.get("place") or "", r.get("note") or "", json.dumps(r.get("box")), json.dumps(r.get("quad")), now))
+            if name:
+                new_ids.append(cur.lastrowid)
         c.execute("UPDATE postings SET status='published', published_at=? WHERE id=?", (now, posting_id))
         c.commit()
+    n_records = len(new_ids)
+    if not alerts:
+        return {"records": n_records, "alerts_created": 0}
     alerts = 0
     watches = q("SELECT * FROM watches")
     for rid in new_ids:
@@ -133,16 +137,17 @@ def publish_posting(posting_id, rows):
                     alerts += 1
                 except sqlite3.IntegrityError:
                     pass
-    return {"records": len(new_ids), "alerts_created": alerts}
+    return {"records": n_records, "alerts_created": alerts}
 
 
-def create_watch(query, contact=None):
-    token = "w_" + secrets.token_urlsafe(12)
+def create_watch(query, contact=None, token=None, backfill=True):
+    token = token or "w_" + secrets.token_urlsafe(12)
     wid = execute("INSERT INTO watches(token, query_json, contact, created_at) VALUES (?,?,?,?)",
                   (token, json.dumps(query, ensure_ascii=False), contact, time.time()))
     # a new watch also sees every list already published
     now = time.time()
-    for rec in q("SELECT r.* FROM records r JOIN postings p ON p.id=r.posting_id WHERE p.status='published'"):
+    existing = q("SELECT r.* FROM records r JOIN postings p ON p.id=r.posting_id WHERE p.status='published' AND r.name<>''") if backfill else []
+    for rec in existing:
         conf, why = match.score(query, record_dict(rec))
         if conf >= match.THRESHOLD:
             execute("INSERT OR IGNORE INTO matches(id,record_id,watch_id,query_json,confidence,why_json,created_at,seen) VALUES (?,?,?,?,?,?,?,1)",
@@ -150,10 +155,10 @@ def create_watch(query, contact=None):
     return token
 
 
-def search(query, limit=10):
+def search(query, limit=6):
     """Ad-hoc search over published records; stores match rows so the gate can use them."""
     found = []
-    for rec in q("SELECT r.* FROM records r JOIN postings p ON p.id=r.posting_id WHERE p.status='published'"):
+    for rec in q("SELECT r.* FROM records r JOIN postings p ON p.id=r.posting_id WHERE p.status='published' AND r.name<>''"):
         conf, why = match.score(query, record_dict(rec))
         if conf >= match.THRESHOLD:
             found.append((conf, why, rec))
@@ -169,8 +174,8 @@ def search(query, limit=10):
 
 
 def get_match(mid):
-    return q1("""SELECT m.*, r.name AS r_name, r.age AS r_age, r.sex AS r_sex, r.place AS r_place, r.box_json, r.row_no,
-                 p.site, p.list_type, p.photo_date, p.photo_path, p.id AS posting_id
+    return q1("""SELECT m.*, r.name AS r_name, r.age AS r_age, r.sex AS r_sex, r.place AS r_place, r.box_json, r.quad_json, r.row_no,
+                 p.site, p.notice, p.list_type, p.photo_date, p.photo_path, p.id AS posting_id
                  FROM matches m JOIN records r ON r.id=m.record_id JOIN postings p ON p.id=r.posting_id WHERE m.id=?""", (mid,))
 
 
@@ -180,3 +185,22 @@ def stats():
         "records": q1("SELECT COUNT(*) n FROM records")["n"],
         "sites": q1("SELECT COUNT(DISTINCT site) n FROM postings WHERE status='published'")["n"],
     }
+
+
+class SeedStore:
+    """Adapter that app/seed.py writes demo data through."""
+
+    def add_posting(self, posting, photo, publish):
+        if not publish:
+            return None  # drafts are created live when a volunteer scans the photo
+        pid = create_posting(posting["site"], posting["list_type"], posting.get("photo_date"),
+                             posting["file"], posting["extraction"])
+        if posting.get("notice"):
+            execute("UPDATE postings SET notice=? WHERE id=?", (posting["notice"], pid))
+        rows = [dict(r, checked=True) for r in posting["extraction"].get("rows", [])]
+        publish_posting(pid, rows, alerts=False)
+        return pid
+
+    def add_watch(self, token, search, contact):
+        # demo watches start empty: the story is that nothing had been found yet
+        create_watch(search, contact, token=token, backfill=False)
