@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find someone - Wallfind</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="demo-banner" role="note">Demo. Every person and list here is made up.</div>
+<header class="site"><a class="brand" href="index.html">Wallfind</a><nav aria-label="Main"><a href="index.html" aria-current="page">Search</a><a href="watch.html">My watches</a><a href="about.html">About</a></nav></header>
+<main id="main">
+<h1>Looking for someone after a disaster?</h1>
+<p class="lead">Volunteers photograph lists posted on walls. Type what you know, in any script (Devanagari, Tamil, Telugu or English letters). We show possible matches without revealing the lists.</p>
+<form id="search-form" class="card" novalidate>
+<label for="name">Name <span class="hint">- any script, spelling can be rough</span></label>
+<input id="name" name="name" type="text" required autocomplete="off" dir="auto" lang="und">
+<div class="row"><div><label for="age">Age <span class="hint">- if you know</span></label><input id="age" name="age" type="text" inputmode="numeric" autocomplete="off"></div>
+<div><label for="sex">Sex</label><select id="sex" name="sex"><option value="">Not sure</option><option value="F">Female</option><option value="M">Male</option></select></div></div>
+<label for="place">Home village, ward or district</label>
+<input id="place" name="place" type="text" autocomplete="off" dir="auto">
+<p class="hint">A name plus at least one more detail is needed. This keeps people's names from being browsed.</p>
+<div class="actions"><button type="submit">Search</button></div>
+<div id="form-status" aria-live="polite"></div>
+</form>
+<div id="results" aria-live="polite"></div>
+<section class="card"><h2>How your privacy is protected</h2><ul><li>You only see "possible match" with a score and the reasons.</li><li>To see where a person is listed, you must answer a question only family would know.</li><li>Only the one matching line is ever shown, never the whole list.</li><li>Children are never shown; you are pointed to the Red Cross or police desk.</li></ul></section>
+</main>
+<footer>All people are invented for this demo. <a href="about.html">About and limits</a></footer>
+<script src="search.js"></script></body></html>

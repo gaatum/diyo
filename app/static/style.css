@@ -1,0 +1,47 @@
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2933;--muted:#5b6770;--line:#d9d5ca;--accent:#1d5c63;--accent-ink:#fff;--warn-bg:#fff4d6;--warn-line:#e0b44a;--ok:#2f6b3a;--bad:#9b2c2c;--radius:12px}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Nirmala UI",sans-serif;font-size:1.05rem}
+.demo-banner{background:var(--warn-bg);border-bottom:2px solid var(--warn-line);padding:.6rem 1rem;text-align:center;font-size:.95rem}
+header.site{max-width:44rem;margin:0 auto;padding:1rem 1rem 0;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:baseline;justify-content:space-between}
+header.site .brand{font-weight:700;font-size:1.3rem;color:var(--accent);text-decoration:none}
+nav a{margin-right:1rem;color:var(--ink);padding:.4rem 0;display:inline-block}
+nav a[aria-current=page]{font-weight:700;border-bottom:3px solid var(--accent)}
+main{max-width:44rem;margin:0 auto;padding:1rem}
+h1{font-size:1.6rem;line-height:1.25;margin:.5rem 0}
+h2{font-size:1.25rem;margin:1.6rem 0 .5rem}
+p.lead{color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin:1rem 0}
+label{display:block;font-weight:600;margin:.9rem 0 .25rem}
+.hint{font-weight:400;color:var(--muted);font-size:.9rem}
+input,select{width:100%;font:inherit;min-height:48px;padding:.5rem .7rem;border:1.5px solid #8a949c;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+button,.btn{font:inherit;font-weight:600;min-height:48px;padding:.6rem 1.2rem;border-radius:8px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.secondary,.btn.secondary{background:#fff;color:var(--accent)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.actions{margin-top:1.1rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.msg{padding:.7rem .9rem;border-radius:8px;margin:.8rem 0;border:1px solid var(--line);background:#fff}
+.msg.error{border-color:var(--bad);color:var(--bad);background:#fdf1f1}
+.msg.ok{border-color:var(--ok);color:var(--ok);background:#eff8f0}
+.msg.info{background:#eef4f5;border-color:#b9d0d3}
+.band{display:inline-block;padding:.1rem .6rem;border-radius:99px;font-size:.85rem;font-weight:700;border:2px solid var(--accent);color:var(--accent);text-transform:capitalize}
+.band.strong{background:var(--accent);color:#fff}
+.meter{height:12px;background:#e6e2d8;border-radius:6px;overflow:hidden;margin:.4rem 0 .2rem}
+.meter>span{display:block;height:100%;background:var(--accent)}
+.match h3{margin:.2rem 0;font-size:1.1rem}
+.why{margin:.6rem 0;padding-left:1.2rem}
+.why li{margin:.3rem 0}
+.why .note{display:block;color:var(--muted);font-size:.9rem}
+.check{border-top:1px dashed var(--line);margin-top:.8rem;padding-top:.6rem}
+.reveal{background:#eff8f0;border:1px solid var(--ok);border-radius:8px;padding:.8rem;margin-top:.8rem}
+.reveal img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block;margin:.5rem 0}
+.reveal dl{margin:.4rem 0}.reveal dt{font-weight:700;font-size:.9rem;color:var(--muted)}.reveal dd{margin:0 0 .4rem}
+.listed-name{font-size:1.3rem}
+.badge{background:#c0392b;color:#fff;border-radius:99px;padding:.05rem .55rem;font-size:.8rem;font-weight:700;margin-left:.4rem}
+.private-link{word-break:break-all;background:#f0eee7;padding:.5rem;border-radius:6px;font-family:ui-monospace,monospace;font-size:.9rem}
+.small{font-size:.9rem;color:var(--muted)}
+footer{max-width:44rem;margin:2rem auto;padding:0 1rem 2rem;color:var(--muted);font-size:.9rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
