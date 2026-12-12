@@ -16,6 +16,21 @@ pinned: false
 
 > Demo only. Every person, list and photo in this app is made up.
 
+**Live demo:** _link added after deploy_ (volunteer code: `demo`)
+
+## Documentation
+
+| Document | What is in it |
+|---|---|
+| [docs/IMPORTANCE.md](docs/IMPORTANCE.md) | Why this problem matters, with numbers and sources |
+| [docs/DESIGN.md](docs/DESIGN.md) | Architecture, data model, API, extraction, matching, privacy gate, alerts, tests, deploy |
+| [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | What the results do and do not show, and what the demo does not do |
+| [docs/RELATED_WORK.md](docs/RELATED_WORK.md) | Other projects working on this and how Diyo differs |
+| [docs/SOURCES.md](docs/SOURCES.md) | Every source we rely on |
+| [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | The two-minute demo, shot by shot |
+| [dataset/README.md](dataset/README.md) | The made-up demo dataset and how it was built |
+| [eval/RESULTS.md](eval/RESULTS.md) | Photo-reading test results |
+
 ## The problem
 
 After a large disaster, the first record of who survived, who is in hospital
@@ -89,6 +104,11 @@ in very poor photos, 94% of names but only 71% of ages. The free offline OCR
 engine (Tesseract) read 34% and 0%. Read the limits of that test before
 quoting it.
 
+Matching: on 91 made-up family searches for listed people, the right person
+ranked first 89 times (`python eval/match_eval.py`). Namesakes are common, so
+searches for people on no list often still find a possible match; see
+[docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
 ## Run it
 
 ```bash
@@ -112,7 +132,11 @@ Environment: `ANTHROPIC_API_KEY` to read new photos with the vision model
 to Tesseract), `SCAN_MODEL` (default `claude-opus-5-5`), `VOLUNTEER_CODE`
 (default `demo`), `DEMO_MODE=1` to load the invented demo lists.
 
-Tests: `pytest`.
+Copy `.env.example` to `.env` to set these locally.
+
+Tests: `pip install -r requirements.txt && pytest` (runs offline, no key
+needed). Reading test: `eval/score.py`, `eval/run_vision.py`. Matching test:
+`python eval/match_eval.py`.
 
 ## Limitations
 

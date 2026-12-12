@@ -1,0 +1,36 @@
+{
+  "people": 300,
+  "records": 375,
+  "queries": 111,
+  "people_on_no_list": 66,
+  "minors": 33,
+  "groups": {
+    "np_local": 109,
+    "np_migrant": 82,
+    "ta": 35,
+    "te": 48,
+    "hi": 26
+  },
+  "outcomes": {
+    "rescued": 56,
+    "injured": 57,
+    "dead_identified": 34,
+    "unidentified_body": 23,
+    "missing": 130
+  },
+  "records_per_list": {
+    "L01": 16,
+    "L02": 12,
+    "L03": 18,
+    "L04": 15,
+    "L05": 12,
+    "L06": 14,
+    "L07": 12,
+    "L08": 16,
+    "L09": 60,
+    "L10": 70,
+    "L11": 90,
+    "L12": 40
+  },
+  "seed": 2026
+}

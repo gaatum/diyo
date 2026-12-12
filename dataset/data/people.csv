@@ -1,0 +1,301 @@
+person_id,group,sex,age,minor,home,ward,occupation,outcome,name_lat,name_dev,name_ta,name_te,order
+P001,ta,M,63,False,Tiruchirappalli,,pilgrim,rescued,K. Selvam,के. सेल्वम,க. செல்வம்,కె. సెల్వం,initial_given
+P002,ta,M,31,False,Salem,,pilgrim,rescued,R. Selvam,आर. सेल्वम,ர. செல்வம்,ఆర్. సెల్వం,initial_given
+P003,np_local,M,44,False,Rasuwa,5,porter,missing,Pasang Tamang,पासाङ तामाङ,பாசாங் தமாங்,పాసాంగ్ తమాంగ్,given_family
+P004,np_local,M,19,False,Rasuwa,2,hotel worker,injured,Pasang Tamang,पासाङ तामाङ,பாசாங் தமாங்,పాసాంగ్ తమాంగ్,given_family
+P005,te,M,12,True,Hyderabad,,pilgrim,rescued,Vemula Srinivas,वेमुला श्रीनिवास,வேமுலா ஸ்ரீனிவாஸ்,వేముల శ్రీనివాస్,family_given
+P006,np_migrant,M,35,False,Solukhumbu,7,daily-wage worker,missing,Nabin Sherpa,नवीन शेर्पा,நவீன் ஷெர்பா,నవీన్ షెర్పా,given_family
+P007,np_migrant,F,22,False,Nuwakot,4,truck driver,missing,Kalpana Adhikari,कल्पना अधिकारी,கல்பனா அதிகாரி,కల్పన అధికారి,given_family
+P008,np_migrant,M,33,False,Dang,3,bus driver,missing,Dipak Chaudhary,दीपक चौधरी,தீபக் சௌத்ரி,దీపక్ చౌదరి,given_family
+P009,np_local,F,38,False,Nuwakot,5,hotel worker,missing,Sangita Poudel,सङ्गीता पौडेल,சங்கீதா பௌடேல்,సంగీత పౌడేల్,given_family
+P010,ta,F,28,False,Madurai,,pilgrim,rescued,M. Malathi,एम. मालती,ம. மாலதி,ఎం. మాలతి,initial_given
+P011,te,F,44,False,Warangal,,pilgrim,dead_identified,Bandaru Lakshmi,बण्डारु लक्ष्मी,பண்டாரு லட்சுமி,బండారు లక్ష్మి,family_given
+P012,ta,F,34,False,Tiruchirappalli,,pilgrim,missing,P. Malathi,पी. मालती,ப. மாலதி,పి. మాలతి,initial_given
+P013,te,F,69,False,Warangal,,pilgrim,missing,Pothula Anitha,पोथुला अनिता,போதுலா அனிதா,పోతుల అనిత,family_given
+P014,np_migrant,M,24,False,Sarlahi,8,hydropower worker,rescued,Dipak Yadav,दीपक यादव,தீபக் யாதவ்,దీపక్ యాదవ్,given_family
+P015,np_migrant,M,21,False,Rolpa,2,daily-wage worker,missing,Bishnu Magar,विष्णु मगर,விஷ்ணு மகர்,విష్ణు మగర్,given_family
+P016,hi,F,36,False,Varanasi,,trader,dead_identified,Savitri Mishra,सावित्री मिश्रा,சாவித்ரி மிஸ்ரா,సావిత్రి మిశ్రా,given_family
+P017,np_local,F,28,False,Nuwakot,5,hotel worker,unidentified_body,Laxmi Tamang,लक्ष्मी तामाङ,லட்சுமி தமாங்,లక్ష్మి తమాంగ్,given_family
+P018,np_local,M,68,False,Rasuwa,1,porter,missing,Dipak Pariyar,दीपक परियार,தீபக் பரியார்,దీపక్ పరియార్,given_family
+P019,np_local,F,17,True,Rasuwa,8,student,missing,Pema Gurung,पेमा गुरुङ,பேமா குருங்,పేమా గురుంగ్,given_family
+P020,np_local,M,8,True,Rasuwa,9,student,rescued,Nima Lama,निमा लामा,நிமா லாமா,నిమా లామా,given_family
+P021,hi,M,71,False,Varanasi,,pilgrim,rescued,Shyam Mishra,श्याम मिश्रा,ஷ்யாம் மிஸ்ரா,శ్యామ్ మిశ్రా,given_family
+P022,np_migrant,M,45,False,Gorkha,7,daily-wage worker,missing,Dipak Ghale,दीपक घले,தீபக் கலே,దీపక్ ఘలే,given_family
+P023,np_migrant,M,37,False,Kathmandu,8,bus driver,dead_identified,Bikash Shrestha,विकास श्रेष्ठ,விகாஸ் ஷ்ரேஷ்டா,వికాస్ శ్రేష్ఠ,given_family
+P024,np_local,F,4,True,Rasuwa,4,shopkeeper,missing,Pema Lama,पेमा लामा,பேமா லாமா,పేమా లామా,given_family
+P025,ta,F,71,False,Coimbatore,,pilgrim,rescued,K. Kavitha,के. कविता,க. கவிதா,కె. కవిత,initial_given
+P026,ta,M,36,False,Chennai,,pilgrim,missing,S. Kumar,एस. कुमार,ச. குமார்,ఎస్. కుమార్,initial_given
+P027,np_local,F,51,False,Rasuwa,3,homemaker,injured,Kalpana Tamang,कल्पना तामाङ,கல்பனா தமாங்,కల్పన తమాంగ్,given_family
+P028,np_migrant,M,45,False,Sindhupalchok,2,hydropower worker,missing,Mingmar Lama,मिङमार लामा,மிங்மார் லாமா,మింగ్మార్ లామా,given_family
+P029,hi,F,47,False,Gorakhpur,,pilgrim,rescued,Sunita Mishra,सुनीता मिश्रा,சுனிதா மிஸ்ரா,సునీత మిశ్రా,given_family
+P030,np_migrant,F,32,False,Sindhupalchok,6,daily-wage worker,missing,Dolma Lama,डोल्मा लामा,டோல்மா லாமா,డోల్మా లామా,given_family
+P031,np_migrant,M,41,False,Dhading,7,construction worker,rescued,Nabin Neupane,नवीन न्यौपाने,நவீன் நியௌபானே,నవీన్ న్యౌపానే,given_family
+P032,ta,M,35,False,Coimbatore,,pilgrim,missing,A. Rajendran,ए. राजेन्द्रन,அ. ராஜேந்திரன்,ఎ. రాజేంద్రన్,initial_given
+P033,np_local,M,26,False,Rasuwa,9,farmer,rescued,Suman Shrestha,सुमन श्रेष्ठ,சுமன் ஷ்ரேஷ்டா,సుమన్ శ్రేష్ఠ,given_family
+P034,np_local,M,45,False,Rasuwa,7,hotel worker,injured,Mingmar Tamang,मिङमार तामाङ,மிங்மார் தமாங்,మింగ్మార్ తమాంగ్,given_family
+P035,np_local,F,14,True,Rasuwa,3,hotel worker,missing,Kalpana Poudel,कल्पना पौडेल,கல்பனா பௌடேல்,కల్పన పౌడేల్,given_family
+P036,ta,F,14,True,Madurai,,pilgrim,dead_identified,V. Selvi,वी. सेल्वी,வ. செல்வி,వి. సెల్వి,initial_given
+P037,hi,M,60,False,Gorakhpur,,pilgrim,injured,Shyam Mishra,श्याम मिश्रा,ஷ்யாம் மிஸ்ரா,శ్యామ్ మిశ్రా,given_family
+P038,np_migrant,F,33,False,Dhading,8,hydropower worker,missing,Mina Tamang,मीना तामाङ,மீனா தமாங்,మీనా తమాంగ్,given_family
+P039,te,F,40,False,Vijayawada,,pilgrim,injured,Vemula Bhavani,वेमुला भवानी,வேமுலா பவானி,వేముల భవాని,family_given
+P040,np_migrant,F,59,False,Gorkha,4,truck driver,dead_identified,Mina Pariyar,मीना परियार,மீனா பரியார்,మీనా పరియార్,given_family
+P041,np_migrant,M,24,False,Okhaldhunga,1,truck driver,injured,Nabin Karki,नवीन कार्की,நவீன் கார்கி,నవీన్ కార్కీ,given_family
+P042,np_migrant,F,21,False,Dhading,5,daily-wage worker,missing,Sita Tamang,सीता तामाङ,சீதா தமாங்,సీత తమాంగ్,given_family
+P043,np_migrant,M,40,False,Kavre,3,bus driver,missing,Hari Karki,हरि कार्की,ஹரி கார்கி,హరి కార్కీ,given_family
+P044,np_local,M,31,False,Rasuwa,6,shopkeeper,missing,Pasang Tamang,पासाङ तामाङ,பாசாங் தமாங்,పాసాంగ్ తమాంగ్,given_family
+P045,np_migrant,F,30,False,Kavre,9,hydropower worker,injured,Sabitri Karki,सावित्री कार्की,சாவித்ரி கார்கி,సావిత్రి కార్కీ,given_family
+P046,np_local,M,32,False,Rasuwa,6,farmer,unidentified_body,Prakash Bhandari,प्रकाश भण्डारी,பிரகாஷ் பண்டாரி,ప్రకాష్ భండారి,given_family
+P047,np_migrant,M,35,False,Nuwakot,2,bus driver,missing,Santosh Tamang,सन्तोष तामाङ,சந்தோஷ் தமாங்,సంతోష్ తమాంగ్,given_family
+P048,ta,F,71,False,Tiruchirappalli,,pilgrim,missing,M. Priya,एम. प्रिया,ம. பிரியா,ఎం. ప్రియ,initial_given
+P049,np_migrant,M,67,False,Siraha,5,construction worker,missing,Hari Yadav,हरि यादव,ஹரி யாதவ்,హరి యాదవ్,given_family
+P050,np_local,F,13,True,Rasuwa,8,student,rescued,Sabitri Shrestha,सावित्री श्रेष्ठ,சாவித்ரி ஷ்ரேஷ்டா,సావిత్రి శ్రేష్ఠ,given_family
+P051,te,M,64,False,Vijayawada,,pilgrim,dead_identified,Vemula Ravi Chowdary,वेमुला रवि चौधरी,வேமுலா ரவி சௌத்ரி,వేముల రవి చౌదరి,family_given
+P052,np_local,M,33,False,Rasuwa,3,hotel worker,injured,Santosh Gurung,सन्तोष गुरुङ,சந்தோஷ் குருங்,సంతోష్ గురుంగ్,given_family
+P053,np_local,M,62,False,Nuwakot,1,hotel worker,dead_identified,Sonam Ghale,सोनाम घले,சோனம் கலே,సోనమ్ ఘలే,given_family
+P054,np_local,F,60,False,Nuwakot,9,shopkeeper,injured,Rekha Neupane,रेखा न्यौपाने,ரேகா நியௌபானே,రేఖ న్యౌపానే,given_family
+P055,hi,M,65,False,Patna,,trader,missing,Sunil Singh,सुनील सिंह,சுனில் சிங்,సునీల్ సింగ్,given_family
+P056,te,F,70,False,Hyderabad,,pilgrim,injured,Gollapudi Swathi,गोल्लपुडि स्वाति,கொல்லபூடி ஸ்வாதி,గొల్లపూడి స్వాతి,family_given
+P057,te,F,72,False,Nellore,,pilgrim,unidentified_body,Vemula Sujatha,वेमुला सुजाता,வேமுலா சுஜாதா,వేముల సుజాత,family_given
+P058,np_local,M,55,False,Rasuwa,3,homemaker,dead_identified,Santosh Tamang,सन्तोष तामाङ,சந்தோஷ் தமாங்,సంతోష్ తమాంగ్,given_family
+P059,np_migrant,M,65,False,Nuwakot,3,daily-wage worker,unidentified_body,Sonam Tamang,सोनाम तामाङ,சோனம் தமாங்,సోనమ్ తమాంగ్,given_family
+P060,np_local,F,35,False,Rasuwa,6,porter,unidentified_body,Sabitri Poudel,सावित्री पौडेल,சாவித்ரி பௌடேல்,సావిత్రి పౌడేల్,given_family
+P061,np_local,F,48,False,Nuwakot,6,porter,rescued,Dolma Tamang,डोल्मा तामाङ,டோல்மா தமாங்,డోల్మా తమాంగ్,given_family
+P062,np_local,F,38,False,Rasuwa,9,homemaker,missing,Phurba Gurung,फुर्बा गुरुङ,புர்பா குருங்,ఫుర్బా గురుంగ్,given_family
+P063,np_migrant,F,23,False,Gorkha,6,truck driver,missing,Mina Poudel,मीना पौडेल,மீனா பௌடேல்,మీనా పౌడేల్,given_family
+P064,te,M,41,False,Warangal,,pilgrim,dead_identified,Bandaru Nagaraju,बण्डारु नागराजु,பண்டாரு நாகராஜு,బండారు నాగరాజు,family_given
+P065,np_local,M,39,False,Rasuwa,8,shopkeeper,injured,Ganesh Shrestha,गणेश श्रेष्ठ,கணேஷ் ஷ்ரேஷ்டா,గణేష్ శ్రేష్ఠ,given_family
+P066,ta,M,36,False,Chennai,,pilgrim,missing,P. Karthik,पी. कार्तिक,ப. கார்த்திக்,పి. కార్తీక్,initial_given
+P067,te,F,62,False,Vijayawada,,pilgrim,rescued,Vemula Lakshmi,वेमुला लक्ष्मी,வேமுலா லட்சுமி,వేముల లక్ష్మి,family_given
+P068,np_local,M,53,False,Rasuwa,7,homemaker,missing,Man Bahadur Adhikari,मानबहादुर अधिकारी,மான் பகதூர் அதிகாரி,మాన్ బహదూర్ అధికారి,given_family
+P069,np_local,F,28,False,Nuwakot,7,shopkeeper,missing,Gita Bhandari,गीता भण्डारी,கீதா பண்டாரி,గీత భండారి,given_family
+P070,np_local,M,24,False,Rasuwa,1,shopkeeper,dead_identified,Mingmar Tamang,मिङमार तामाङ,மிங்மார் தமாங்,మింగ్మార్ తమాంగ్,given_family
+P071,np_migrant,M,53,False,Gorkha,6,truck driver,missing,Santosh Gurung,सन्तोष गुरुङ,சந்தோஷ் குருங்,సంతోష్ గురుంగ్,given_family
+P072,np_migrant,F,54,False,Dhading,5,bus driver,missing,Sabitri Poudel,सावित्री पौडेल,சாவித்ரி பௌடேல்,సావిత్రి పౌడేల్,given_family
+P073,np_local,M,63,False,Rasuwa,6,homemaker,rescued,Hari Adhikari,हरि अधिकारी,ஹரி அதிகாரி,హరి అధికారి,given_family
+P074,np_local,F,59,False,Rasuwa,9,shopkeeper,missing,Kamala Tamang,कमला तामाङ,கமலா தமாங்,కమల తమాంగ్,given_family
+P075,np_local,F,10,True,Rasuwa,6,student,rescued,Phurba Lama,फुर्बा लामा,புர்பா லாமா,ఫుర్బా లామా,given_family
+P076,np_local,M,39,False,Nuwakot,1,homemaker,missing,Santosh Pariyar,सन्तोष परियार,சந்தோஷ் பரியார்,సంతోష్ పరియార్,given_family
+P077,hi,M,46,False,Varanasi,,pilgrim,rescued,Rajesh Kushwaha,राजेश कुशवाहा,ராஜேஷ் குஷ்வாஹா,రాజేష్ కుష్వాహా,given_family
+P078,np_local,F,20,False,Nuwakot,8,hotel worker,rescued,Kamala Shrestha,कमला श्रेष्ठ,கமலா ஷ்ரேஷ்டா,కమల శ్రేష్ఠ,given_family
+P079,np_local,M,23,False,Rasuwa,1,farmer,missing,Pasang Tamang,पासाङ तामाङ,பாசாங் தமாங்,పాసాంగ్ తమాంగ్,given_family
+P080,np_migrant,F,64,False,Dang,4,construction worker,missing,Sunita Chaudhary,सुनिता चौधरी,சுனிதா சௌத்ரி,సునీత చౌదరి,given_family
+P081,ta,F,13,True,Coimbatore,,pilgrim,dead_identified,P. Revathi,पी. रेवती,ப. ரேவதி,పి. రేవతి,initial_given
+P082,ta,F,41,False,Chennai,,pilgrim,missing,M. Malathi,एम. मालती,ம. மாலதி,ఎం. మాలతి,initial_given
+P083,np_migrant,M,20,False,Sindhupalchok,7,daily-wage worker,injured,Suman Lama,सुमन लामा,சுமன் லாமா,సుమన్ లామా,given_family
+P084,te,M,57,False,Vijayawada,,pilgrim,missing,Gollapudi Anil,गोल्लपुडि अनिल,கொல்லபூடி அனில்,గొల్లపూడి అనిల్,family_given
+P085,te,F,38,False,Vijayawada,,pilgrim,missing,Gollapudi Anitha,गोल्लपुडि अनिता,கொல்லபூடி அனிதா,గొల్లపూడి అనిత,family_given
+P086,np_local,M,54,False,Rasuwa,9,farmer,missing,Ram Neupane,राम न्यौपाने,ராம் நியௌபானே,రామ్ న్యౌపానే,given_family
+P087,np_migrant,F,22,False,Jhapa,4,bus driver,injured,Anita Rai,अनिता राई,அனிதா ராய்,అనిత రాయ్,given_family
+P088,np_local,M,65,False,Nuwakot,5,farmer,missing,Pemba Gurung,पेम्बा गुरुङ,பெம்பா குருங்,పెంబా గురుంగ్,given_family
+P089,np_migrant,M,53,False,Kavre,6,truck driver,injured,Ram Adhikari,राम अधिकारी,ராம் அதிகாரி,రామ్ అధికారి,given_family
+P090,np_local,M,54,False,Nuwakot,3,shopkeeper,rescued,Dorje Tamang,दोर्जे तामाङ,டோர்ஜே தமாங்,దోర్జే తమాంగ్,given_family
+P091,ta,F,50,False,Madurai,,pilgrim,missing,A. Selvi,ए. सेल्वी,அ. செல்வி,ఎ. సెల్వి,initial_given
+P092,np_local,M,26,False,Rasuwa,6,shopkeeper,rescued,Santosh Magar,सन्तोष मगर,சந்தோஷ் மகர்,సంతోష్ మగర్,given_family
+P093,te,M,71,False,Nellore,,pilgrim,missing,Chintala Prasad Rao,चिन्तला प्रसाद राव,சிந்தலா பிரசாத் ராவ்,చింతల ప్రసాద్ రావు,family_given
+P094,np_local,F,19,False,Nuwakot,3,porter,missing,Sunita Bhandari,सुनिता भण्डारी,சுனிதா பண்டாரி,సునీత భండారి,given_family
+P095,np_migrant,M,67,False,Sarlahi,4,bus driver,missing,Bal Bahadur Chaudhary,बलबहादुर चौधरी,பல் பகதூர் சௌத்ரி,బల్ బహదూర్ చౌదరి,given_family
+P096,np_migrant,F,20,False,Dhading,7,construction worker,dead_identified,Pema Tamang,पेमा तामाङ,பேமா தமாங்,పేమా తమాంగ్,given_family
+P097,np_local,M,39,False,Nuwakot,2,farmer,dead_identified,Santosh Lama,सन्तोष लामा,சந்தோஷ் லாமா,సంతోష్ లామా,given_family
+P098,np_local,F,58,False,Nuwakot,5,porter,dead_identified,Bimala Neupane,विमला न्यौपाने,விமலா நியௌபானே,విమల న్యౌపానే,given_family
+P099,np_local,F,63,False,Nuwakot,9,farmer,injured,Gita Magar,गीता मगर,கீதா மகர்,గీత మగర్,given_family
+P100,hi,F,36,False,Gorakhpur,,pilgrim,missing,Savitri Singh,सावित्री सिंह,சாவித்ரி சிங்,సావిత్రి సింగ్,given_family
+P101,np_migrant,F,47,False,Dang,5,construction worker,injured,Anita BK,अनिता वि.क.,அனிதா விஸ்வகர்மா,అనిత విశ్వకర్మ,given_family
+P102,np_migrant,M,46,False,Sarlahi,5,truck driver,missing,Nabin Chaudhary,नवीन चौधरी,நவீன் சௌத்ரி,నవీన్ చౌదరి,given_family
+P103,np_local,F,12,True,Rasuwa,5,homemaker,unidentified_body,Mina Bhujel,मीना भुजेल,மீனா புஜேல்,మీనా భుజేల్,given_family
+P104,np_migrant,F,41,False,Kaski,9,construction worker,missing,Anita Gurung,अनिता गुरुङ,அனிதா குருங்,అనిత గురుంగ్,given_family
+P105,np_migrant,M,43,False,Solukhumbu,9,daily-wage worker,injured,Chhiring Sherpa,छिरिङ शेर्पा,சிரிங் ஷெர்பா,ఛిరింగ్ షెర్పా,given_family
+P106,ta,M,53,False,Madurai,,pilgrim,missing,R. Senthil,आर. सेन्थिल,ர. செந்தில்,ఆర్. సెంథిల్,initial_given
+P107,np_local,M,9,True,Rasuwa,4,student,dead_identified,Dorje Lama,दोर्जे लामा,டோர்ஜே லாமா,దోర్జే లామా,given_family
+P108,np_migrant,M,61,False,Solukhumbu,2,construction worker,rescued,Pemba Sherpa,पेम्बा शेर्पा,பெம்பா ஷெர்பா,పెంబా షెర్పా,given_family
+P109,np_migrant,M,40,False,Nuwakot,9,bus driver,missing,Nabin Bhandari,नवीन भण्डारी,நவீன் பண்டாரி,నవీన్ భండారి,given_family
+P110,np_local,F,13,True,Nuwakot,7,shopkeeper,dead_identified,Dolma Ghale,डोल्मा घले,டோல்மா கலே,డోల్మా ఘలే,given_family
+P111,te,M,54,False,Guntur,,pilgrim,dead_identified,Kandula Prasad Chowdary,कन्दुला प्रसाद चौधरी,கந்துலா பிரசாத் சௌத்ரி,కందుల ప్రసాద్ చౌదరి,family_given
+P112,np_local,M,38,False,Rasuwa,3,hotel worker,injured,Tashi Lama,ताशी लामा,தாஷி லாமா,తాషి లామా,given_family
+P113,te,M,33,False,Hyderabad,,pilgrim,injured,Vemula Suresh,वेमुला सुरेश,வேமுலா சுரேஷ்,వేముల సురేష్,family_given
+P114,te,F,44,False,Nellore,,pilgrim,missing,Chintala Sravani,चिन्तला श्रावणी,சிந்தலா ஸ்ராவணி,చింతల శ్రావణి,family_given
+P115,np_local,F,65,False,Rasuwa,4,homemaker,missing,Rekha Gurung,रेखा गुरुङ,ரேகா குருங்,రేఖ గురుంగ్,given_family
+P116,np_local,F,57,False,Rasuwa,4,farmer,missing,Sunita Neupane,सुनिता न्यौपाने,சுனிதா நியௌபானே,సునీత న్యౌపానే,given_family
+P117,ta,M,66,False,Salem,,pilgrim,missing,S. Palanisamy,एस. पलनीसामी,ச. பழனிசாமி,ఎస్. పళనిస్వామి,initial_given
+P118,hi,F,50,False,Varanasi,,trader,missing,Sunita Yadav,सुनीता यादव,சுனிதா யாதவ்,సునీత యాదవ్,given_family
+P119,te,F,12,True,Warangal,,pilgrim,missing,Vemula Padma,वेमुला पद्मा,வேமுலா பத்மா,వేముల పద్మ,family_given
+P120,np_migrant,M,19,False,Makwanpur,5,construction worker,rescued,Mingmar Tamang,मिङमार तामाङ,மிங்மார் தமாங்,మింగ్మార్ తమాంగ్,given_family
+P121,np_local,M,9,True,Nuwakot,9,student,missing,Saroj Tamang,सरोज तामाङ,சரோஜ் தமாங்,సరోజ్ తమాంగ్,given_family
+P122,np_migrant,M,25,False,Nuwakot,2,hydropower worker,missing,Sonam Lama,सोनाम लामा,சோனம் லாமா,సోనమ్ లామా,given_family
+P123,np_local,F,47,False,Rasuwa,7,porter,rescued,Dolma Tamang,डोल्मा तामाङ,டோல்மா தமாங்,డోల్మా తమాంగ్,given_family
+P124,np_local,F,10,True,Rasuwa,7,homemaker,missing,Anita Tamang,अनिता तामाङ,அனிதா தமாங்,అనిత తమాంగ్,given_family
+P125,np_migrant,F,68,False,Nuwakot,1,construction worker,missing,Mina Bhujel,मीना भुजेल,மீனா புஜேல்,మీనా భుజేల్,given_family
+P126,te,F,38,False,Warangal,,pilgrim,rescued,Vemula Sravani,वेमुला श्रावणी,வேமுலா ஸ்ராவணி,వేముల శ్రావణి,family_given
+P127,np_local,F,36,False,Rasuwa,6,hotel worker,missing,Dolma Lama,डोल्मा लामा,டோல்மா லாமா,డోల్మా లామా,given_family
+P128,np_local,F,54,False,Nuwakot,2,homemaker,injured,Dolma Tamang,डोल्मा तामाङ,டோல்மா தமாங்,డోల్మా తమాంగ్,given_family
+P129,te,M,69,False,Hyderabad,,pilgrim,injured,Pothula Ramesh Rao,पोथुला रमेश राव,போதுலா ரமேஷ் ராவ்,పోతుల రమేష్ రావు,family_given
+P130,np_local,M,53,False,Rasuwa,3,hotel worker,rescued,Santosh Neupane,सन्तोष न्यौपाने,சந்தோஷ் நியௌபானே,సంతోష్ న్యౌపానే,given_family
+P131,np_migrant,M,28,False,Siraha,1,construction worker,injured,Santosh Chaudhary,सन्तोष चौधरी,சந்தோஷ் சௌத்ரி,సంతోష్ చౌదరి,given_family
+P132,np_migrant,M,37,False,Gorkha,8,construction worker,injured,Sonam Gurung,सोनाम गुरुङ,சோனம் குருங்,సోనమ్ గురుంగ్,given_family
+P133,hi,M,69,False,Varanasi,,pilgrim,missing,Sunil Singh,सुनील सिंह,சுனில் சிங்,సునీల్ సింగ్,given_family
+P134,np_local,F,16,True,Rasuwa,5,student,missing,Sabitri Tamang,सावित्री तामाङ,சாவித்ரி தமாங்,సావిత్రి తమాంగ్,given_family
+P135,ta,M,59,False,Chennai,,pilgrim,rescued,S. Murugan,एस. मुरुगन,ச. முருகன்,ఎస్. మురుగన్,initial_given
+P136,ta,F,62,False,Coimbatore,,pilgrim,missing,P. Revathi,पी. रेवती,ப. ரேவதி,పి. రేవతి,initial_given
+P137,te,M,70,False,Hyderabad,,pilgrim,dead_identified,Kandula Satyanarayana,कन्दुला सत्यनारायण,கந்துலா சத்யநாராயணா,కందుల సత్యనారాయణ,family_given
+P138,ta,F,69,False,Tiruchirappalli,,pilgrim,injured,S. Meenakshi,एस. मीनाक्षी,ச. மீனாட்சி,ఎస్. మీనాక్షి,initial_given
+P139,np_local,M,60,False,Nuwakot,6,shopkeeper,rescued,Prakash Tamang,प्रकाश तामाङ,பிரகாஷ் தமாங்,ప్రకాష్ తమాంగ్,given_family
+P140,np_local,F,24,False,Nuwakot,7,hotel worker,injured,Sunita Tamang,सुनिता तामाङ,சுனிதா தமாங்,సునీత తమాంగ్,given_family
+P141,te,M,73,False,Warangal,,pilgrim,missing,Chintala Anil,चिन्तला अनिल,சிந்தலா அனில்,చింతల అనిల్,family_given
+P142,te,F,57,False,Vijayawada,,pilgrim,injured,Gollapudi Sujatha,गोल्लपुडि सुजाता,கொல்லபூடி சுஜாதா,గొల్లపూడి సుజాత,family_given
+P143,te,F,14,True,Warangal,,pilgrim,missing,Kandula Sujatha,कन्दुला सुजाता,கந்துலா சுஜாதா,కందుల సుజాత,family_given
+P144,np_migrant,F,67,False,Okhaldhunga,6,hydropower worker,injured,Kalpana Rai,कल्पना राई,கல்பனா ராய்,కల్పన రాయ్,given_family
+P145,np_migrant,F,26,False,Sarlahi,2,construction worker,missing,Kamala Chaudhary,कमला चौधरी,கமலா சௌத்ரி,కమల చౌదరి,given_family
+P146,np_migrant,M,62,False,Gorkha,5,daily-wage worker,injured,Chhiring Gurung,छिरिङ गुरुङ,சிரிங் குருங்,ఛిరింగ్ గురుంగ్,given_family
+P147,ta,M,61,False,Salem,,pilgrim,missing,S. Kumar,एस. कुमार,ச. குமார்,ఎస్. కుమార్,initial_given
+P148,np_local,F,16,True,Nuwakot,6,student,missing,Dolma Lama,डोल्मा लामा,டோல்மா லாமா,డోల్మా లామా,given_family
+P149,ta,M,68,False,Tiruchirappalli,,pilgrim,rescued,K. Senthil,के. सेन्थिल,க. செந்தில்,కె. సెంథిల్,initial_given
+P150,np_migrant,M,67,False,Dang,1,truck driver,missing,Hari Magar,हरि मगर,ஹரி மகர்,హరి మగర్,given_family
+P151,np_local,M,38,False,Rasuwa,8,farmer,unidentified_body,Ram Pariyar,राम परियार,ராம் பரியார்,రామ్ పరియార్,given_family
+P152,np_migrant,F,23,False,Nuwakot,7,bus driver,missing,Sangita Neupane,सङ्गीता न्यौपाने,சங்கீதா நியௌபானே,సంగీత న్యౌపానే,given_family
+P153,np_local,M,21,False,Rasuwa,4,hotel worker,rescued,Tashi Gurung,ताशी गुरुङ,தாஷி குருங்,తాషి గురుంగ్,given_family
+P154,np_local,M,9,True,Nuwakot,4,student,missing,Tashi Tamang,ताशी तामाङ,தாஷி தமாங்,తాషి తమాంగ్,given_family
+P155,np_migrant,F,24,False,Rolpa,4,hydropower worker,missing,Laxmi BK,लक्ष्मी वि.क.,லட்சுமி விஸ்வகர்மா,లక్ష్మి విశ్వకర్మ,given_family
+P156,np_local,F,8,True,Rasuwa,8,student,missing,Kalpana Tamang,कल्पना तामाङ,கல்பனா தமாங்,కల్పన తమాంగ్,given_family
+P157,te,M,40,False,Nellore,,pilgrim,unidentified_body,Pothula Ramesh,पोथुला रमेश,போதுலா ரமேஷ்,పోతుల రమేష్,family_given
+P158,te,F,63,False,Nellore,,pilgrim,rescued,Gollapudi Bhavani,गोल्लपुडि भवानी,கொல்லபூடி பவானி,గొల్లపూడి భవాని,family_given
+P159,np_migrant,M,40,False,Dhading,7,bus driver,injured,Santosh BK,सन्तोष वि.क.,சந்தோஷ் விஸ்வகர்மா,సంతోష్ విశ్వకర్మ,given_family
+P160,np_migrant,F,50,False,Sindhupalchok,2,bus driver,dead_identified,Lhamu Tamang,ल्हामु तामाङ,லாமு தமாங்,ల్హాము తమాంగ్,given_family
+P161,te,M,35,False,Nellore,,pilgrim,missing,Bandaru Ravi Rao,बण्डारु रवि राव,பண்டாரு ரவி ராவ்,బండారు రవి రావు,family_given
+P162,te,M,38,False,Warangal,,pilgrim,missing,Vemula Satyanarayana Chowdary,वेमुला सत्यनारायण चौधरी,வேமுலா சத்யநாராயணா சௌத்ரி,వేముల సత్యనారాయణ చౌదరి,family_given
+P163,te,M,37,False,Vijayawada,,pilgrim,missing,Bandaru Venkatesh,बण्डारु वेंकटेश,பண்டாரு வெங்கடேஷ்,బండారు వెంకటేష్,family_given
+P164,np_local,M,60,False,Rasuwa,6,farmer,rescued,Santosh Shrestha,सन्तोष श्रेष्ठ,சந்தோஷ் ஷ்ரேஷ்டா,సంతోష్ శ్రేష్ఠ,given_family
+P165,hi,F,62,False,Gorakhpur,,trader,missing,Pooja Singh,पूजा सिंह,பூஜா சிங்,పూజ సింగ్,given_family
+P166,np_local,M,27,False,Nuwakot,4,homemaker,missing,Chhiring Gurung,छिरिङ गुरुङ,சிரிங் குருங்,ఛిరింగ్ గురుంగ్,given_family
+P167,np_migrant,M,30,False,Nuwakot,7,hydropower worker,rescued,Krishna Bhandari,कृष्ण भण्डारी,கிருஷ்ணா பண்டாரி,కృష్ణ భండారి,given_family
+P168,np_migrant,F,53,False,Solukhumbu,3,truck driver,dead_identified,Dolma Sherpa,डोल्मा शेर्पा,டோல்மா ஷெர்பா,డోల్మా షెర్పా,given_family
+P169,ta,F,46,False,Coimbatore,,pilgrim,missing,R. Vasantha,आर. वसन्ता,ர. வசந்தா,ఆర్. వసంత,initial_given
+P170,te,M,73,False,Guntur,,pilgrim,dead_identified,Pothula Srinivas,पोथुला श्रीनिवास,போதுலா ஸ்ரீனிவாஸ்,పోతుల శ్రీనివాస్,family_given
+P171,te,F,35,False,Warangal,,pilgrim,missing,Chintala Padma,चिन्तला पद्मा,சிந்தலா பத்மா,చింతల పద్మ,family_given
+P172,te,M,16,True,Guntur,,pilgrim,missing,Chintala Suresh Chowdary,चिन्तला सुरेश चौधरी,சிந்தலா சுரேஷ் சௌத்ரி,చింతల సురేష్ చౌదరి,family_given
+P173,np_local,M,20,False,Rasuwa,1,shopkeeper,rescued,Sonam Gurung,सोनाम गुरुङ,சோனம் குருங்,సోనమ్ గురుంగ్,given_family
+P174,np_migrant,M,36,False,Sindhupalchok,2,hydropower worker,unidentified_body,Ram Tamang,राम तामाङ,ராம் தமாங்,రామ్ తమాంగ్,given_family
+P175,np_local,F,3,True,Nuwakot,4,porter,missing,Kalpana Magar,कल्पना मगर,கல்பனா மகர்,కల్పన మగర్,given_family
+P176,np_local,M,65,False,Rasuwa,4,porter,rescued,Dipak Pariyar,दीपक परियार,தீபக் பரியார்,దీపక్ పరియార్,given_family
+P177,ta,M,62,False,Chennai,,pilgrim,unidentified_body,R. Karthik,आर. कार्तिक,ர. கார்த்திக்,ఆర్. కార్తీక్,initial_given
+P178,np_local,M,62,False,Nuwakot,9,homemaker,rescued,Bikash Gurung,विकास गुरुङ,விகாஸ் குருங்,వికాస్ గురుంగ్,given_family
+P179,np_local,F,59,False,Rasuwa,8,porter,dead_identified,Gita Lama,गीता लामा,கீதா லாமா,గీత లామా,given_family
+P180,np_migrant,F,58,False,Okhaldhunga,2,truck driver,injured,Sangita Rai,सङ्गीता राई,சங்கீதா ராய்,సంగీత రాయ్,given_family
+P181,ta,F,57,False,Coimbatore,,pilgrim,missing,K. Vasantha,के. वसन्ता,க. வசந்தா,కె. వసంత,initial_given
+P182,np_local,F,43,False,Nuwakot,8,homemaker,missing,Lhamu Ghale,ल्हामु घले,லாமு கலே,ల్హాము ఘలే,given_family
+P183,np_migrant,M,37,False,Makwanpur,5,construction worker,injured,Bal Bahadur Tamang,बलबहादुर तामाङ,பல் பகதூர் தமாங்,బల్ బహదూర్ తమాంగ్,given_family
+P184,np_migrant,M,45,False,Nuwakot,1,construction worker,unidentified_body,Santosh Pariyar,सन्तोष परियार,சந்தோஷ் பரியார்,సంతోష్ పరియార్,given_family
+P185,te,M,60,False,Hyderabad,,pilgrim,injured,Kandula Satyanarayana,कन्दुला सत्यनारायण,கந்துலா சத்யநாராயணா,కందుల సత్యనారాయణ,family_given
+P186,np_migrant,F,21,False,Gorkha,9,truck driver,missing,Bimala Thapa,विमला थापा,விமலா தாபா,విమల థాపా,given_family
+P187,te,F,49,False,Hyderabad,,pilgrim,missing,Pothula Sravani,पोथुला श्रावणी,போதுலா ஸ்ராவணி,పోతుల శ్రావణి,family_given
+P188,hi,F,61,False,Gorakhpur,,pilgrim,dead_identified,Pooja Mishra,पूजा मिश्रा,பூஜா மிஸ்ரா,పూజ మిశ్రా,given_family
+P189,np_local,M,20,False,Rasuwa,3,farmer,missing,Ganesh Adhikari,गणेश अधिकारी,கணேஷ் அதிகாரி,గణేష్ అధికారి,given_family
+P190,np_migrant,F,50,False,Okhaldhunga,5,truck driver,unidentified_body,Laxmi Karki,लक्ष्मी कार्की,லட்சுமி கார்கி,లక్ష్మి కార్కీ,given_family
+P191,np_local,F,48,False,Rasuwa,5,porter,missing,Kalpana Adhikari,कल्पना अधिकारी,கல்பனா அதிகாரி,కల్పన అధికారి,given_family
+P192,np_local,F,47,False,Rasuwa,7,homemaker,dead_identified,Lhamu Ghale,ल्हामु घले,லாமு கலே,ల్హాము ఘలే,given_family
+P193,np_local,F,18,False,Rasuwa,5,student,missing,Lhamu Tamang,ल्हामु तामाङ,லாமு தமாங்,ల్హాము తమాంగ్,given_family
+P194,hi,F,32,False,Patna,,trader,missing,Sunita Gupta,सुनीता गुप्ता,சுனிதா குப்தா,సునీత గుప్తా,given_family
+P195,np_local,M,29,False,Nuwakot,7,hotel worker,dead_identified,Sonam Tamang,सोनाम तामाङ,சோனம் தமாங்,సోనమ్ తమాంగ్,given_family
+P196,np_local,M,24,False,Rasuwa,5,homemaker,injured,Hari Pariyar,हरि परियार,ஹரி பரியார்,హరి పరియార్,given_family
+P197,np_local,M,22,False,Nuwakot,6,shopkeeper,unidentified_body,Ganesh Bhujel,गणेश भुजेल,கணேஷ் புஜேல்,గణేష్ భుజేల్,given_family
+P198,np_local,F,50,False,Nuwakot,9,shopkeeper,missing,Bimala Pariyar,विमला परियार,விமலா பரியார்,విమల పరియార్,given_family
+P199,np_local,F,16,True,Nuwakot,5,porter,rescued,Sita Tamang,सीता तामाङ,சீதா தமாங்,సీత తమాంగ్,given_family
+P200,np_local,F,40,False,Nuwakot,6,homemaker,missing,Sarita Lama,सरिता लामा,சரிதா லாமா,సరిత లామా,given_family
+P201,hi,M,46,False,Patna,,trader,missing,Rajesh Singh,राजेश सिंह,ராஜேஷ் சிங்,రాజేష్ సింగ్,given_family
+P202,np_local,M,14,True,Rasuwa,5,homemaker,missing,Dipak Tamang,दीपक तामाङ,தீபக் தமாங்,దీపక్ తమాంగ్,given_family
+P203,te,M,28,False,Nellore,,pilgrim,rescued,Chintala Ravi,चिन्तला रवि,சிந்தலா ரவி,చింతల రవి,family_given
+P204,np_migrant,F,23,False,Dang,5,bus driver,injured,Sunita Chaudhary,सुनिता चौधरी,சுனிதா சௌத்ரி,సునీత చౌదరి,given_family
+P205,hi,F,31,False,Patna,,pilgrim,injured,Anju Gupta,अंजू गुप्ता,அஞ்சு குப்தா,అంజు గుప్తా,given_family
+P206,np_migrant,M,60,False,Jhapa,2,daily-wage worker,unidentified_body,Bal Bahadur Rai,बलबहादुर राई,பல் பகதூர் ராய்,బల్ బహదూర్ రాయ్,given_family
+P207,te,M,39,False,Vijayawada,,pilgrim,unidentified_body,Bandaru Nagaraju,बण्डारु नागराजु,பண்டாரு நாகராஜு,బండారు నాగరాజు,family_given
+P208,np_local,F,39,False,Nuwakot,6,farmer,missing,Kalpana Bhujel,कल्पना भुजेल,கல்பனா புஜேல்,కల్పన భుజేల్,given_family
+P209,np_local,F,65,False,Rasuwa,5,hotel worker,injured,Dolma Lama,डोल्मा लामा,டோல்மா லாமா,డోల్మా లామా,given_family
+P210,np_migrant,F,53,False,Dhading,6,truck driver,injured,Sangita BK,सङ्गीता वि.क.,சங்கீதா விஸ்வகர்மா,సంగీత విశ్వకర్మ,given_family
+P211,hi,F,69,False,Varanasi,,pilgrim,injured,Pooja Yadav,पूजा यादव,பூஜா யாதவ்,పూజ యాదవ్,given_family
+P212,np_local,F,43,False,Nuwakot,5,shopkeeper,missing,Sita Magar,सीता मगर,சீதா மகர்,సీత మగర్,given_family
+P213,np_migrant,M,48,False,Nuwakot,4,hydropower worker,missing,Man Bahadur Bhandari,मानबहादुर भण्डारी,மான் பகதூர் பண்டாரி,మాన్ బహదూర్ భండారి,given_family
+P214,hi,F,56,False,Varanasi,,trader,rescued,Savitri Mishra,सावित्री मिश्रा,சாவித்ரி மிஸ்ரா,సావిత్రి మిశ్రా,given_family
+P215,te,F,72,False,Hyderabad,,pilgrim,rescued,Bandaru Bhavani,बण्डारु भवानी,பண்டாரு பவானி,బండారు భవాని,family_given
+P216,np_migrant,M,46,False,Rolpa,5,hydropower worker,missing,Bishnu BK,विष्णु वि.क.,விஷ்ணு விஸ்வகர்மா,విష్ణు విశ్వకర్మ,given_family
+P217,np_local,M,65,False,Rasuwa,7,farmer,dead_identified,Chhiring Tamang,छिरिङ तामाङ,சிரிங் தமாங்,ఛిరింగ్ తమాంగ్,given_family
+P218,ta,F,72,False,Tiruchirappalli,,pilgrim,missing,P. Priya,पी. प्रिया,ப. பிரியா,పి. ప్రియ,initial_given
+P219,np_migrant,M,54,False,Gorkha,9,construction worker,injured,Pemba Ghale,पेम्बा घले,பெம்பா கலே,పెంబా ఘలే,given_family
+P220,ta,F,57,False,Madurai,,pilgrim,unidentified_body,V. Lakshmi,वी. लक्ष्मी,வ. லட்சுமி,వి. లక్ష్మి,initial_given
+P221,te,F,65,False,Warangal,,pilgrim,missing,Bandaru Sujatha,बण्डारु सुजाता,பண்டாரு சுஜாதா,బండారు సుజాత,family_given
+P222,np_local,F,13,True,Rasuwa,6,student,dead_identified,Mina Shrestha,मीना श्रेष्ठ,மீனா ஷ்ரேஷ்டா,మీనా శ్రేష్ఠ,given_family
+P223,np_local,F,63,False,Nuwakot,4,homemaker,missing,Mina Gurung,मीना गुरुङ,மீனா குருங்,మీనా గురుంగ్,given_family
+P224,ta,F,40,False,Chennai,,pilgrim,injured,K. Priya,के. प्रिया,க. பிரியா,కె. ప్రియ,initial_given
+P225,np_local,F,12,True,Rasuwa,8,student,unidentified_body,Bimala Bhandari,विमला भण्डारी,விமலா பண்டாரி,విమల భండారి,given_family
+P226,hi,F,16,True,Gorakhpur,,pilgrim,dead_identified,Anju Mishra,अंजू मिश्रा,அஞ்சு மிஸ்ரா,అంజు మిశ్రా,given_family
+P227,te,M,59,False,Guntur,,pilgrim,unidentified_body,Vemula Suresh Reddy,वेमुला सुरेश रेड्डी,வேமுலா சுரேஷ் ரெட்டி,వేముల సురేష్ రెడ్డి,family_given
+P228,hi,F,15,True,Varanasi,,pilgrim,missing,Anju Singh,अंजू सिंह,அஞ்சு சிங்,అంజు సింగ్,given_family
+P229,np_local,M,36,False,Rasuwa,6,farmer,rescued,Karma Tamang,कर्मा तामाङ,கர்மா தமாங்,కర్మా తమాంగ్,given_family
+P230,te,M,72,False,Vijayawada,,pilgrim,unidentified_body,Bandaru Ravi Chowdary,बण्डारु रवि चौधरी,பண்டாரு ரவி சௌத்ரி,బండారు రవి చౌదరి,family_given
+P231,np_local,F,68,False,Rasuwa,6,shopkeeper,missing,Lhamu Tamang,ल्हामु तामाङ,லாமு தமாங்,ల్హాము తమాంగ్,given_family
+P232,te,F,45,False,Vijayawada,,pilgrim,missing,Gollapudi Anitha,गोल्लपुडि अनिता,கொல்லபூடி அனிதா,గొల్లపూడి అనిత,family_given
+P233,te,F,61,False,Nellore,,pilgrim,injured,Gollapudi Sravani,गोल्लपुडि श्रावणी,கொல்லபூடி ஸ்ராவணி,గొల్లపూడి శ్రావణి,family_given
+P234,hi,M,33,False,Gorakhpur,,pilgrim,missing,Sunil Singh,सुनील सिंह,சுனில் சிங்,సునీల్ సింగ్,given_family
+P235,np_local,F,15,True,Nuwakot,5,porter,injured,Sabitri Poudel,सावित्री पौडेल,சாவித்ரி பௌடேல்,సావిత్రి పౌడేల్,given_family
+P236,np_migrant,F,20,False,Gorkha,6,truck driver,missing,Gita Ghale,गीता घले,கீதா கலே,గీత ఘలే,given_family
+P237,ta,M,71,False,Tiruchirappalli,,pilgrim,rescued,S. Ganesan,एस. गणेशन,ச. கணேசன்,ఎస్. గణేశన్,initial_given
+P238,hi,F,32,False,Patna,,pilgrim,missing,Savitri Singh,सावित्री सिंह,சாவித்ரி சிங்,సావిత్రి సింగ్,given_family
+P239,np_migrant,F,39,False,Kathmandu,7,hydropower worker,injured,Sarita Shrestha,सरिता श्रेष्ठ,சரிதா ஷ்ரேஷ்டா,సరిత శ్రేష్ఠ,given_family
+P240,hi,M,47,False,Patna,,pilgrim,injured,Sunil Mishra,सुनील मिश्रा,சுனில் மிஸ்ரா,సునీల్ మిశ్రా,given_family
+P241,np_migrant,F,52,False,Dhading,4,construction worker,unidentified_body,Laxmi Poudel,लक्ष्मी पौडेल,லட்சுமி பௌடேல்,లక్ష్మి పౌడేల్,given_family
+P242,hi,M,30,False,Varanasi,,trader,rescued,Manoj Gupta,मनोज गुप्ता,மனோஜ் குப்தா,మనోజ్ గుప్తా,given_family
+P243,np_migrant,F,58,False,Gorkha,7,hydropower worker,rescued,Sabitri Gurung,सावित्री गुरुङ,சாவித்ரி குருங்,సావిత్రి గురుంగ్,given_family
+P244,te,F,43,False,Guntur,,pilgrim,injured,Pothula Swathi,पोथुला स्वाति,போதுலா ஸ்வாதி,పోతుల స్వాతి,family_given
+P245,np_local,F,66,False,Rasuwa,6,hotel worker,missing,Sarita Tamang,सरिता तामाङ,சரிதா தமாங்,సరిత తమాంగ్,given_family
+P246,np_local,M,54,False,Nuwakot,2,homemaker,dead_identified,Bishnu Lama,विष्णु लामा,விஷ்ணு லாமா,విష్ణు లామా,given_family
+P247,np_local,M,67,False,Nuwakot,1,porter,dead_identified,Sonam Lama,सोनाम लामा,சோனம் லாமா,సోనమ్ లామా,given_family
+P248,np_local,M,49,False,Nuwakot,4,homemaker,dead_identified,Ganesh Pariyar,गणेश परियार,கணேஷ் பரியார்,గణేష్ పరియార్,given_family
+P249,np_local,M,13,True,Rasuwa,6,student,missing,Prakash Shrestha,प्रकाश श्रेष्ठ,பிரகாஷ் ஷ்ரேஷ்டா,ప్రకాష్ శ్రేష్ఠ,given_family
+P250,np_migrant,F,48,False,Kaski,3,bus driver,injured,Dolma Gurung,डोल्मा गुरुङ,டோல்மா குருங்,డోల్మా గురుంగ్,given_family
+P251,np_migrant,F,36,False,Sindhupalchok,9,hydropower worker,rescued,Lhamu Lama,ल्हामु लामा,லாமு லாமா,ల్హాము లామా,given_family
+P252,np_local,M,29,False,Rasuwa,5,homemaker,injured,Dipak Shrestha,दीपक श्रेष्ठ,தீபக் ஷ்ரேஷ்டா,దీపక్ శ్రేష్ఠ,given_family
+P253,hi,F,56,False,Varanasi,,trader,missing,Savitri Mishra,सावित्री मिश्रा,சாவித்ரி மிஸ்ரா,సావిత్రి మిశ్రా,given_family
+P254,te,F,60,False,Nellore,,pilgrim,unidentified_body,Vemula Padma,वेमुला पद्मा,வேமுலா பத்மா,వేముల పద్మ,family_given
+P255,np_migrant,M,49,False,Nuwakot,1,bus driver,rescued,Nabin Adhikari,नवीन अधिकारी,நவீன் அதிகாரி,నవీన్ అధికారి,given_family
+P256,np_local,M,17,True,Rasuwa,2,student,injured,Sonam Lama,सोनाम लामा,சோனம் லாமா,సోనమ్ లామా,given_family
+P257,np_migrant,F,50,False,Sindhupalchok,9,truck driver,dead_identified,Phurba Lama,फुर्बा लामा,புர்பா லாமா,ఫుర్బా లామా,given_family
+P258,np_migrant,M,37,False,Chitwan,1,truck driver,missing,Santosh Poudel,सन्तोष पौडेल,சந்தோஷ் பௌடேல்,సంతోష్ పౌడేల్,given_family
+P259,np_local,F,62,False,Nuwakot,7,farmer,missing,Sarita Pariyar,सरिता परियार,சரிதா பரியார்,సరిత పరియార్,given_family
+P260,hi,F,46,False,Varanasi,,pilgrim,dead_identified,Anju Kushwaha,अंजू कुशवाहा,அஞ்சு குஷ்வாஹா,అంజు కుష్వాహా,given_family
+P261,np_local,M,31,False,Rasuwa,7,homemaker,rescued,Ganesh Lama,गणेश लामा,கணேஷ் லாமா,గణేష్ లామా,given_family
+P262,te,F,60,False,Hyderabad,,pilgrim,rescued,Kandula Swathi,कन्दुला स्वाति,கந்துலா ஸ்வாதி,కందుల స్వాతి,family_given
+P263,np_migrant,M,55,False,Gorkha,1,construction worker,rescued,Suman Pariyar,सुमन परियार,சுமன் பரியார்,సుమన్ పరియార్,given_family
+P264,np_local,M,35,False,Nuwakot,9,homemaker,missing,Pemba Lama,पेम्बा लामा,பெம்பா லாமா,పెంబా లామా,given_family
+P265,ta,M,39,False,Salem,,pilgrim,missing,R. Selvam,आर. सेल्वम,ர. செல்வம்,ఆర్. సెల్వం,initial_given
+P266,np_migrant,F,47,False,Dang,6,hydropower worker,injured,Mina Chaudhary,मीना चौधरी,மீனா சௌத்ரி,మీనా చౌదరి,given_family
+P267,np_migrant,F,61,False,Jhapa,3,hydropower worker,missing,Sita Rai,सीता राई,சீதா ராய்,సీత రాయ్,given_family
+P268,np_migrant,M,61,False,Nuwakot,7,bus driver,dead_identified,Santosh Bhujel,सन्तोष भुजेल,சந்தோஷ் புஜேல்,సంతోష్ భుజేల్,given_family
+P269,hi,F,32,False,Patna,,trader,injured,Pooja Kushwaha,पूजा कुशवाहा,பூஜா குஷ்வாஹா,పూజ కుష్వాహా,given_family
+P270,np_migrant,M,57,False,Rolpa,1,daily-wage worker,rescued,Man Bahadur Thapa,मानबहादुर थापा,மான் பகதூர் தாபா,మాన్ బహదూర్ థాపా,given_family
+P271,ta,F,36,False,Chennai,,pilgrim,injured,S. Priya,एस. प्रिया,ச. பிரியா,ఎస్. ప్రియ,initial_given
+P272,ta,M,63,False,Salem,,pilgrim,missing,S. Murugan,एस. मुरुगन,ச. முருகன்,ఎస్. మురుగన్,initial_given
+P273,ta,M,66,False,Chennai,,pilgrim,missing,V. Selvam,वी. सेल्वम,வ. செல்வம்,వి. సెల్వం,initial_given
+P274,hi,F,37,False,Varanasi,,trader,rescued,Savitri Yadav,सावित्री यादव,சாவித்ரி யாதவ்,సావిత్రి యాదవ్,given_family
+P275,np_migrant,M,41,False,Chitwan,6,truck driver,rescued,Bishnu Poudel,विष्णु पौडेल,விஷ்ணு பௌடேல்,విష్ణు పౌడేల్,given_family
+P276,np_migrant,M,49,False,Sindhupalchok,2,truck driver,injured,Karma Lama,कर्मा लामा,கர்மா லாமா,కర్మా లామా,given_family
+P277,np_local,F,27,False,Rasuwa,7,shopkeeper,missing,Sarita Poudel,सरिता पौडेल,சரிதா பௌடேல்,సరిత పౌడేల్,given_family
+P278,ta,F,60,False,Salem,,pilgrim,injured,K. Kavitha,के. कविता,க. கவிதா,కె. కవిత,initial_given
+P279,ta,M,38,False,Coimbatore,,pilgrim,missing,A. Arumugam,ए. आरुमुगम,அ. ஆறுமுகம்,ఎ. ఆరుముగం,initial_given
+P280,np_migrant,M,36,False,Siraha,7,hydropower worker,rescued,Hari Yadav,हरि यादव,ஹரி யாதவ்,హరి యాదవ్,given_family
+P281,np_local,M,58,False,Rasuwa,7,hotel worker,missing,Krishna Magar,कृष्ण मगर,கிருஷ்ணா மகர்,కృష్ణ మగర్,given_family
+P282,np_migrant,M,35,False,Sarlahi,2,hydropower worker,unidentified_body,Dipak Yadav,दीपक यादव,தீபக் யாதவ்,దీపక్ యాదవ్,given_family
+P283,np_local,F,13,True,Nuwakot,9,student,rescued,Sunita Magar,सुनिता मगर,சுனிதா மகர்,సునీత మగర్,given_family
+P284,np_local,M,12,True,Nuwakot,6,student,unidentified_body,Santosh Tamang,सन्तोष तामाङ,சந்தோஷ் தமாங்,సంతోష్ తమాంగ్,given_family
+P285,np_migrant,M,31,False,Nuwakot,1,truck driver,rescued,Pasang Tamang,पासाङ तामाङ,பாசாங் தமாங்,పాసాంగ్ తమాంగ్,given_family
+P286,np_migrant,M,27,False,Makwanpur,8,hydropower worker,missing,Mingmar Tamang,मिङमार तामाङ,மிங்மார் தமாங்,మింగ్మార్ తమాంగ్,given_family
+P287,np_migrant,F,63,False,Gorkha,3,hydropower worker,injured,Anita Ghale,अनिता घले,அனிதா கலே,అనిత ఘలే,given_family
+P288,te,M,40,False,Guntur,,pilgrim,injured,Gollapudi Suresh Reddy,गोल्लपुडि सुरेश रेड्डी,கொல்லபூடி சுரேஷ் ரெட்டி,గొల్లపూడి సురేష్ రెడ్డి,family_given
+P289,te,M,35,False,Warangal,,pilgrim,missing,Pothula Srinivas Reddy,पोथुला श्रीनिवास रेड्डी,போதுலா ஸ்ரீனிவாஸ் ரெட்டி,పోతుల శ్రీనివాస్ రెడ్డి,family_given
+P290,ta,F,29,False,Madurai,,pilgrim,missing,A. Revathi,ए. रेवती,அ. ரேவதி,ఎ. రేవతి,initial_given
+P291,te,M,55,False,Hyderabad,,pilgrim,missing,Kandula Nagaraju Chowdary,कन्दुला नागराजु चौधरी,கந்துலா நாகராஜு சௌத்ரி,కందుల నాగరాజు చౌదరి,family_given
+P292,np_local,M,43,False,Rasuwa,5,homemaker,missing,Hari Tamang,हरि तामाङ,ஹரி தமாங்,హరి తమాంగ్,given_family
+P293,te,M,58,False,Nellore,,pilgrim,injured,Pothula Venkatesh Rao,पोथुला वेंकटेश राव,போதுலா வெங்கடேஷ் ராவ்,పోతుల వెంకటేష్ రావు,family_given
+P294,te,M,38,False,Hyderabad,,pilgrim,missing,Bandaru Suresh Rao,बण्डारु सुरेश राव,பண்டாரு சுரேஷ் ராவ்,బండారు సురేష్ రావు,family_given
+P295,np_local,F,49,False,Rasuwa,2,shopkeeper,missing,Sunita Gurung,सुनिता गुरुङ,சுனிதா குருங்,సునీత గురుంగ్,given_family
+P296,np_local,M,19,False,Rasuwa,6,student,missing,Prakash Neupane,प्रकाश न्यौपाने,பிரகாஷ் நியௌபானே,ప్రకాష్ న్యౌపానే,given_family
+P297,ta,F,49,False,Coimbatore,,pilgrim,rescued,P. Meenakshi,पी. मीनाक्षी,ப. மீனாட்சி,పి. మీనాక్షి,initial_given
+P298,np_local,M,27,False,Rasuwa,7,hotel worker,missing,Ganesh Adhikari,गणेश अधिकारी,கணேஷ் அதிகாரி,గణేష్ అధికారి,given_family
+P299,np_local,M,26,False,Nuwakot,3,farmer,rescued,Sonam Tamang,सोनाम तामाङ,சோனம் தமாங்,సోనమ్ తమాంగ్,given_family
+P300,np_local,M,41,False,Rasuwa,7,hotel worker,injured,Dil Kumar Pariyar,दिलकुमार परियार,தில் குமார் பரியார்,దిల్ కుమార్ పరియార్,given_family

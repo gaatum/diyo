@@ -1,0 +1,201 @@
+# Diyo: technical design
+
+Diyo turns phone photos of paper lists posted after a disaster (hospital,
+army camp, relief camp, morgue and ward-office lists) into checked,
+searchable records. A family can run a private search, or keep one running,
+and is told when a newly scanned list holds a possible match, without the
+lists themselves ever being exposed.
+
+This document describes how the app works. For why it exists see
+[IMPORTANCE.md](IMPORTANCE.md); for what it cannot do see
+[LIMITATIONS.md](LIMITATIONS.md).
+
+## 1. Architecture
+
+```
+ volunteer phone                         family phone
+   |  photo + site + list type + date      |  name (any script) + 1 more detail
+   v                                        v
+ POST /api/scan  --->  extraction  --->  draft rows  ---> volunteer checks every row
+                       (cache | vision | Tesseract)            |
+                                                               v
+                                          POST /api/postings/{id}/publish
+                                                               |
+                         records (SQLite) <--------------------+
+                               |                               |
+                 POST /api/search                  saved searches re-run on publish
+                               |                               |
+                         matches with "why"  <-----------------+
+                               |
+                    privacy gate (check question)
+                               |
+                    reveal: one-row crop, site, date, next step
+```
+
+| Layer | Choice | Why |
+|---|---|---|
+| Server | Python 3.12, FastAPI, Uvicorn (`app/main.py`) | one process, simple to host |
+| Storage | SQLite (`data/diyo.db`), photos in `data/uploads/` | no setup; demo data reseeds on start |
+| Extraction | vision model through an HTTP API, Tesseract 5 fallback (`app/extract.py`) | best measured accuracy, with an offline fallback |
+| Matching | `indic-transliteration` + `rapidfuzz` with our own sound-key rules (`app/match.py`) | Devanagari, Tamil, Telugu and Latin names compared with each other |
+| Privacy | `app/gate.py` | one place for every disclosure rule |
+| Front end | plain HTML, vanilla JS, one CSS file (`app/static/`) | mobile first, no build step |
+| Deploy | one `Dockerfile`, `render.yaml` | free hosting, one link for reviewers |
+
+Configuration is by environment variable: `ANTHROPIC_API_KEY` (optional;
+without it new photos fall back to Tesseract), `SCAN_MODEL` (vision model id),
+`VOLUNTEER_CODE` (default `demo`), `DEMO_MODE` (default `1`: load the made-up
+demo lists on start), `PORT` (default 7860).
+
+## 2. Data model
+
+| Table | Holds | Key fields |
+|---|---|---|
+| `postings` | one photographed list | site, list_type, photo_date, photo_path, status (`draft` / `published`), raw extraction |
+| `records` | one checked row of a published list | posting_id, row_no, name, age, sex, place, note, row box in the photo |
+| `watches` | a family's saved search | private token, the search, optional contact |
+| `matches` | a possible match shown to a searcher | record_id, watch_id, confidence, reasons, wrong-answer count, reveal key, seen |
+
+List types: `injured`, `rescued`, `sheltered`, `missing`, `dead`,
+`unidentified`.
+
+## 3. Extraction pipeline
+
+`extract_rows(image_bytes, hint_script=None)` returns:
+
+```json
+{
+  "engine": "vision" | "tesseract" | "cache",
+  "image_w": 1600, "image_h": 1200,
+  "title": "शिक्षण अस्पताल, महाराजगंज — घाइतेहरूको सूची",
+  "list_date": "२०८३/०५/१३",
+  "rows": [
+    {"row_no": "1", "name": "मीना अधिकारी", "age": "२७", "sex": "म",
+     "place": "कास्की, पोखरा-१२", "note": "",
+     "box": [120, 340, 1480, 392],
+     "unclear": ["age"]}
+  ],
+  "warnings": []
+}
+```
+
+Engines are tried in this order:
+
+1. **Cache.** If the photo's SHA-256 matches a demo list in
+   `seed/postings.json`, the stored reading is returned. Demo mode works
+   with no key and no network.
+2. **Vision model.** The photo is resized (long edge at most 2576 px), sent
+   with a fixed instruction and a JSON schema, and the model returns rows
+   plus a pixel box per row, scaled back to the original photo. It must copy
+   text exactly as written in its original script, never translate or
+   correct names, and mark fields it is unsure of as `unclear` instead of
+   guessing. A refusal or API error becomes a message a volunteer can read.
+3. **Tesseract.** `nep`, `hin`, `tam`, `tel` and `eng` language packs, one
+   row per text line, whole line in `name`, flagged as low accuracy.
+
+## 4. Human check before anything is saved
+
+The volunteer screen (`scan.html`) shows each row next to its crop of the
+photo, highlights unclear fields, and has a "checked against photo" toggle
+per row. Rows can be fixed, deleted or added. `POST
+/api/postings/{id}/publish` refuses the whole list if any remaining row is
+not checked. Machine reading alone never creates a record.
+
+## 5. Cross-script matching
+
+Every name, in any supported script, is reduced to a rough Latin "sound key":
+transliterate Devanagari, Tamil or Telugu to Latin, lower-case, fold
+aspirated and retroflex consonants and long vowels together, collapse
+doubled letters, and handle common spelling variants (sh/s, v/w/bh, ph/f).
+Keys are compared with fuzzy token similarity, so "Shrestha", "श्रेष्ठ" and
+"Sresta" land close together, and so do "Selvam", "செல்வம்" and "सेल्भम".
+
+* Tamil initials (`க.`, `K.`) are ignored.
+* Age nudges the score and tolerates differences of several years, because
+  ages on lists are often estimates and are the field read worst.
+* Sex and home area add to the score when given.
+* A name-only similarity is never reported as a strong match.
+* Each match carries "why" lines phrased only in terms of what the searcher
+  typed, for example "name sounds very similar to what you typed (97%),
+  compared across scripts (Latin to Devanagari)".
+
+Chinese and Tibetan renderings are not transliterated and only match text in
+the same script.
+
+## 6. HTTP API
+
+All JSON. Volunteer endpoints need the header `X-Volunteer-Code`.
+
+| Method, path | Body | Response |
+|---|---|---|
+| `POST /api/scan` (volunteer) | multipart: `photo`, `site`, `list_type`, `photo_date`, optional `hint_script` | `{"posting_id", "extraction", "photo_url"}`, posting is a draft |
+| `GET /api/postings/{id}/photo` (volunteer) | | JPEG |
+| `GET /api/postings/{id}/rowcrop/{i}` (volunteer) | | JPEG crop of one row |
+| `POST /api/postings/{id}/publish` (volunteer) | `{"rows": [... "checked": true]}` | `{"published", "records", "alerts_created"}`; 400 if a row is unchecked |
+| `POST /api/search` | `{"name", "age", "sex", "place"}`: name plus at least one more | `{"matches": [Match]}` |
+| `POST /api/watch` | same as search, optional `contact` | `{"token", "watch_url"}` |
+| `GET /api/watch/{token}` | | the saved search and its alerts |
+| `POST /api/match/{id}/check` | `{"answer"}` | `{"ok": true, "reveal": Reveal}` or `{"ok": false, "tries_left"}` |
+| `GET /api/match/{id}/crop?k=` | | JPEG of the one matching row |
+| `GET /api/stats` | | counts only |
+| `GET /api/health` | | `{"ok", "vision", "demo"}` |
+
+A `Match` holds a match id, confidence, band (`strong` / `possible` /
+`unlikely`), the "why" lines, whether the person may be a minor, the check
+question, and a gentle phrase for the kind of list. It holds no site, no
+listed name and no photo link. A `Reveal` holds the site, list type, photo
+date, the name as written, a link to the one-row crop and the next step,
+for example: "Ask at the ward desk of the teaching hospital and show this
+list photo from 30 Aug 2026. This is a possible match, not a confirmation."
+
+## 7. Privacy gate
+
+1. No endpoint lists records or postings to the public, and there is no bulk
+   export.
+2. A search needs a name plus at least one more detail.
+3. Before revealing where a match was posted, the app asks for a detail the
+   searcher did not give (home place first, then age, then sex). A correct
+   answer is a close place match or an age within 5 years. Three wrong
+   answers lock that match for that searcher. Requests are rate-limited per
+   IP.
+4. Records of anyone under 18 are never revealed. The family gets a
+   reference code to give to the Red Cross or police desk.
+5. Crops show one row only, never the whole sheet.
+6. The app never says a person is dead. Lists of the dead or unidentified
+   are described as "a list posted at a morgue or about people not yet
+   identified", and every reveal says "possible match, confirm in person".
+
+## 8. Saved searches and alerts
+
+A family can turn any search into a watch and gets a private link
+(`watch.html#token`). When a list is published, every watch is run against
+the new records only; each new possible match becomes an alert. The watch
+page polls every 15 seconds and can show a browser notification. Alerts go
+through the same check question as a normal search.
+
+## 9. Testing
+
+* `pytest` runs offline: matcher cases, the extraction cache and Tesseract
+  paths, and the API (publish refuses unchecked rows, privacy rules, alerts
+  firing on publish).
+* Cross-script checks: "Shrestha" finds "श्रेष्ठ"; "Murugan" finds
+  "க. முருகன்"; "Lakshmi Reddy" finds "లక్ష్మి రెడ్డి"; "Ram Tamang" is not a
+  strong match for "राम थापा".
+* Privacy checks: search responses carry no site, listed name or photo URL;
+  the crop endpoint refuses requests without the reveal key; minors never
+  reveal; three wrong answers lock.
+* Reading accuracy is measured separately with `eval/` (see
+  [`eval/RESULTS.md`](../eval/RESULTS.md) and [LIMITATIONS.md](LIMITATIONS.md)).
+
+## 10. Deploy
+
+The Docker image installs Tesseract with the five language packs, copies
+`app/` and `seed/`, and starts `uvicorn app.main:app` on `$PORT`. It needs
+no persistent disk: in demo mode the made-up lists are reloaded on every
+start. `render.yaml` describes a free Render web service built from this
+Dockerfile; the API key is optional.
+
+## 11. Out of scope
+
+SMS or email alerts, face matching, user accounts, real data, a real
+deployment, Chinese and Tibetan transliteration, and a translated interface.

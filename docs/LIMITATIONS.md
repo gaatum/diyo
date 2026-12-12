@@ -1,0 +1,101 @@
+# Limitations
+
+Read this before quoting any number from Diyo.
+
+## It is a demo, not a service
+
+* **Every person, list and photo is made up.** No real data has been used.
+* **Not deployed for real, and not ready to be.** A real deployment needs a
+  humanitarian partner (for example the Nepal Red Cross, under ICRC Restoring
+  Family Links rules), consent and deletion rules, data protection review,
+  and trained volunteers on the ground. We do not have that partner.
+* **The public demo uses the volunteer code `demo`**, so anyone can publish
+  a list. A real deployment would give codes only to trained volunteers.
+
+## Reading photos (OCR)
+
+Full results and method: [`eval/RESULTS.md`](../eval/RESULTS.md).
+
+| Engine | Test set | Rows | Names read exactly | Ages right |
+|---|---|---|---|---|
+| Vision model | ordinary wall photos | 120 | 100% | 100% |
+| Vision model | very poor photos | 48 | 94% | 71% |
+| Tesseract 5 (offline) | ordinary wall photos | 120 | 34% | n/a |
+| Tesseract 5 (offline) | very poor photos | 48 | 0% | n/a |
+
+Caveats:
+
+1. **The "handwriting" is a handwriting font**, not real handwriting. Real
+   handwritten lists will be harder. We have not tested lists written by hand.
+2. **The vision numbers did not go through the app's own API call.** We had no
+   API key during the test, so the same model family read each image directly,
+   without the answer key, and the readings were scored with `eval/score.py`.
+   The name lists the generator draws from were prepared with the same model
+   family, which may make the names easier for it to read. With a key,
+   `eval/run_vision.py` scores the app's own pipeline; we have not run it yet.
+3. **168 rows is small**, and the lists are tidy tables. Real wall lists have
+   crossed-out rows, margin notes, overlapping sheets and glare.
+4. **Ages are the weakest field** in poor photos (digits such as १/९ and ३/५
+   blur together). The matcher therefore treats age as a loose hint.
+5. **Without an API key, new photos are read badly.** Demo lists still work
+   from a cache. Disaster areas often have neither internet nor a key;
+   offline capture with later reading is not built.
+
+## Matching
+
+Run `python eval/match_eval.py` (made-up searches in `dataset/data/queries.csv`
+against 375 made-up rows on 12 lists):
+
+| Measure | Result |
+|---|---|
+| Searches for a listed person where that person ranks first | 89 of 91 (98%) |
+| ... where that person is in the top three | 91 of 91 (100%) |
+| ... where that person reaches alert level | 90 of 91 (99%) |
+| Searches for someone on no list that correctly get no alert-level match | 4 of 20 (20%) |
+| Searches for someone on no list that still get a "strong" match | 7 of 20 (35%) |
+
+**False alarms are common.** For people who are on no list, most searches
+still turn up a namesake above the alert level, because common names (for
+example Tamang, Gurung, Selvam) repeat. This is why every match says
+"possible match, confirm in person", why the check question comes before
+any reveal, and why the app never says anyone is dead. The searches and the
+lists come from the same generator, so real-world spelling drift may be
+worse than what we modelled.
+
+Other matching limits:
+
+* Cross-script matching covers Devanagari, Tamil, Telugu and Latin only.
+  Chinese and Tibetan renderings of Nepali names (relevant on the
+  Nepal-China border) only match text in the same script.
+
+## Made-up data: how credible is it?
+
+The demo data is generated (see [`dataset/README.md`](../dataset/README.md)).
+The mix of people (Nepali locals, migrant workers, Indian pilgrims) and the
+kinds of lists follow news reports in [SOURCES.md](SOURCES.md). The spelling
+drift (romanisation variants, Nepali spellings of Indian names, Tamil
+initials, Telugu family-name-first order, estimated or missing ages) is our
+own model, not measured from real lists. The Nepali text has not been checked
+by a native speaker.
+
+## Privacy
+
+* **The privacy gate raises the bar; it is not a lock.** Someone who already
+  knows a family's home village can pass it. Rate limits are per IP and kept
+  in memory.
+* Records of children are never revealed, but they are still stored.
+
+## Deploy
+
+* The app has been run and tested from the same files the Docker image
+  holds, but the Docker image build itself has not been tested in our
+  environment. If the Tesseract language packages fail to install, pin the
+  base image to `python:3.12-slim-bookworm`.
+* On a free host, data published live is lost when the service restarts;
+  the demo lists reload on start.
+
+## What the demo does not do
+
+SMS or email alerts (alerts appear only on the family's private page), face
+matching, user accounts, translated interface (English only), PFIF export,
+offline capture, real handwriting, and real deployment.
