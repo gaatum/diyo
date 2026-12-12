@@ -20,7 +20,7 @@ DEMO_MODE = os.environ.get("DEMO_MODE", "1") == "1"
 LIST_TYPES = {"injured", "rescued", "sheltered", "missing", "dead", "unidentified"}
 MAX_PHOTO_BYTES = 15 * 1024 * 1024
 
-app = FastAPI(title="WallFind", docs_url=None, redoc_url=None)
+app = FastAPI(title="Diyo", docs_url=None, redoc_url=None)
 
 
 @app.on_event("startup")

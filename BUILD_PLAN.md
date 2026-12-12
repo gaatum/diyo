@@ -1,6 +1,6 @@
 # Build plan
 
-Working name: **WallFind** (rename freely). A web app that turns phone photos of
+Working name: **Diyo** (rename freely). A web app that turns phone photos of
 paper lists posted on walls after a disaster (hospital, police, army camp,
 morgue lists) into checked, searchable records, and lets a family keep a
 private standing search that alerts them when a newly scanned list holds a
@@ -14,7 +14,7 @@ one alert, the privacy gate.
 | Layer | Choice | Why |
 |---|---|---|
 | Server | Python 3.12, FastAPI, Uvicorn | one process, fast to write, easy to host |
-| Storage | SQLite file (`data/wallfind.db`), photos in `data/uploads/` | zero setup; demo data reseeds on start |
+| Storage | SQLite file (`data/diyo.db`), photos in `data/uploads/` | zero setup; demo data reseeds on start |
 | Extraction | Vision model through the official `anthropic` Python SDK, model from env `SCAN_MODEL` (default `claude-opus-5-5`), structured JSON output | best measured accuracy in our test (see `eval/RESULTS.md`) |
 | Fallback | Tesseract 5 (`nep`, `hin`, `tam`, `tel`, `eng`) when no API key | works offline; poor accuracy, shown as such |
 | Matching | `indic-transliteration` + `rapidfuzz`, own sound-key rules (`app/match.py`) | cross-script Devanagari / Tamil / Telugu / Latin |

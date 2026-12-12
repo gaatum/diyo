@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS matches (
 
 def init(path=None):
     global _conn
-    path = path or os.path.join(DATA_DIR, "wallfind.db")
+    path = path or os.path.join(DATA_DIR, "diyo.db")
     if path != ":memory:":
         os.makedirs(os.path.dirname(path), exist_ok=True)
     _conn = sqlite3.connect(path, check_same_thread=False)

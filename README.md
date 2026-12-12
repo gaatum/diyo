@@ -1,5 +1,5 @@
 ---
-title: WallFind
+title: Diyo
 emoji: 📋
 colorFrom: green
 colorTo: gray
@@ -8,7 +8,9 @@ app_port: 7860
 pinned: false
 ---
 
-# WallFind
+# Diyo
+
+*Diyo (दियो) is Nepali for a small oil lamp, the kind lit to keep watch.*
 
 **Photograph a list on a wall. Let a family find their person in it, safely, weeks later.**
 
@@ -51,7 +53,7 @@ the demo includes Tamil and Telugu lists. Families who are still searching, or w
 declaration, now have no volunteers, no news crews and lists that are
 being taken down from walls.
 
-WallFind keeps the "photo of a wall list to a searchable record" pipeline
+Diyo keeps the "photo of a wall list to a searchable record" pipeline
 alive with one volunteer and one phone, and a family's search keeps running
 after everyone else has left: when any new list is scanned, anywhere, their
 saved search checks it.
@@ -95,7 +97,7 @@ uvicorn app.main:app --port 7860
 # open http://localhost:7860  (volunteer code: demo)
 ```
 
-Or with Docker: `docker build -t wallfind . && docker run -p 7860:7860 wallfind`.
+Or with Docker: `docker build -t diyo . && docker run -p 7860:7860 diyo`.
 
 Deploy: on Hugging Face Spaces, create a Docker Space and push this repo (the
 front matter at the top of this file configures it). On Render, create a Blueprint from
@@ -138,7 +140,7 @@ Tests: `pytest`.
 * Nepal flood finders that search typed records: [Khoj](https://khoj-nepal-floods.vercel.app),
   `india-nepal-petition/rasuwa-flood-finder`,
   `mayhem82/central-missing-person-resolution`, rasuwaflood.org. None of them
-  read photos of posted lists; WallFind could feed them.
+  read photos of posted lists; Diyo could feed them.
 * ICRC Restoring Family Links / Trace the Face and the Nepal Red Cross: the
   official tracing services.
 * Google Person Finder and the PFIF standard (Japan 2011, Nepal 2015).

@@ -54,8 +54,8 @@
   }
 
   function notify(n) {
-    document.title = '(' + n + ') New possible match - Wallfind';
-    if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('Wallfind', { body: n + ' new possible match' + (n > 1 ? 'es' : '') }); } catch (e) {} }
+    document.title = '(' + n + ') New possible match - Diyo';
+    if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('Diyo', { body: n + ' new possible match' + (n > 1 ? 'es' : '') }); } catch (e) {} }
   }
 
   function start() {

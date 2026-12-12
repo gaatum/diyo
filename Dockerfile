@@ -15,7 +15,7 @@ RUN apt-get update \
 
 # Hugging Face Spaces runs containers as uid 1000; Render does not mind.
 RUN useradd -m -u 1000 app
-WORKDIR /home/app/wallfind
+WORKDIR /home/app/diyo
 
 COPY requirements.txt .
 RUN pip install -r requirements.txt
