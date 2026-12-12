@@ -183,7 +183,7 @@ def check(mid, answer):
 def _nice_date(iso):
     try:
         d = date.fromisoformat(iso)
-        return d.strftime("%-d %b %Y")
+        return f"{d.day} " + d.strftime("%b %Y")  # "%-d" is not supported on Windows
     except (TypeError, ValueError):
         return iso or "an unknown date"
 

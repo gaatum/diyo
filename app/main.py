@@ -77,7 +77,8 @@ def crop_row(photo_path, box, pad=0.45, quad=None):
 
 
 def iso(ts):
-    return datetime.fromtimestamp(ts or 0, timezone.utc).strftime("%-d %b %Y, %H:%M UTC")
+    d = datetime.fromtimestamp(ts or 0, timezone.utc)
+    return f"{d.day} " + d.strftime("%b %Y, %H:%M UTC")  # "%-d" is not supported on Windows
 
 
 _hits = defaultdict(deque)
