@@ -38,7 +38,7 @@
     if (text) container.appendChild(el('div', { class: 'msg ' + kind, role: kind === 'error' ? 'alert' : 'status', text: text }));
   };
 
-  var BAND = { strong: 'Strong possible match', likely: 'Likely possible match', possible: 'Possible match', weak: 'Weak possible match' };
+  var BAND = { strong: 'Strong possible match', medium: 'Possible match', likely: 'Likely possible match', possible: 'Possible match', weak: 'Weak possible match' };
 
   /* One match card: confidence, why, and the privacy check. */
   WF.renderMatch = function (m, index) {
@@ -50,7 +50,7 @@
     meter.firstChild.style.width = pct + '%';
     card.appendChild(meter);
     if (m.list_kind) card.appendChild(el('p', { class: 'small', text: 'This person appears on ' + m.list_kind + '.' }));
-    if (m.minor) card.appendChild(el('div', { class: 'msg info', text: 'This may be a child. For their safety, details are shared only through the Red Cross or police desk.' }));
+    if (m.minor) card.appendChild(el('div', { class: 'msg info', text: m.protection || 'This may be a child. For their safety, details are shared only through the Red Cross or police desk.' }));
 
     card.appendChild(el('h4', { text: 'Why this matched' }));
     var ul = el('ul', { class: 'why' });
@@ -63,10 +63,20 @@
     card.appendChild(el('p', { class: 'small', text: 'This is a guess based on how similar the details are. It is not a confirmation.' }));
 
     var slot = el('div', { class: 'check' });
-    var btn = el('button', { type: 'button', text: m.minor ? 'Get the safe next step' : 'Answer one question to see where' });
-    slot.appendChild(btn);
     card.appendChild(slot);
-    btn.addEventListener('click', function () { WF.openCheck(m, slot); });
+    if (m.minor) return card;
+    if (m.locked) { slot.appendChild(el('p', { class: 'small', text: 'This result is locked after three wrong answers. Ask a Red Cross or police desk for help.' })); return card; }
+    var btn = el('button', { type: 'button', text: m.check_question ? 'Answer one question to see where' : 'See where' });
+    slot.appendChild(btn);
+    btn.addEventListener('click', function () {
+      if (m.check_question) { WF.openCheck(m, slot); return; }
+      btn.disabled = true;
+      WF.api('POST', '/api/match/' + encodeURIComponent(m.match_id) + '/check', { answer: '' }).then(function (res) {
+        slot.textContent = '';
+        if (res.ok) slot.appendChild(WF.renderReveal(res.reveal));
+        else slot.appendChild(el('p', { class: 'small', text: 'This result cannot be opened here. Ask a Red Cross or police desk.' }));
+      }).catch(function (e) { btn.disabled = false; });
+    });
     return card;
   };
 
