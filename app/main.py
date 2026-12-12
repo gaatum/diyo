@@ -1,4 +1,4 @@
-"""HTTP API. See BUILD_PLAN.md section 3.2 for the contract."""
+"""HTTP API. See docs/DESIGN.md section 6 for the contract."""
 import io
 import json
 import os
