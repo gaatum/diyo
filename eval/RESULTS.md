@@ -66,3 +66,38 @@ handwriting-style Nepali name read as a different common name.
 Reproduce: `python eval/make_lists.py OUT 7`, `python eval/make_lists.py OUT
 99 hard`, then `python eval/score.py OUT/truth.json tesseract OUT/img` or
 `python eval/score.py OUT/truth.json rows ROWS.json`.
+
+## Real handwritten Nepali lines (public dataset)
+
+To see how reading holds up on real Nepali handwriting, we scored 44 line
+images of handwritten Nepali (school notebooks and forms, phone photos) from
+the public Hugging Face dataset `thegauravgiri/nepali-ocr-dataset`. Its license
+is not stated, so the images are not in this repository. The labels contain
+visible errors, so every number below is rough.
+
+The same model family read each line inside our development session, as in
+the test above, not through the app's API call. We read all 44 lines twice:
+once with the old instructions, and once with stricter ones that are now in
+`app/extract.py` (copy names letter by letter, never fill a gap with a known
+name or word, mark unclear digits and dates). The stricter rules were written
+on 22 lines and then frozen before the other 22 were opened.
+
+| Held-out 22 lines | Old instructions | Stricter instructions |
+|---|---|---|
+| Character error rate | 21% | 33% |
+| Words read exactly | 57% | 56% |
+| Wrong words with no warning | 22 of 62 read | **3 of 37** not marked unclear |
+| Words marked unclear that were wrong | (no marking) | 17 of 22 |
+
+What this shows: the stricter instructions did **not** make the reading more
+accurate. On these lines the error rate was worse, mostly because one line was
+read only in part and because we also enlarged and split the images, which did
+not help. What changed is that most wrong words were marked unclear instead of
+being given as a confident answer. (In the first reading, two unclear words
+were replaced by common names. Neither happened in the second reading, but we
+had seen those labels by then, so this is not evidence.) In Diyo an unclear field is highlighted for
+the volunteer, who checks every row against the photo before it can be
+matched. The app also now marks an age as unclear when it cannot be right
+(over 110, no digits, or mixed digit scripts) and warns about an impossible
+year in the list date. These checks cannot catch a plausible wrong digit, such
+as 2079 read for 2063.
