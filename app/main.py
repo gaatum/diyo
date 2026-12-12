@@ -52,7 +52,7 @@ def crop_row(photo_path, box, pad=0.45, quad=None):
         # one row so tilted photos do not bleed into the rows above and below.
         (tlx, tly), (trx, try_), (brx, bry), (blx, bly) = quad
         h = max(bly - tly, bry - try_)
-        e = 0.3 * h
+        e = 0.12 * h
         tl, tr = (tlx, tly - e), (trx, try_ - e)
         bl, br = (blx, bly + e), (brx, bry + e)
         w_out = int(max(trx - tlx, brx - blx))

@@ -1,3 +1,13 @@
+---
+title: WallFind
+emoji: 📋
+colorFrom: green
+colorTo: gray
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # WallFind
 
 **Photograph a list on a wall. Let a family find their person in it, safely, weeks later.**
@@ -86,6 +96,14 @@ uvicorn app.main:app --port 7860
 ```
 
 Or with Docker: `docker build -t wallfind . && docker run -p 7860:7860 wallfind`.
+
+Deploy: on Hugging Face Spaces, create a Docker Space and push this repo (the
+front matter at the top of this file configures it). On Render, create a Blueprint from
+`render.yaml`. Set `ANTHROPIC_API_KEY` as a secret if you want new photos read by the
+vision model; without it, the demo lists still work from the cache.
+
+The public demo uses the volunteer code `demo`, so anyone can publish a list.
+A real deployment would give codes only to trained volunteers.
 
 Environment: `ANTHROPIC_API_KEY` to read new photos with the vision model
 (without it, the demo lists are served from a cache and new photos fall back
