@@ -282,9 +282,18 @@ button.secondary:disabled,button.secondary:disabled:hover{background:var(--surfa
 .hero{background:var(--soot);color:var(--on-soot);overflow-x:clip}
 .hero-inner{max-width:60rem;margin:0 auto;padding:var(--s6) var(--s4) clamp(56px,8vw,96px);text-align:center}
 .hero-lamp{position:relative;width:clamp(120px,15vw,190px);margin:0 auto var(--s4)}
-.hero-lamp::before{content:"";position:absolute;left:50%;top:42%;width:240%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--gold) 32%,transparent) 0%,color-mix(in oklab,var(--gold) 10%,transparent) 45%,transparent 100%);animation:lamp-up 500ms var(--ease) both;pointer-events:none}
+.hero-lamp::before{content:"";position:absolute;left:50%;top:42%;width:240%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--gold) 32%,transparent) 0%,color-mix(in oklab,var(--gold) 10%,transparent) 45%,transparent 100%);animation:lamp-up 500ms var(--ease) both,lamp-breathe 4.8s ease-in-out 500ms infinite alternate;pointer-events:none}
 .hero-lamp svg{position:relative;display:block;width:100%;height:auto}
-@keyframes lamp-up{from{opacity:0}to{opacity:1}} /* the light comes up once; it never flickers */
+@keyframes lamp-up{from{opacity:0}to{opacity:1}} /* the light comes up once */
+@keyframes lamp-breathe{from{opacity:1;scale:1}to{opacity:.8;scale:1.05}} /* then breathes slowly; never flickers */
+
+/* Landing only: a small warm light follows the pointer over the dark top of the page (site.js).
+   Fine pointers only; off with reduced motion. */
+.cursor-light{position:fixed;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;pointer-events:none;z-index:50;mix-blend-mode:screen;opacity:0;transition:opacity .25s ease-out;will-change:transform}
+.cursor-light.on{opacity:1}
+.cursor-light span{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,92,.62) 0%,rgba(244,150,52,.32) 38%,rgba(214,96,40,.12) 66%,transparent 100%);animation:cursor-breathe 2.6s ease-in-out infinite alternate}
+@keyframes cursor-breathe{from{opacity:1;scale:1}to{opacity:.7;scale:.86}}
+@media(hover:none),(pointer:coarse){.cursor-light{display:none}}
 .eyebrow{color:var(--on-soot-muted);font-size:var(--fs-small);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:0}
 .hero h1{color:var(--on-soot);font-size:clamp(2.3rem,5.2vw,4.1rem);line-height:1.04;letter-spacing:-.015em;margin:var(--s3) auto var(--s4);max-width:20ch}
 .hero-lead{color:var(--on-soot-muted);font-size:clamp(1.06rem,1.4vw,1.2rem);max-width:38rem;margin:0 auto}

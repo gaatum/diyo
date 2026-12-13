@@ -26,6 +26,24 @@
     }).catch(function () { counts.hidden = true; });
   }
 
+  // Landing page: a small light follows the pointer over the dark hero and header.
+  var light = document.querySelector('.cursor-light');
+  if (light && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var dark = document.querySelectorAll('.page-landing .hero, .page-landing header.site');
+    var x = 0, y = 0, queued = false;
+    var place = function () { queued = false; light.style.transform = 'translate(' + x + 'px,' + y + 'px)'; };
+    var over = function (t) { for (var i = 0; i < dark.length; i++) if (dark[i].contains(t)) return true; return false; };
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      x = e.clientX; y = e.clientY;
+      if (!queued) { queued = true; requestAnimationFrame(place); }
+      // The search box and its controls are light: no glow over them.
+      var on = over(e.target) && !e.target.closest('.hero-search');
+      light.classList.toggle('on', on);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { light.classList.remove('on'); });
+  }
+
   // Volunteer page: on wide screens the whole photo sits beside the rows, so open it.
   var photo = document.querySelector('.fullphoto');
   if (photo && window.matchMedia('(min-width: 960px)').matches) photo.open = true;
