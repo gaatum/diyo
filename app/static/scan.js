@@ -44,7 +44,10 @@
     var list = (j && j.samples) || [];
     if (!list.length) return;
     list.forEach(function (s) {
-      $('samples').appendChild(el('button', { type: 'button', class: 'secondary', text: 'Use sample list ' + s.id, on: { click: function () { useSample(s); } } }));
+      var b = el('button', { type: 'button', class: 'sample-pick', 'aria-label': 'Choose sample list ' + s.id, on: { click: function () { useSample(s); } } });
+      b.appendChild(el('img', { src: s.file, alt: '', loading: 'lazy' }));
+      b.appendChild(el('span', { text: 'Sample list ' + s.id }));
+      $('samples').appendChild(b);
     });
     show($('sample-box'), true);
     // The demo cannot read new photos, so offer only the sample lists.
@@ -72,6 +75,7 @@
       p.src = URL.createObjectURL(sampleFile); show(p, true);
       $('site').value = s.site; $('list_type').value = s.list_type;
       if (s.photo_date) $('photo_date').value = s.photo_date;
+      document.querySelectorAll('#samples .sample-pick').forEach(function (x) { x.classList.toggle('picked', x.getAttribute('aria-label') === 'Choose sample list ' + s.id); });
       $('sample-chosen').textContent = 'Sample list ' + s.id + ' chosen. Now tap "Read list".';
       show($('sample-chosen'), true);
     }).catch(function () { showErr('scan-err', 'Could not load the sample list. Try again.'); });

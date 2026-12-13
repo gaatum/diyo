@@ -34,7 +34,7 @@
       'You are Pema, looking for her father Tsering Tamang, 58. Click Search, then read the result and its reasons. Her saved search for him is already set up, so the next list that names him will alert her.',
       'scan.html?sample=L05&tour=2', 'Next: upload a list as a contributor'],
     '2': ['Demo step 2 of 3: contributor upload',
-      'The code demo is filled in. Pick sample list L05, tap "Read list", check the rows against the photo, then publish. The reading of this sample was stored ahead of time.',
+      'The code demo is filled in. Choose the photo of sample list L05, tap "Read list", check the rows against the photo, then publish. The reading of this sample was stored ahead of time.',
       'watch.html?tour=3#w_demo_tsering', 'Next: see the alert'],
     '3': ['Demo step 3 of 3: the alert',
       'The new list named someone like her father. Answer the question with Rasuwa to see the one matching line. Diyo shows where he was listed, never whether he is alive or dead.',
@@ -66,7 +66,7 @@
       { find: function () { return document.querySelector('.tour-guide .tour-links a'); }, text: 'Seen the match and its reasons? Click here for step 2.', done: function () { return false; } }
     ],
     '2': [
-      { find: function () { return byText('#samples button', /L05/); }, text: 'The code is filled in. Click to use sample list L05, a handwritten camp list.', done: function () { return shown(document.getElementById('sample-chosen')) || shown(document.getElementById('publish-btn')) || shown(document.getElementById('tour-next')); } },
+      { find: function () { return byText('#samples button', /L05/); }, text: 'The code is filled in. Choose the photo of sample list L05, a handwritten camp list.', done: function () { return shown(document.getElementById('sample-chosen')) || shown(document.getElementById('publish-btn')) || shown(document.getElementById('tour-next')); } },
       { find: function () { return document.getElementById('read-btn'); }, text: 'Now click Read list.', done: function () { return shown(document.getElementById('publish-btn')) || shown(document.getElementById('tour-next')); } },
       { find: function () { return document.getElementById('progress'); }, text: 'Check each row against the photo and tick it (or use Check all rows), then click Publish.', done: function () { return shown(document.getElementById('tour-next')); } },
       { find: function () { return document.querySelector('#tour-next a'); }, text: 'Published. Click here to see the alert.', done: function () { return false; } }
