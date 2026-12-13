@@ -2,9 +2,21 @@
 
 Read this before quoting any number from Diyo.
 
+In short: Diyo reads clear lists very well (every name right on 120
+made-up wall-photo rows; 88% of real handwritten English names in capitals
+exact) and is built so that weaker readings never reach a family unchecked.
+Every reading is a draft, a volunteer confirms each row against the photo,
+an optional second reader flags names it reads differently, and Tibetan goes
+to a person. Messy handwritten Nepali is read about half right on our hardest
+public test lines, and namesakes still raise a possible match in about 1 in 5
+searches for people on no list. All numbers and their caveats are below.
+
 ## It is a demo, not a service
 
-* **Every person, list and photo is made up.** No real data has been used.
+* **Every person, list and photo is synthetic.** Our generator script
+  invents the names, ages and places and renders each list in printed and
+  handwriting-style fonts (see [`dataset/README.md`](../dataset/README.md)).
+  No real victims' names or records have been used.
 * **Not deployed for real, and not ready to be.** A real deployment needs a
   humanitarian partner (for example the Nepal Red Cross, under ICRC Restoring
   Family Links rules), consent and deletion rules, data protection review,
@@ -71,7 +83,7 @@ What this means for Diyo:
 * **Telugu handwriting is untested.** The public Telugu handwriting sets were
   hosted where we could not download them; 6 words is an anecdote, not a
   result.
-* **Bikram Sambat dates and digits are unreliable** (2079 read for 2063).
+* **Bikram Sambat dates and digits are easy to misread** (2079 read for 2063).
   The app marks impossible ages and years as unclear, but a plausible wrong
   digit still gets through.
 
@@ -114,7 +126,7 @@ real-handwriting numbers, not these.
    name lists (name, age, village in rows), which is what Diyo reads.
 7. **Ages are the weakest field** in poor photos (digits such as १/९ and ३/५
    blur together). The matcher therefore treats age as a loose hint.
-8. **Without an API key, new photos are not read well, or at all.** In demo
+8. **Without an API key, the vision model does not read new photos.** In demo
    mode (the default) they are refused; with `DEMO_MODE=0` they fall back to
    Tesseract, which scored far lower on every test. Disaster areas often have
    neither internet nor a key; offline capture with later reading is not
