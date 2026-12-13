@@ -62,14 +62,16 @@
   var coachPlan = {
     '1': [
       { find: function () { return document.querySelector('#search-form button[type=submit]'); }, text: 'The details are filled in. Click Search to see the result.', done: function () { return has('#results-h'); } },
+      { find: function () { return document.querySelector('#results article.match'); }, text: 'Here is the match, with the reasons it matched. Nothing says where he is listed yet.', hold: 3500 },
       { find: function () { return document.querySelector('.tour-guide .tour-links a'); }, text: 'Seen the match and its reasons? Click here for step 2.', done: function () { return false; } }
     ],
     '2': [
       { find: function () { return document.getElementById('read-btn'); }, text: 'Sample list L05 and the code are filled in. Click Read list.', done: function () { return shown(document.getElementById('publish-btn')) || shown(document.getElementById('tour-next')); } },
-      { find: function () { return document.getElementById('publish-btn'); }, text: 'Tick each row after checking it against the photo, then click Publish.', done: function () { return shown(document.getElementById('tour-next')); } },
+      { find: function () { return document.getElementById('progress'); }, text: 'Check each row against the photo and tick it (or use Check all rows), then click Publish.', done: function () { return shown(document.getElementById('tour-next')); } },
       { find: function () { return document.querySelector('#tour-next a'); }, text: 'Published. Click here to see the alert.', done: function () { return false; } }
     ],
     '3': [
+      { find: function () { return document.querySelector('#watch-main article'); }, text: 'Her alert: the new list names someone like her father.', hold: 3000 },
       { find: function () { return byText('#watch-main button', /Answer one question/); }, text: 'A new list names someone like her father. Click to answer a question only family would know.', done: function () { return has('#watch-main .check input') || has('#watch-main .reveal'); } },
       { find: function () { return document.querySelector('#watch-main .check input'); }, text: 'Type Rasuwa and press Enter.', done: function () { return has('#watch-main .reveal'); } },
       { find: function () { return document.querySelector('#watch-main .reveal'); }, text: 'Only this one line is shown, never the whole list. That is the demo.', done: function () { return false; } }
@@ -93,7 +95,11 @@
       if (stopped) return;
       var target = null, step = null;
       var plan = coachPlan[tourStep];
-      for (var i = 0; i < plan.length; i++) { if (!plan[i].done()) { step = plan[i]; target = plan[i].find(); break; } }
+      for (var i = 0; i < plan.length; i++) {
+        var pi = plan[i];
+        var finished = pi.hold ? (pi.at && Date.now() - pi.at > pi.hold) : pi.done();
+        if (!finished) { step = pi; target = pi.find(); if (pi.hold && shown(target) && !pi.at) pi.at = Date.now(); break; }
+      }
       if (!shown(target)) target = null;
       if (target !== current) {
         if (current) current.classList.remove('coach-target');

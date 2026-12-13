@@ -217,6 +217,15 @@
 
   function live() { return state.rows.filter(function (r) { return !r.removed; }); }
 
+  // Tick or untick every row at once, after the rows have been compared with the photo.
+  function setAll(on) {
+    document.querySelectorAll('#cards input[type=checkbox]').forEach(function (cb) {
+      if (cb.checked !== on) { cb.checked = on; cb.dispatchEvent(new Event('change')); }
+    });
+  }
+  $('check-all').addEventListener('click', function () { setAll(true); });
+  $('uncheck-all').addEventListener('click', function () { setAll(false); });
+
   function updateProgress() {
     var l = live(), done = l.filter(function (r) { return r.checked; }).length;
     var allOk = l.length > 0 && done === l.length;
