@@ -49,16 +49,17 @@
       g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c;
     };
     // Bell-shaped falloff (no bright centre point), so overlapping specks blend into one soft body.
-    var hot = sprite([[0, 'rgba(255,200,120,.75)'], [.2, 'rgba(255,190,105,.6)'], [.45, 'rgba(250,165,80,.28)'], [.7, 'rgba(240,145,65,.08)'], [1, 'rgba(230,130,60,0)']]);
-    var warm = sprite([[0, 'rgba(250,160,75,.7)'], [.22, 'rgba(245,148,65,.52)'], [.48, 'rgba(232,124,52,.22)'], [.72, 'rgba(215,105,45,.06)'], [1, 'rgba(200,95,40,0)']]);
-    var ember = sprite([[0, 'rgba(215,100,45,.6)'], [.25, 'rgba(200,88,40,.42)'], [.5, 'rgba(180,72,34,.16)'], [.75, 'rgba(160,60,30,.04)'], [1, 'rgba(150,55,28,0)']]);
-    var glow = sprite([[0, 'rgba(255,175,80,.55)'], [.25, 'rgba(245,140,60,.3)'], [.55, 'rgba(220,105,45,.1)'], [1, 'rgba(200,90,40,0)']]);
+    // Kept warm and low so the stacked core glows amber rather than burning toward white.
+    var hot = sprite([[0, 'rgba(255,190,115,.5)'], [.25, 'rgba(250,178,100,.38)'], [.5, 'rgba(245,158,78,.16)'], [.75, 'rgba(235,140,62,.04)'], [1, 'rgba(225,128,58,0)']]);
+    var warm = sprite([[0, 'rgba(245,155,75,.46)'], [.25, 'rgba(238,142,64,.32)'], [.52, 'rgba(225,120,52,.12)'], [.78, 'rgba(210,102,45,.03)'], [1, 'rgba(200,95,40,0)']]);
+    var ember = sprite([[0, 'rgba(205,98,45,.38)'], [.28, 'rgba(192,86,40,.24)'], [.55, 'rgba(175,72,34,.08)'], [.8, 'rgba(160,60,30,.02)'], [1, 'rgba(150,55,28,0)']]);
+    var glow = sprite([[0, 'rgba(250,170,85,.36)'], [.3, 'rgba(240,140,62,.18)'], [.62, 'rgba(220,108,48,.05)'], [1, 'rgba(200,90,40,0)']]);
 
     var tx = 0, ty = 0, px = 0, py = 0, vx = 0, vy = 0, seeded = false;
     var want = 0, power = 0, parts = [], running = false, t = 0;
     var over = function (el) { for (var i = 0; i < dark.length; i++) if (dark[i].contains(el)) return true; return false; };
     // Smooth random flicker: a few slow sine waves with unrelated periods.
-    var flick = function (k) { return 0.5 + 0.22 * Math.sin(k * 0.071) + 0.16 * Math.sin(k * 0.173 + 1.3) + 0.12 * Math.sin(k * 0.411 + 2.1); };
+    var flick = function (k) { return 0.5 + 0.2 * Math.sin(k * 0.047) + 0.12 * Math.sin(k * 0.113 + 1.3) + 0.06 * Math.sin(k * 0.27 + 2.1); };
 
     var frame = function () {
       t++;
@@ -67,18 +68,18 @@
       var ox = px, oy = py;
       vx = (vx + ax) * 0.8; vy = (vy + ay) * 0.8;
       px += vx; py += vy;
-      power += (want - power) * 0.07;
+      power += (want - power) * 0.05;
 
       // New particles along the path the base moved this frame, so a quick move leaves a
       // continuous streak rather than dots. They are thrown back against the motion: the flame leans.
       var dist = Math.sqrt(vx * vx + vy * vy);
-      var n = power > 0.02 ? 3 + Math.min(14, Math.round(dist / 3)) : 0;
+      var n = power > 0.02 ? 2 + Math.min(8, Math.round(dist / 4)) : 0;
       for (var i = 0; i < n; i++) {
         var life = 34 + Math.random() * 30, u = Math.random();
         parts.push({
           x: ox + (px - ox) * u + (Math.random() - 0.5) * 7, y: oy + (py - oy) * u + (Math.random() - 0.5) * 4,
           vx: -vx * 0.28 + (Math.random() - 0.5) * 0.55, vy: -vy * 0.28 - 0.35 - Math.random() * 0.7,
-          r: 16 + Math.random() * 14, life: n > 3 ? life * 0.7 : life, age: 0, seed: Math.random() * 100
+          r: 22 + Math.random() * 16, life: n > 2 ? life * 0.75 : life, age: 0, seed: Math.random() * 100
         });
       }
 
@@ -88,8 +89,8 @@
 
       // The wide spill of light on the wall, breathing with the flicker.
       var f = flick(t);
-      var gr = 120 + 26 * f;
-      ctx.globalAlpha = power * (0.38 + 0.22 * f);
+      var gr = 140 + 14 * f;
+      ctx.globalAlpha = power * (0.3 + 0.08 * f);
       ctx.drawImage(glow, px - gr, py - gr * 1.12, gr * 2, gr * 2);
 
       for (var j = parts.length - 1; j >= 0; j--) {
@@ -102,7 +103,7 @@
         p.vx *= 0.96; p.vy *= 0.97;
         p.x += p.vx; p.y += p.vy;
         var r = p.r * (1 - k * 0.55);
-        var a = power * (k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8) * 0.11;
+        var a = power * (k < 0.25 ? k / 0.25 : 1 - (k - 0.25) / 0.75) * 0.085;
         ctx.globalAlpha = a;
         ctx.drawImage(k < 0.3 ? hot : k < 0.65 ? warm : ember, p.x - r, p.y - r, r * 2, r * 2);
       }

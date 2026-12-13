@@ -135,7 +135,7 @@ Quick, once, and only where it says something. The only loops are two slow, fain
 | Hover and press colors | color, background, border | 150ms |
 | Landing sections entering view | opacity and 8px rise, once (`site.js` IntersectionObserver), 60ms stagger | 250ms |
 | The hero lamp's light | fades up once on load, then breathes (opacity 1 to 0.45, scale 1 to 1.14) | 500ms, then 3.2s each way |
-| Pointer light (landing hero and header) | a small flame drawn on a canvas follows a mouse over the dark top of the page. Its base is pulled to the pointer by a damped spring, so it trails, overshoots slightly and leans when moved. Soft particles leave the base, rise, drift, cool from yellow to red and fade, over a wide warm glow that flickers unevenly. Hidden over the search box, on touch screens and with reduced motion; the loop stops when the flame has faded | about 1s fade in and out |
+| Pointer light (landing hero and header) | a small flame drawn on a canvas follows a mouse over the dark top of the page. Its base is pulled to the pointer by a damped spring, so it trails, overshoots slightly and leans when moved. Soft particles leave the base, rise, drift, cool from yellow to red and fade, over a wide, faint warm glow that flickers only gently, so the light stays soft rather than bright. Hidden over the search box, on touch screens and with reduced motion; the loop stops when the flame has faded | about 1s fade in and out |
 | Match cards | fade and 6px rise, 60ms stagger | 200ms |
 | Confidence meter | fills from the left (`transform: scaleX`) | 300ms |
 | The revealed row crop | unrolls like a paper slip (`clip-path`) | 300ms |
