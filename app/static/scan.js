@@ -81,7 +81,9 @@
     fd.append('photo_date', $('photo_date').value);
     if ($('hint_script').value) fd.append('hint_script', $('hint_script').value);
     $('read-btn').disabled = true; show($('scan-busy'), true);
-    fetch('/api/scan', { method: 'POST', headers: { 'X-Volunteer-Code': code() }, body: fd })
+    var hdrs = { 'X-Volunteer-Code': code() };
+    if ($('code2') && $('code2').value.trim()) hdrs['X-Second-Reader-Code'] = $('code2').value.trim();
+    fetch('/api/scan', { method: 'POST', headers: hdrs, body: fd })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (res) {
         if (!res.ok) {
@@ -131,7 +133,8 @@
       id: ++uid, removed: false, checked: false,
       row_no: r.row_no || '', name: r.name || '', age: r.age || '', sex: r.sex || '',
       place: r.place || '', note: r.note || '', box: r.box || null, quad: r.quad || null,
-      unclear: (r.unclear || []).slice()
+      unclear: (r.unclear || []).slice(),
+      second_reading: r.second_reading || '', second_agrees: r.second_agrees
     };
   }
 
@@ -190,6 +193,10 @@
       g.appendChild(wrap);
     });
     c.appendChild(g);
+    if (row.second_agrees === false) {
+      c.appendChild(el('div', { class: 'warnbox', text: 'A second reader read this row differently' +
+        (row.second_reading ? ': “' + row.second_reading + '”' : '') + '. Check the name against the photo.' }));
+    }
     var cb = el('input', { type: 'checkbox', id: 'c-' + row.id });
     cb.checked = row.checked;
     cb.addEventListener('change', function () {
