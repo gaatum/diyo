@@ -216,6 +216,13 @@
   <li><strong>The stakes stay the same.</strong> A wrong match can still raise false hope or close a case early, so the confirmation step and the privacy gate travel with the matcher.</li>
 </ul>
 
+<h2 id="ai-tools" data-reveal>AI tools we used</h2>
+<p>We used AI tools while building Diyo, and Diyo uses one when it runs. Here is what was used, and where.</p>
+<h3>While building</h3>
+<ul><li><strong>Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic), through Claude Code</strong> helped write the app code, tests, the dataset generator, the evaluation scripts, the docs and the research summaries. We chose the problem, made the design decisions, checked the sources and tested the app ourselves.</li><li><strong>Claude vision</strong> read the list images in our reading tests and helped gather and summarise the research on this page, which we checked against the sources below.</li><li><strong>Demo video:</strong> cut with ffmpeg (commands written with Claude's help), and voice takes were found with a local Whisper model. The voices are our own.</li></ul>
+<h3>Inside the app</h3>
+<ul><li><strong>Reading list photos:</strong> a Claude vision model reads each row as a draft, and a person checks every row before it is published. Without an API key and outside demo mode, Tesseract OCR is the fallback. This public demo runs no model: its two sample lists use stored readings.</li><li><strong>Optional second reader:</strong> Google Cloud Vision can read a list a second time so rows where the two readings differ are flagged for the contributor. It is off unless a key and a separate code are set.</li><li><strong>Matching names</strong> across scripts and spellings is our own code, not an AI model.</li></ul>
+
 <h2 id="sources" data-reveal>Sources</h2>
 <p data-reveal>Sources 1 to 43 were opened and checked on 12 December 2026, and 44 to 52 on 13 December. Research by Sai Giridhar Chitturi and Gautam Esvar Manikandan. The full list with notes on where sources differ is in <a href="https://github.com/gaatum/diyo/blob/main/docs/SOURCES.md">SOURCES.md</a>.</p>
 <details class="sources" data-reveal><summary>Show all 52 sources</summary>
