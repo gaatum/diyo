@@ -26,6 +26,35 @@
     }).catch(function () { counts.hidden = true; });
   }
 
+  // Demo guide: pages opened from the home page's demo steps (?tour=1, 2 or 3) say what to do here and link to the next step.
+  var tourStep = new URLSearchParams(location.search).get('tour');
+  var tourMain = document.querySelector('main');
+  var tourText = {
+    '1': ['Demo step 1 of 3: family search',
+      'You are Pema, looking for her father Tsering Tamang, 58. Read the result and its reasons. Her saved search for him is already set up, so the next list that names him will alert her.',
+      'scan.html?sample=L05&tour=2', 'Next: upload a list as a contributor'],
+    '2': ['Demo step 2 of 3: contributor upload',
+      'Sample list L05 and the code demo are filled in. Tap "Read list", check the rows against the photo, then publish. The reading of this sample was stored ahead of time.',
+      'watch.html?tour=3#w_demo_tsering', 'Next: see the alert'],
+    '3': ['Demo step 3 of 3: the alert',
+      'The new list named someone like her father. Answer the question with Rasuwa to see the one matching line. Diyo shows where he was listed, never whether he is alive or dead.',
+      'index.html', 'Back to the home page']
+  };
+  if (tourMain && tourText[tourStep]) {
+    var t = tourText[tourStep];
+    var box = document.createElement('aside');
+    box.className = 'tour-guide';
+    box.setAttribute('aria-label', 'Demo guide');
+    var h = document.createElement('strong'); h.textContent = t[0];
+    var p = document.createElement('p'); p.textContent = t[1];
+    var links = document.createElement('p'); links.className = 'tour-links';
+    var next = document.createElement('a'); next.href = t[2]; next.textContent = t[3];
+    links.appendChild(next);
+    if (tourStep === '3') { var back = document.createElement('a'); back.href = 'scan.html?sample=L05&tour=2'; back.textContent = 'No alert yet? Do step 2 first'; links.appendChild(back); }
+    box.appendChild(h); box.appendChild(p); box.appendChild(links);
+    tourMain.parentNode.insertBefore(box, tourMain);
+  }
+
   // Landing page: a small flame of light follows the pointer over the dark hero and header.
   // The flame's base is pulled toward the pointer by a spring, so it lags, overshoots a little
   // and leans when moved. Soft particles leave the base, rise as hot air does, drift, cool

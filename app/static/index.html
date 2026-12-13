@@ -23,6 +23,16 @@
     <p class="eyebrow">After the 2026 Rasuwa flood, Nepal</p>
     <h1 id="hero-h">Find someone named on a posted list</h1>
     <p class="hero-lead">Volunteers photograph the paper lists taped to hospital, camp and ward walls. Families search them in Nepali, Tamil, Telugu or English, safely, long after the news crews have gone.</p>
+    <section class="tour" aria-labelledby="tour-h">
+      <h2 id="tour-h" class="tour-h">Try the demo: three steps, about two minutes</h2>
+      <p class="tour-note">Uploads in the demo use two sample lists that were read ahead of time. Every person and list here is made up. Diyo never says whether someone is alive or dead, and never shows children.</p>
+      <ol class="tour-steps">
+        <li><a href="search.html?name=Tsering+Tamang&amp;age=58&amp;sex=M&amp;tour=1"><span class="tour-no" aria-hidden="true">1</span><span><strong>Family search</strong>As his daughter, search for Tsering Tamang, 58, male. Leave the place blank.</span></a></li>
+        <li><a href="scan.html?sample=L05&amp;tour=2"><span class="tour-no" aria-hidden="true">2</span><span><strong>Contributor upload</strong>Use the code demo and read sample list L05, a handwritten camp list.</span></a></li>
+        <li><a href="watch.html?tour=3#w_demo_tsering"><span class="tour-no" aria-hidden="true">3</span><span><strong>The alert</strong>Open her saved search, answer the question with Rasuwa, see the one matching line.</span></a></li>
+      </ol>
+      <p class="tour-start"><a class="btn" href="search.html?name=Tsering+Tamang&amp;age=58&amp;sex=M&amp;tour=1">Start the demo</a></p>
+    </section>
     <form class="hero-search" action="search.html" method="get" role="search" aria-label="Search the posted lists">
       <div class="hs-field hs-name"><label for="hs-name">Name</label><input id="hs-name" name="name" type="text" required autocomplete="off" dir="auto" lang="und" placeholder="Any script, rough spelling is fine"></div>
       <div class="hs-field hs-age"><label for="hs-age">Age</label><input id="hs-age" name="age" type="text" inputmode="numeric" autocomplete="off" placeholder="If known"></div>
@@ -30,14 +40,6 @@
       <button type="submit">Search</button>
     </form>
     <p class="hero-sub">A full name plus one more detail is needed, so names cannot be browsed. <a href="scan.html">I'm a volunteer</a></p>
-    <div class="tour" aria-labelledby="tour-h">
-      <p id="tour-h" class="tour-h">First time here? Follow one made-up family through the demo:</p>
-      <ol class="tour-steps">
-        <li><a href="search.html?name=Tsering+Tamang&amp;age=58&amp;sex=M"><span class="tour-no" aria-hidden="true">1</span><span><strong>Search as a daughter</strong>Her father, Tsering Tamang, 58</span></a></li>
-        <li><a href="scan.html?sample=L05"><span class="tour-no" aria-hidden="true">2</span><span><strong>Publish a camp list</strong>As a volunteer: a handwritten list</span></a></li>
-        <li><a href="watch.html#w_demo_tsering"><span class="tour-no" aria-hidden="true">3</span><span><strong>See her alert</strong>His home, if asked: Rasuwa</span></a></li>
-      </ol>
-    </div>
     <p id="demo-counts" class="hero-counts" hidden><span id="count-postings">0</span> lists · <span id="count-records">0</span> names · <span id="count-sites">0</span> sites, all made up for this demo</p>
   </div>
 </section>
