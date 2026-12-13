@@ -41,6 +41,7 @@
   <li><a href="#tools">Tools that came before</a></li>
   <li><a href="#history">The same failure before</a></li>
   <li><a href="#diyo">What this means for Diyo</a></li>
+  <li><a href="#beyond">Beyond Nepal</a></li>
   <li><a href="#sources">Sources</a></li>
 </ol></nav>
 <div class="about-body r-body">
@@ -185,9 +186,39 @@
   <li><strong>What we could not measure.</strong> No source gives a rate of duplicates or missed cross-script matches in the 2026 lists, so Diyo's matching is tested on our own made-up data (<a href="https://github.com/gaatum/diyo/blob/main/docs/LIMITATIONS.md">limitations</a>).</li>
 </ul>
 
+<h2 id="beyond" data-reveal>Beyond Nepal</h2>
+<p data-reveal>Diyo began with the Bhotekoshi flood. Everything above comes from it, and the made-up lists in the demo are modelled on it. But the pattern underneath is not special to Nepal: people go missing at scale, their names end up on many lists kept by many hands, the same person is written several ways, and nobody's job is to join the lists. Wherever that happens, the same steps apply.</p>
+<div class="beyond" id="beyond-map" data-reveal>
+  <div class="uses" role="group" aria-label="Show where each part of Diyo applies">
+    <span class="uses-lbl">Which part of Diyo helps?</span>
+    <button type="button" class="use" data-use="read" aria-pressed="false">Reading handwritten lists</button>
+    <button type="button" class="use" data-use="names" aria-pressed="false">Names across spellings and scripts</button>
+    <button type="button" class="use" data-use="dupes" aria-pressed="false">Duplicates and people already found</button>
+    <button type="button" class="use" data-use="confirm" aria-pressed="false">A person confirms each match</button>
+    <button type="button" class="use" data-use="privacy" aria-pressed="false">Search without exposing the lists</button>
+  </div>
+  <ul class="cases">
+    <li class="case" data-uses="names dupes confirm"><p class="case-kind">Earthquake · Türkiye and Syria, 2023</p><h3>Lists passed hand to hand</h3><p>Cut off from Türkiye after the February earthquake, Syrians looking for relatives swapped photos and lists of names in Telegram groups (<a href="https://www.newarab.com/news/syrians-turn-social-media-find-relatives-earthquake">The New Arab</a>).</p></li>
+    <li class="case" data-uses="dupes confirm"><p class="case-kind">Landslide · Wayanad, India, 2024</p><h3>A missing list made by subtraction</h3><p>Officials built a draft list of 138 missing from ration cards and voter lists, then took out people found in relief camps, with relatives or in hospital (<a href="https://www.deccanchronicle.com/nation/wayanad-landslide-preliminary-list-of-138-persons-compiled-1814844">Deccan Chronicle</a>). That is list-joining done by hand.</p></li>
+    <li class="case" data-uses="names confirm privacy"><p class="case-kind">War · Sudan, since 2023</p><h3>A tracing caseload that keeps growing</h3><p>The Red Cross has recorded over 11,000 missing-person cases in Sudan, up more than 40% in a year (<a href="https://www.icrc.org/en/news-release/sudan-human-cost-three-years-war">ICRC</a>). Each case waits on a match between what a family reports and what someone else recorded.</p></li>
+    <li class="case" data-uses="dupes confirm privacy"><p class="case-kind">Disappearances · Mexico</p><h3>A registry nobody trusts</h3><p>Mexico's registry lists about 130,000 missing people. A 2026 review found 40,367 of them, around 31%, showed activity in other government records, and some people had been reported two or three times. Families saw it as an attempt to downplay the crisis (<a href="https://wtop.com/world/2026/03/mexico-says-a-third-of-130000-missing-people-might-be-alive-fueling-criticisms-by-families/">AP</a>). A match should be confirmed, not used to delete a name.</p></li>
+    <li class="case" data-uses="names confirm privacy"><p class="case-kind">Migration · the Mediterranean</p><h3>The dead without names</h3><p>In Italy and Malta, only about 22% of migrants who died at sea between 1990 and 2013 were identified, and families had no central place to report someone missing (<a href="https://www.iom.int/news/limbo-poor-identification-missing-leaves-bereaved-families-mediterranean-migrants">IOM</a>).</p></li>
+    <li class="case" data-uses="read names confirm"><p class="case-kind">Archives · victims of Nazi persecution</p><h3>Handwriting no scanner can read</h3><p>The Arolsen Archives' card files are handwritten, so text recognition cannot index them. Volunteers type them up online, and every document is entered by three people before it counts (<a href="https://arolsen-archives.org/en/participate/everynamecounts/">Arolsen Archives</a>). Diyo's volunteer screen works the same way.</p></li>
+    <li class="case" data-uses="names dupes"><p class="case-kind">Records · refugees in the UK</p><h3>Linking records under Arabic naming customs</h3><p>When the UK statistics office linked refugee records across datasets, it had to build matching rules around Arabic naming conventions and use family links to strengthen matches (<a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/methodologies/refugeeintegrationoutcomesriodatalinkagepilot">ONS</a>).</p></li>
+  </ul>
+  <p class="uses-status" aria-live="polite"></p>
+</div>
+<h3 data-reveal>What carries over, and what would change</h3>
+<ul class="r-points" data-reveal>
+  <li><strong>The method carries over.</strong> Reading a photo of a list, scoring possible matches with reasons, and having a person confirm each one is standard record linkage (<a href="https://cs.cornell.edu/~shmat/courses/cs6434/fellegi-sunter.pdf">Fellegi and Sunter</a>), not something built for one flood.</li>
+  <li><strong>Scripts and naming customs change.</strong> Diyo compares Devanagari, Tamil, Telugu and Latin today. Arabic, Cyrillic or Burmese names would each need their own transliteration rules, and naming customs such as patronymics or two family names change what counts as a match.</li>
+  <li><strong>It needs a home.</strong> In every case above, a responsible organization holds the lists. Diyo is meant to sit inside one, following data-protection rules built for this work (<a href="https://www.icrc.org/sites/default/files/2025-08/241972_RFL_Code_of_Conduct_on_Data_Protection_V2_en.pdf">ICRC code of conduct</a>).</li>
+  <li><strong>The stakes stay the same.</strong> A wrong match can still raise false hope or close a case early, so the confirmation step and the privacy gate travel with the matcher.</li>
+</ul>
+
 <h2 id="sources" data-reveal>Sources</h2>
-<p data-reveal>Every source was opened and checked on 12 December 2026. Research by Sai Giridhar Chitturi and Gautam Esvar Manikandan. The full list with notes on where sources differ is in <a href="https://github.com/gaatum/diyo/blob/main/docs/SOURCES.md">SOURCES.md</a>.</p>
-<details class="sources" data-reveal><summary>Show all 43 sources</summary>
+<p data-reveal>Sources 1 to 43 were opened and checked on 12 December 2026, and 44 to 50 on 13 December. Research by Sai Giridhar Chitturi and Gautam Esvar Manikandan. The full list with notes on where sources differ is in <a href="https://github.com/gaatum/diyo/blob/main/docs/SOURCES.md">SOURCES.md</a>.</p>
+<details class="sources" data-reveal><summary>Show all 50 sources</summary>
 <h3>The 2026 flood and its missing</h3>
 <ol start="1">
 <li><a href="https://kathmandupost.com/national/2026/08/26/what-we-know-about-the-bhotekoshi-flood-so-far">What we know about the Bhotekoshi flood so far</a>, Kathmandu Post, 26 Aug 2026</li>
@@ -239,6 +270,16 @@
 <li>Joshi, McManus and Thomas, <a href="https://www.idinsight.org/article/part-1-whats-in-a-name-combining-datasets-when-unique-identifiers-are-missing/">What's in a name? Combining datasets when unique identifiers are missing</a>, IDinsight, 22 Oct 2020</li>
 <li><a href="https://www.icrc.org/sites/default/files/2025-08/241972_RFL_Code_of_Conduct_on_Data_Protection_V2_en.pdf">Family Links Network Code of Conduct on Data Protection</a>, version 2.0, ICRC, 2024</li>
 <li><a href="https://www.icrc.org/en/publication/430501-handbook-data-protection-humanitarian-action-second-edition">Handbook on Data Protection in Humanitarian Action, 2nd ed.</a>, ICRC, 2020</li>
+</ol>
+<h3>Beyond Nepal</h3>
+<ol start="44">
+<li>William Christou, <a href="https://www.newarab.com/news/syrians-turn-social-media-find-relatives-earthquake">Syrians turn to social media to find relatives after earthquake</a>, The New Arab, 14 Feb 2023</li>
+<li><a href="https://www.deccanchronicle.com/nation/wayanad-landslide-preliminary-list-of-138-persons-compiled-1814844">Wayanad landslide: preliminary list of 138 persons compiled</a>, Deccan Chronicle, 7 Aug 2024</li>
+<li><a href="https://www.icrc.org/en/news-release/sudan-human-cost-three-years-war">Sudan: the human cost of three years of war</a>, ICRC, 13 Apr 2026</li>
+<li><a href="https://wtop.com/world/2026/03/mexico-says-a-third-of-130000-missing-people-might-be-alive-fueling-criticisms-by-families/">Mexico says a third of 130,000 missing people might be alive</a>, Associated Press via WTOP, 27 Mar 2026</li>
+<li><a href="https://www.iom.int/news/limbo-poor-identification-missing-leaves-bereaved-families-mediterranean-migrants">In limbo: poor identification of the missing leaves bereaved families of Mediterranean migrants</a>, IOM Global Migration Data Analysis Centre, 14 Jun 2019</li>
+<li><a href="https://arolsen-archives.org/en/participate/everynamecounts/">#everynamecounts: building a digital memorial together</a>, Arolsen Archives</li>
+<li><a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/methodologies/refugeeintegrationoutcomesriodatalinkagepilot">Refugee integration outcomes (RIO) data linkage pilot</a>, Office for National Statistics (UK)</li>
 </ol>
 </details>
 

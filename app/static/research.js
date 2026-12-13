@@ -282,4 +282,37 @@
     var jt;
     window.addEventListener('resize', function () { clearTimeout(jt); jt = setTimeout(function () { drawThreads(false); }, 120); });
   }
+  /* ---- Beyond Nepal: pick a part of Diyo to light up the cases it helps with. */
+  var bm = document.getElementById('beyond-map');
+  if (bm) {
+    var uses = [].slice.call(bm.querySelectorAll('.use')), cases = [].slice.call(bm.querySelectorAll('.case'));
+    var status = bm.querySelector('.uses-status'), current = null;
+    var choose = function (key) {
+      current = key;
+      bm.classList.toggle('filtering', !!key);
+      uses.forEach(function (u) { u.setAttribute('aria-pressed', u.dataset.use === key); });
+      var n = 0;
+      cases.forEach(function (c) {
+        var hit = !!key && c.dataset.uses.split(' ').indexOf(key) >= 0;
+        if (hit) n++;
+        c.classList.toggle('hit', hit);
+        c.querySelectorAll('.case-uses span').forEach(function (t) { t.classList.toggle('on', t.dataset.use === key); });
+      });
+      if (!key) { status.textContent = ''; return; }
+      var label = bm.querySelector('.use[data-use="' + key + '"]').textContent;
+      status.textContent = label + ': helps in ' + n + ' of ' + cases.length + ' settings. Press it again to show all.';
+    };
+    uses.forEach(function (u) {
+      u.addEventListener('click', function () { choose(current === u.dataset.use ? null : u.dataset.use); });
+    });
+    // Each case lists the parts of Diyo that apply, so the link also works without the buttons.
+    cases.forEach(function (c) {
+      var tags = document.createElement('p'); tags.className = 'case-uses';
+      c.dataset.uses.split(' ').forEach(function (k) {
+        var u = bm.querySelector('.use[data-use="' + k + '"]');
+        var t = document.createElement('span'); t.textContent = u.textContent; t.dataset.use = k; tags.appendChild(t);
+      });
+      c.appendChild(tags);
+    });
+  }
 })();

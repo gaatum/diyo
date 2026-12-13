@@ -580,3 +580,22 @@ button.secondary:disabled,button.secondary:disabled:hover{background:var(--surfa
 .join .chart-note{margin-top:var(--s4)}
 @media(max-width:560px){.join-btn{margin-left:0;width:100%}.join-cards{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.jcard,.jcard:nth-child(n){transform:none}.join-result{animation:none}}
+
+/* Research: Beyond Nepal, cases filtered by which part of Diyo applies */
+.beyond{margin:var(--s5) 0}
+.uses{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-bottom:var(--s4)}
+.uses-lbl{font-size:var(--fs-small);font-weight:650;color:var(--muted);margin-right:var(--s1)}
+.use{min-height:36px;padding:4px 12px;font-size:var(--fs-small);font-weight:600;border-radius:999px;background:var(--surface);color:var(--fg);border:1.5px solid var(--border-strong)}
+.use:hover{background:var(--sunk);color:var(--fg);border-color:var(--fg)}
+.use[aria-pressed=true],.use[aria-pressed=true]:hover{background:var(--soot);color:var(--on-soot);border-color:var(--soot)}
+.cases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--s3)}
+.case{padding:var(--s4);background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:var(--fs-small);line-height:1.45;transition:opacity .2s ease-out,transform .2s ease-out,border-color .2s ease-out}
+.case p{margin:0 0 var(--s2)}
+.case h3{font-size:1.08rem;margin:0 0 var(--s2);line-height:1.25}
+.case-kind{font-size:.75rem;font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:var(--clay)}
+.case-uses{display:flex;flex-wrap:wrap;gap:4px;margin:var(--s3) 0 0 !important}
+.case-uses span{font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--sunk);color:var(--muted);transition:background-color .2s ease-out,color .2s ease-out}
+.filtering .case{opacity:.4}
+.filtering .case.hit{opacity:1;border-color:var(--ochre);transform:translateY(-2px)}
+.case-uses span.on{background:var(--soot);color:var(--on-soot)}
+.uses-status{font-size:var(--fs-small);color:var(--muted);margin:var(--s3) 0 0;min-height:1.4em}
