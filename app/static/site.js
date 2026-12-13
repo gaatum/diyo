@@ -77,10 +77,20 @@
   };
   if (coachPlan[tourStep]) {
     var tip = document.createElement('div');
-    tip.className = 'coach-tip'; tip.setAttribute('role', 'status'); tip.hidden = true;
-    document.body.appendChild(tip);
-    var current = null;
+    tip.className = 'coach-tip'; tip.hidden = true;
+    var tipText = document.createElement('p'); tipText.setAttribute('role', 'status');
+    var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'coach-skip'; skip.textContent = 'Skip tour';
+    tip.appendChild(tipText); tip.appendChild(skip);
+    var spot = document.createElement('div'); spot.className = 'coach-spot'; spot.hidden = true; spot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(spot); document.body.appendChild(tip);
+    var current = null, stopped = false;
+    skip.addEventListener('click', function () {
+      stopped = true; tip.hidden = true; spot.hidden = true;
+      if (current) current.classList.remove('coach-target');
+      var g = document.querySelector('.tour-guide'); if (g) g.remove();
+    });
     var coachTick = function () {
+      if (stopped) return;
       var target = null, step = null;
       var plan = coachPlan[tourStep];
       for (var i = 0; i < plan.length; i++) { if (!plan[i].done()) { step = plan[i]; target = plan[i].find(); break; } }
@@ -90,14 +100,17 @@
         current = target;
         if (target) {
           target.classList.add('coach-target');
-          tip.textContent = step.text;
+          tipText.textContent = step.text;
+          tip.classList.remove('nudge'); void tip.offsetWidth; tip.classList.add('nudge');
           var r0 = target.getBoundingClientRect();
           if (r0.top < 0 || r0.bottom > window.innerHeight) target.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
         }
       }
-      tip.hidden = !target;
+      tip.hidden = !target; spot.hidden = !target;
       if (target) {
         var r = target.getBoundingClientRect();
+        spot.style.left = (r.left + window.scrollX - 8) + 'px'; spot.style.top = (r.top + window.scrollY - 8) + 'px';
+        spot.style.width = (r.width + 16) + 'px'; spot.style.height = (r.height + 16) + 'px';
         var left = Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8));
         tip.style.left = left + 'px';
         tip.style.top = (r.bottom + window.scrollY + 12) + 'px';
