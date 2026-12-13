@@ -42,6 +42,7 @@
   <li><a href="#history">The same failure before</a></li>
   <li><a href="#diyo">What this means for Diyo</a></li>
   <li><a href="#beyond">Beyond Nepal</a></li>
+  <li><a href="#ai-tools">AI tools we used</a></li>
   <li><a href="#sources">Sources</a></li>
 </ol></nav>
 <div class="about-body r-body">
@@ -176,7 +177,15 @@
 <ul class="r-points" data-reveal>
   <li><strong>The gap is documented.</strong> Nepal's own agency flagged duplicates and rescued people in its count, and verification took more than three months.</li>
   <li><strong>Others are working on this.</strong> The government, the Red Cross, UNICEF and volunteer developers all built tools in 2026. What we did not find is a tool that reconciles names across Devanagari and Latin spellings and explains each match for a person to confirm.</li>
+  <li><strong>No tool we found reads the paper.</strong> We looked at Google Person Finder, Red Cross Family Links, Khozi face matching and the Khoj and MILAN trackers. Each works from typed records or from photos of faces (see <a href="#tools">Tools that came before</a>). None reads a photographed paper list written in several scripts.</li>
   <li><strong>The method is established.</strong> Probabilistic record linkage (<a href="https://cs.cornell.edu/~shmat/courses/cs6434/fellegi-sunter.pdf">Fellegi and Sunter, 1969</a>) sorts each pair into match, non-match or "possible", for a person to review. Diyo's "possible match, confirm in person" is that third group.</li>
+</ul>
+<h3 data-reveal>A rough estimate, not a measurement</h3>
+<ul class="r-points" data-reveal>
+  <li><strong>Typing a list by hand.</strong> A 50-row list at about 30 seconds a row takes about 25 minutes.</li>
+  <li><strong>Reading a photo, then checking each row.</strong> About 8 to 10 minutes for the same list when the writing is clear. Messy handwriting takes longer, because more rows need fixing.</li>
+  <li><strong>These timings are our assumptions.</strong> We have not measured them with real contributors.</li>
+  <li><strong>The gap of about 1,370 people is our own arithmetic:</strong> 5,285 reported missing minus 3,915 declared dead. It is not an official figure, and the 5,285 may include duplicates and people already found.</li>
 </ul>
 <h3 data-reveal>Risks we design around</h3>
 <ul class="r-points" data-reveal>
@@ -184,6 +193,12 @@
   <li><strong>Privacy.</strong> Public lists were exploited in 2026. Diyo shows one matching line, after a question only family would know, and never shows children.</li>
   <li><strong>Tools that vanish.</strong> Person Finder repositories were taken down after each crisis. Real use needs a home inside an organization such as the Nepal Red Cross.</li>
   <li><strong>What we could not measure.</strong> No source gives a rate of duplicates or missed cross-script matches in the 2026 lists, so Diyo's matching is tested on our own made-up data (<a href="https://github.com/gaatum/diyo/blob/main/docs/LIMITATIONS.md">limitations</a>).</li>
+</ul>
+
+<h3 data-reveal>What comes next</h3>
+<ul class="r-points" data-reveal>
+  <li><strong>Native-speaker review.</strong> Nepali speakers check how well Diyo reads handwritten Nepali lists, row by row.</li>
+  <li><strong>A pilot with an aid partner.</strong> Try Diyo on real lists inside an organization that already traces families, under its privacy rules.</li>
 </ul>
 
 <h2 id="beyond" data-reveal>Beyond Nepal</h2>
