@@ -18,6 +18,30 @@ pinned: false
 
 **Live demo:** https://diyo.onrender.com (volunteer code: `demo`)
 
+### Why it matters, in short
+
+* **The count of the missing was never reconciled.** On 2 Dec 2026 Nepal
+  declared 3,915 people missing in the Bhotekoshi flood dead
+  ([Annapurna Express][ae]). Only 112 of 1,451 recovered bodies have names
+  ([Malay Mail][mm]). The disaster agency counted 5,285 missing and warned the
+  count may include duplicates and rescued people ([NDRRMA][sr25]); by 8 Nov
+  only 2,294 had verified details ([Onlinekhabar, 8 Nov][ok]).
+* **The same person shows up more than once, and some of the "missing" are
+  alive.** Officials in 75 districts were told to reconcile people registered
+  both at home and in Rasuwa or Nuwakot ([Nepal News, 21 Sep][nn21]); 19 of 82
+  people reported missing from Kailali were back in touch within three days
+  ([Nepal News, 29 Aug][nn29]).
+* **Families pay for the gap.** Relief of Rs 200,000 per death waited on
+  verified lists ([Onlinekhabar, 9 Nov][ok9]), and families searched hospital
+  by hospital in at least six districts ([Kathmandu Post, 31 Aug][kp31]).
+* **Few are working on the hard part.** A government app, a Prime Minister's
+  Office portal, Red Cross desks and volunteer sites each collect lists. Few
+  reconcile names across scripts and spellings, and none we found reads the
+  paper lists ([docs/RELATED_WORK.md](docs/RELATED_WORK.md)).
+
+More, with every source: [docs/IMPORTANCE.md](docs/IMPORTANCE.md). Research by
+Sai Giridhar Chitturi.
+
 ### Try it in two minutes
 
 1. On the home page, tap "Search for someone" (or open `/search.html`), then
@@ -259,3 +283,6 @@ Research by Sai Giridhar Chitturi.
 [tp]: https://theprint.in/india/nepal-floods-37-tourists-from-tamil-nadu-77-isha-foundation-members-among-those-missing/3025952/
 [sia]: https://www.siasat.com/nepal-floods-telangana-andhra-pilgrims-missing-kin-await-word-3535061/amp/
 [kt]: https://www.khaleejtimes.com/world/mena/in-libyas-devastated-derna-families-still-search-for-the-missing
+[nn21]: https://english.nepalnews.com/s/nation/authorities-begin-verification-of-missing-persons-data-from-bhote-koshi-flood/
+[nn29]: https://english.nepalnews.com/s/nation/19-kailali-people-missing-since-devastation-restore-communication-with-families/
+[ok9]: https://english.onlinekhabar.com/bhotekoshi-relief-remains-stalled.html
