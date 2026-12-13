@@ -6,20 +6,26 @@ def alerts(search, record):
     return score(search, record)[0] >= THRESHOLD
 
 
-HERO = {"name": "செல்வம்", "age": "62", "sex": "M"}
+HERO = {"name": "Tsering Tamang", "age": "58", "sex": "M"}
 
 
 def test_hero_finds_father_across_scripts():
-    rec = {"name": "के. सेल्भम", "age": "६३", "sex": "पु", "place": "तिरुची, तमिलनाडु"}
-    assert alerts(HERO, rec)
+    for rec in ({"name": "छिरीङ तामाङ्ग", "age": "६०", "sex": "पु", "place": "रसुवा"},
+                {"name": "छिरिङ तामाङ", "age": "५८", "sex": "पु", "place": "रसुवा-४"}):
+        assert alerts(HERO, rec)
 
 
-def test_young_namesake_from_salem_is_held_back():
-    for rec in ({"name": "R. SELVEM", "age": "31", "sex": "M", "place": "SALEM, TN"},
-                {"name": "ர. செல்வம்", "age": "31", "sex": "ஆண்", "place": "சேலம்"}):
+def test_young_namesake_with_the_same_spelling_is_held_back():
+    for rec in ({"name": "TSERING TAMANG", "age": "24", "sex": "M", "place": "NUWAKOT-2"},
+                {"name": "छिरिङ तामाङ", "age": "~२५", "sex": "पु", "place": "नुवाकोट-२"}):
         conf, parts = score(HERO, rec)
         assert conf < THRESHOLD
         assert any("15 years" in n for n in parts[0]["notes"])
+
+
+def test_tamil_name_still_matches_its_nepali_spelling():
+    assert alerts({"name": "செல்வம்", "age": "62", "sex": "M"},
+                  {"name": "के. सेल्भम", "age": "६३", "sex": "पु", "place": "तिरुची, तमिलनाडु"})
 
 
 def test_shared_family_name_alone_is_not_an_alert():
@@ -59,3 +65,9 @@ def test_check_question_accepts_short_town_name():
     row = {"r_place": "तिरुची, तमिलनाडु"}
     assert gate.answer_ok("place", "Trichy", row)
     assert not gate.answer_ok("place", "Salem", row)
+
+
+def test_check_question_accepts_district_in_english_letters():
+    row = {"r_place": "रसुवा"}
+    assert gate.answer_ok("place", "Rasuwa", row)
+    assert not gate.answer_ok("place", "Gorkha", row)

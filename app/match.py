@@ -233,7 +233,7 @@ def score(search, record):
 
     A match reaches alert level only if, besides a similar name, at least one
     other detail the searcher gave agrees with the list and none clearly
-    disagrees. Namesakes are common (Selvam, Pasang Tamang), so a name alone
+    disagrees. Namesakes are common (Tsering Tamang, Pasang Tamang), so a name alone
     is not enough to tell a family "this may be them".
     """
     parts = []
