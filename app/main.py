@@ -220,6 +220,14 @@ async def publish(pid: int, request: Request, x_volunteer_code: str = Header(Non
     if p["status"] == "published":
         raise HTTPException(409, "Already published")
     body = await request.json()
+    if DEMO_MODE:
+        # The public demo is shared by every visitor. A sample list that someone
+        # already published is not added twice: duplicates would show the same
+        # person twice in search. Point to what the first publish did instead.
+        earlier = db.published_sample(p)
+        if earlier:
+            db.execute("UPDATE postings SET status='duplicate' WHERE id=?", (pid,))
+            return {"published": earlier["id"], "already": True, **db.posting_summary(earlier["id"])}
     rows = body.get("rows") or []
     if not rows:
         raise HTTPException(400, "No rows to publish")

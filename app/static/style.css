@@ -303,6 +303,16 @@ button.secondary:disabled,button.secondary:disabled:hover{background:var(--surfa
 .hero-sub{color:var(--on-soot-muted);font-size:var(--fs-small);margin:var(--s4) 0 0}
 .hero-sub a{color:var(--on-soot);font-weight:600;margin-left:var(--s1)}
 .hero-sub a:hover{color:var(--on-soot)}
+/* First-visit guide: the demo story in three links */
+.tour{max-width:52rem;margin:var(--s6) auto 0;text-align:left}
+.tour-h{color:var(--on-soot-muted);font-size:var(--fs-small);margin:0 0 var(--s2);text-align:center}
+.tour-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.tour-steps a{display:flex;gap:var(--s3);align-items:flex-start;height:100%;padding:var(--s3) var(--s4);border:1px solid rgba(236,231,223,.22);border-radius:10px;color:var(--on-soot-muted);text-decoration:none;font-size:var(--fs-small);line-height:1.35;transition:border-color .15s ease-out,background-color .15s ease-out}
+.tour-steps a:hover{border-color:rgba(236,231,223,.5);background:rgba(236,231,223,.05)}
+.tour-steps a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tour-steps strong{display:block;color:var(--on-soot);font-size:1rem;font-weight:650;margin-bottom:2px}
+.tour-no{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--on-soot-muted);color:var(--on-soot);font-size:.85rem;font-weight:650;font-variant-numeric:tabular-nums;margin-top:1px}
+@media(max-width:720px){.tour-steps{grid-template-columns:1fr}}
 .hero-counts{color:var(--on-soot-muted);font-size:var(--fs-small);font-variant-numeric:tabular-nums;margin:var(--s2) 0 0}
 .hero-counts span{color:var(--on-soot);font-weight:650}
 @media(max-width:720px){

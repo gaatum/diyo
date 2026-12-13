@@ -98,6 +98,32 @@ def get_posting(posting_id):
     return q1("SELECT * FROM postings WHERE id=?", (posting_id,))
 
 
+def _sample_id(posting):
+    try:
+        return (json.loads(posting["extraction_json"] or "{}") or {}).get("sample")
+    except (TypeError, ValueError):
+        return None
+
+
+def published_sample(posting):
+    """The published posting of the same demo sample list, if there is one."""
+    sid = _sample_id(posting)
+    if not sid:
+        return None
+    for other in q("SELECT * FROM postings WHERE status='published' AND id<>?", (posting["id"],)):
+        if _sample_id(other) == sid:
+            return other
+    return None
+
+
+def posting_summary(posting_id):
+    """Records on a published posting, and how many saved searches it alerted."""
+    n = q1("SELECT COUNT(*) AS n FROM records WHERE posting_id=? AND name<>''", (posting_id,))["n"]
+    a = q1("SELECT COUNT(DISTINCT m.watch_id) AS n FROM matches m JOIN records r ON r.id=m.record_id "
+           "WHERE r.posting_id=? AND m.watch_id IS NOT NULL", (posting_id,))["n"]
+    return {"records": n, "alerts_created": a}
+
+
 def record_dict(r):
     return {"name": r["name"], "age": r["age"], "sex": r["sex"], "place": r["place"]}
 
