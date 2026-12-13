@@ -149,7 +149,8 @@
   var q = new URLSearchParams(location.search);
   if (q.get('name')) {
     ['name', 'age', 'sex', 'place'].forEach(function (k) { if (q.get(k) && form.elements[k]) form.elements[k].value = q.get(k); });
-    setTimeout(function () { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); }, 0);
+    // In the guided demo the visitor presses Search themselves.
+    if (!q.get('tour')) setTimeout(function () { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); }, 0);
   }
 
   form.addEventListener('submit', function (ev) {

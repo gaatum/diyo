@@ -31,7 +31,7 @@
   var tourMain = document.querySelector('main');
   var tourText = {
     '1': ['Demo step 1 of 3: family search',
-      'You are Pema, looking for her father Tsering Tamang, 58. Read the result and its reasons. Her saved search for him is already set up, so the next list that names him will alert her.',
+      'You are Pema, looking for her father Tsering Tamang, 58. Click Search, then read the result and its reasons. Her saved search for him is already set up, so the next list that names him will alert her.',
       'scan.html?sample=L05&tour=2', 'Next: upload a list as a contributor'],
     '2': ['Demo step 2 of 3: contributor upload',
       'Sample list L05 and the code demo are filled in. Tap "Read list", check the rows against the photo, then publish. The reading of this sample was stored ahead of time.',
@@ -53,6 +53,57 @@
     if (tourStep === '3') { var back = document.createElement('a'); back.href = 'scan.html?sample=L05&tour=2'; back.textContent = 'No alert yet? Do step 2 first'; links.appendChild(back); }
     box.appendChild(h); box.appendChild(p); box.appendChild(links);
     tourMain.parentNode.insertBefore(box, tourMain);
+  }
+
+  // Demo guide: point at the next thing to click, one at a time.
+  function shown(e) { return e && e.offsetParent !== null; }
+  function byText(sel, re) { var all = document.querySelectorAll(sel); for (var i = 0; i < all.length; i++) if (re.test(all[i].textContent) && shown(all[i])) return all[i]; return null; }
+  function has(sel) { return !!document.querySelector(sel); }
+  var coachPlan = {
+    '1': [
+      { find: function () { return document.querySelector('#search-form button[type=submit]'); }, text: 'The details are filled in. Click Search to see the result.', done: function () { return has('#results-h'); } },
+      { find: function () { return document.querySelector('.tour-guide .tour-links a'); }, text: 'Seen the match and its reasons? Click here for step 2.', done: function () { return false; } }
+    ],
+    '2': [
+      { find: function () { return document.getElementById('read-btn'); }, text: 'Sample list L05 and the code are filled in. Click Read list.', done: function () { return shown(document.getElementById('publish-btn')) || shown(document.getElementById('tour-next')); } },
+      { find: function () { return document.getElementById('publish-btn'); }, text: 'Tick each row after checking it against the photo, then click Publish.', done: function () { return shown(document.getElementById('tour-next')); } },
+      { find: function () { return document.querySelector('#tour-next a'); }, text: 'Published. Click here to see the alert.', done: function () { return false; } }
+    ],
+    '3': [
+      { find: function () { return byText('#watch-main button', /Answer one question/); }, text: 'A new list names someone like her father. Click to answer a question only family would know.', done: function () { return has('#watch-main .check input') || has('#watch-main .reveal'); } },
+      { find: function () { return document.querySelector('#watch-main .check input'); }, text: 'Type Rasuwa and press Enter.', done: function () { return has('#watch-main .reveal'); } },
+      { find: function () { return document.querySelector('#watch-main .reveal'); }, text: 'Only this one line is shown, never the whole list. That is the demo.', done: function () { return false; } }
+    ]
+  };
+  if (coachPlan[tourStep]) {
+    var tip = document.createElement('div');
+    tip.className = 'coach-tip'; tip.setAttribute('role', 'status'); tip.hidden = true;
+    document.body.appendChild(tip);
+    var current = null;
+    var coachTick = function () {
+      var target = null, step = null;
+      var plan = coachPlan[tourStep];
+      for (var i = 0; i < plan.length; i++) { if (!plan[i].done()) { step = plan[i]; target = plan[i].find(); break; } }
+      if (!shown(target)) target = null;
+      if (target !== current) {
+        if (current) current.classList.remove('coach-target');
+        current = target;
+        if (target) {
+          target.classList.add('coach-target');
+          tip.textContent = step.text;
+          var r0 = target.getBoundingClientRect();
+          if (r0.top < 0 || r0.bottom > window.innerHeight) target.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        }
+      }
+      tip.hidden = !target;
+      if (target) {
+        var r = target.getBoundingClientRect();
+        var left = Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8));
+        tip.style.left = left + 'px';
+        tip.style.top = (r.bottom + window.scrollY + 12) + 'px';
+      }
+    };
+    setInterval(coachTick, 300); window.addEventListener('scroll', coachTick, { passive: true }); window.addEventListener('resize', coachTick);
   }
 
   // Landing page: a small flame of light follows the pointer over the dark hero and header.
