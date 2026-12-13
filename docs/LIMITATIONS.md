@@ -156,21 +156,54 @@ What it does not do:
 Run `python eval/match_eval.py` (made-up searches in `dataset/data/queries.csv`
 against 375 made-up rows on 12 lists):
 
-| Measure | Result |
-|---|---|
-| Searches for a listed person where that person ranks first | 89 of 91 (98%) |
-| ... where that person is in the top three | 91 of 91 (100%) |
-| ... where that person reaches alert level | 90 of 91 (99%) |
-| Searches for someone on no list that correctly get no alert-level match | 4 of 20 (20%) |
-| Searches for someone on no list that still get a "strong" match | 7 of 20 (35%) |
+A possible match reaches alert level only if, besides a similar name, at
+least one other detail the searcher gave agrees with the list (age within 7
+years or home area similar; sex counts only when neither can be compared),
+and nothing clearly disagrees (age more than 15 years off, a different sex,
+a typed name part with no partner on the list such as a different given
+name with the same family name, or age and home area both loosely off).
 
-**False alarms are common.** For people who are on no list, most searches
-still turn up a namesake above the alert level, because common names (for
-example Tamang, Gurung, Selvam) repeat. This is why every match says
-"possible match, confirm in person", why the check question comes before
-any reveal, and why the app never says anyone is dead. The searches and the
-lists come from the same generator, so real-world spelling drift may be
-worse than what we modelled.
+| Measure | Before this rule | Now | Now, on 8 fresh made-up datasets |
+|---|---|---|---|
+| Searches for a listed person where that person ranks first | 89 of 91 (98%) | 89 of 91 (98%) | 708 of 728 (97%) |
+| ... where that person reaches alert level | 90 of 91 (99%) | 90 of 91 (99%) | 725 of 728 (99.6%) |
+| Searches for someone on no list with a false alarm (alert-level match) | 16 of 20 (80%) | 8 of 20 (40%) | 33 of 160 (21%) |
+| ... where the false alarm is "strong" | 7 of 20 (35%) | 5 of 20 (25%) | 29 of 160 (18%) |
+
+Before the rule, the fresh datasets gave 726 of 728 at alert level and 122
+of 160 false alarms. The fresh datasets come from the same generator with
+seeds 11 to 18 (`python dataset/scripts/make_dataset.py /tmp/d11 11`, then
+`python eval/match_eval.py /tmp/d11`). The rule was tuned while looking at
+the main set and seeds 11 to 13; we then checked seeds 14 to 18, saw three
+spelling cases it wrongly held back (Poudel/पौड्याल, Singh/सिंह), and fixed
+those. So no set is fully unseen.
+
+**False alarms are still common.** About 1 in 5 to 2 in 5 searches for
+someone on no list still get an alert, almost always a true namesake: same
+given and family name, similar age, same sex, and often the same district.
+No matcher can tell those apart from names and ages alone, which is why
+every match says "possible match, confirm in person", why the check
+question comes before any reveal, and why the app never says anyone is
+dead.
+
+**What the rule costs, and why the numbers flatter it:**
+
+* **Ages.** In the made-up data a listed person's age on a list is never
+  more than 7 years from the age the family gives, so holding back matches
+  more than 15 years off costs nothing here. On real lists ages are guesses
+  and digits are misread (१/९, ३/५), so some right people will be held
+  back. A family that gets no alert can still ask at a desk.
+* **A different given name with the same family name is held back.** This
+  stops "Pasang Tamang" alerting on "Dipak Tamang", but a nickname, or a
+  different name at home, also gets held back. Abbreviated family names
+  (KC for Khatri Chhetri) are not understood.
+* **Home area is only a loose signal.** Place text is too varied (a ward on
+  one list, only the state on another, Madras for Chennai) to count as a
+  clear conflict, so a namesake from another district is held back only
+  when the age is also off. A few common short forms (Trichy, Madras,
+  Banaras) are known; most are not.
+* The searches and the lists come from the same generator, so real-world
+  spelling drift may be worse than what we modelled.
 
 Other matching limits:
 

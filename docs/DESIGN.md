@@ -65,9 +65,9 @@ Rasuwa, Nepal, and uses only made-up people.
    Hindi, Tamil, English, Chinese, printed Telugu, Tibetan), results in
    [LIMITATIONS.md](LIMITATIONS.md). Still to do: real handwritten name
    lists, Telugu handwriting, and a run through the app's own pipeline.
-4. Reduce false alarms for people who are on no list (see
-   [LIMITATIONS.md](LIMITATIONS.md)) without losing the right person in the
-   demo story.
+4. Done in part: false alarms for people on no list cut from 16 of 20 to 8
+   of 20 (and to 33 of 160 on fresh made-up data), without losing the right
+   person; see [LIMITATIONS.md](LIMITATIONS.md#matching).
 5. Record the demo video from [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 
 ### Rules for any change
@@ -227,6 +227,11 @@ own:
 
 * Below the threshold (0.7, and a name similarity under 0.7 caps the score):
   a non-match, never shown.
+* Held back: the name is similar, but nothing else the searcher gave agrees
+  with the list, or something clearly disagrees (an age more than 15 years
+  off, a different sex, a typed name part with no partner on the list, or
+  age and home area both loosely off). Its score is capped below the
+  threshold, so it is never shown or alerted.
 * At or above it: a possible match, shown in a band (`strong`, `medium`,
   `weak`) with its "why" lines.
 * Confirmed: only by a person, in person, at the ward desk, Red Cross or
@@ -242,8 +247,8 @@ Names are the hard part. Work on Indian datasets shows that one Devanagari
 name becomes several Latin spellings ("Bhairoo", "Bheru") and that standard
 fuzzy matching built for Latin script gives many false matches on them
 [55]. That is why Diyo compares sound keys after transliteration rather
-than raw strings, and why it reports false alarms (16 of 20 searches for
-people on no list still showed a possible match) instead of only the demo
+than raw strings, and why it reports false alarms (8 of 20 searches for
+people on no list still show a possible match) instead of only the demo
 that works.
 
 Numbers in square brackets refer to [SOURCES.md](SOURCES.md). Research by

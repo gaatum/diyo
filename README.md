@@ -153,8 +153,8 @@ read 100% of names on 120 rows and 94% on 48 very poor rows
 kinder than real handwriting.
 
 Matching: on 91 made-up family searches for listed people, the right person
-ranked first 89 times (`python eval/match_eval.py`). Namesakes are common, so
-searches for people on no list often still find a possible match; see
+ranked first 89 times (`python eval/match_eval.py`). Namesakes are common:
+8 of 20 searches for people on no list still find a possible match; see
 [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Run it
