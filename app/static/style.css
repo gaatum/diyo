@@ -606,16 +606,14 @@ button.secondary:disabled,button.secondary:disabled:hover{background:var(--surfa
 .filtering .case.hit{opacity:1;border-color:var(--ochre);transform:translateY(-2px)}
 .case-uses span.on{background:var(--soot);color:var(--on-soot)}
 .uses-status{font-size:var(--fs-small);color:var(--muted);margin:var(--s3) 0 0;min-height:1.4em}
-.coach-target{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 8px rgba(238,188,74,.3);animation:coach-pulse 1.6s ease-in-out infinite}
 @keyframes coach-pulse{50%{box-shadow:0 0 0 14px rgba(238,188,74,.12)}}
-@media(prefers-reduced-motion:reduce){.coach-target{animation:none}}
 .coach-tip{position:absolute;z-index:60;max-width:min(20rem,calc(100vw - 16px));padding:10px 14px;border-radius:10px;background:#2e1d14;color:#fdf6e3;font-size:.95rem;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.3);border:2px solid var(--gold)}
 .coach-tip::before{content:"";position:absolute;top:-6px;left:18px;width:12px;height:12px;background:#2e1d14;transform:rotate(45deg)}
 .coach-tip p{margin:0 0 6px;font-weight:600}
 .coach-skip{background:none;border:0;padding:0;color:#eebc4a;font-size:.85rem;text-decoration:underline;cursor:pointer;min-height:0}
 .coach-tip.nudge{animation:coach-nudge .5s ease-out}
 @keyframes coach-nudge{0%{transform:translateY(10px);opacity:0}60%{transform:translateY(-3px);opacity:1}100%{transform:none}}
-.coach-spot{position:absolute;z-index:55;border-radius:12px;pointer-events:none;box-shadow:0 0 0 200vmax rgba(15,10,8,.68);transition:left .25s ease-out,top .25s ease-out,width .25s ease-out,height .25s ease-out}
-@media(prefers-reduced-motion:reduce){.coach-tip.nudge{animation:none}.coach-spot{transition:none}}
+.coach-spot{position:absolute;z-index:55;border-radius:12px;pointer-events:none;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(238,188,74,.3);animation:coach-pulse 1.6s ease-in-out infinite;transition:left .25s ease-out,top .25s ease-out,width .25s ease-out,height .25s ease-out}
+@media(prefers-reduced-motion:reduce){.coach-tip.nudge{animation:none}.coach-spot{transition:none;animation:none}}
 .bulk-check{flex-basis:100%;margin:6px 0 0;display:flex;gap:8px;flex-wrap:wrap}
 .bulk-check button{font-size:.9rem;padding:6px 12px;min-height:0}
