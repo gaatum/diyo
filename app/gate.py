@@ -34,14 +34,6 @@ NEXT_STEP = {
     "unidentified": "Ask the staff at {site}. Bring someone with you if you can",
 }
 
-# common short forms people type for places (lower case, Latin)
-PLACE_ALIASES = {
-    "trichy": "tiruchirappalli tiruchi", "tiruchi": "tiruchirappalli", "tiruchy": "tiruchirappalli tiruchi",
-    "tiruchirappalli": "tiruchi trichy", "tiruchirapalli": "tiruchi trichy",
-    "ktm": "kathmandu", "kathmandu valley": "kathmandu",
-    "madras": "chennai", "bezawada": "vijayawada", "rajahmundry": "rajamahendravaram",
-}
-
 QUESTIONS = {
     "place": "What is their home village, town or ward?",
     "age": "About how old are they?",
@@ -137,19 +129,11 @@ def public_view(row):
     return view
 
 
-def _expand_place(text):
-    t = (text or "").strip().lower()
-    for short, full in PLACE_ALIASES.items():
-        if short in t:
-            t = t + " " + full
-    return t
-
-
 def answer_ok(field, answer, row):
     if field is None:
         return True
     if field == "place":
-        s = match.place_similarity(_expand_place(answer), row["r_place"])
+        s = match.place_similarity(answer, row["r_place"])
         return s is not None and s >= 0.75
     if field == "age":
         a, b = match.parse_age(answer), match.parse_age(row["r_age"])

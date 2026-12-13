@@ -14,6 +14,7 @@ import unicodedata
 from indic_transliteration import sanscript
 from indic_transliteration.sanscript import transliterate
 from rapidfuzz import fuzz
+from rapidfuzz.distance import Levenshtein
 
 SCRIPT_RANGES = {
     "deva": (0x0900, 0x097F),
@@ -64,6 +65,7 @@ RULES = [
     (r"(.)\1+", r"\1"),
     (r"(?<=[^aeiu ])a\b", ""),  # drop final schwa: rama -> ram, lama -> lam
     (r"(?<=[^aeiuy ])u\b", "u"),
+    (r"mh\b", "n"),  # Devanagari anusvara: simh (सिंह) -> sin, as Singh
 ]
 
 
@@ -102,10 +104,19 @@ def key(text):
 
 def name_similarity(query, candidate):
     """0..1 similarity between a searched name and a listed name, plus notes."""
+    score, notes, _ = _name_match(query, candidate)
+    return score, notes
+
+
+def _name_match(query, candidate):
+    """Like name_similarity, plus the agreement of the weakest name part typed.
+
+    The weakest part matters because a shared family name (Tamang, Lama,
+    Pariyar) can make two different people look alike on average."""
     q, qi, qs = tokens(query)
     c, ci, cs = tokens(candidate)
     if not q or not c:
-        return 0.0, ["name could not be read"]
+        return 0.0, ["name could not be read"], 0.0
     notes = []
     # each query token finds its best partner among candidate tokens
     per = []
@@ -124,7 +135,28 @@ def name_similarity(query, candidate):
         score *= 0.8
     if ci:
         notes.append("the list gives an initial (often the father's name), ignored for matching")
-    return score, notes
+    weakest = min((_part_agreement(qt, c) for qt in q if len(qt) > 2), default=score) if len(q) > 1 else score
+    return score, notes, weakest
+
+
+def _consonants(text):
+    return re.sub(r"[aeiouy]", "", text)
+
+
+def _part_agreement(part, candidate_parts):
+    """How well one typed name part is found on the list.
+
+    Allows one changed letter (Rao / Rav), changed vowels (Poudel / Paudyal)
+    and compound names written as one word on the list (Dil Kumar / Dilkumar)."""
+    best = max(fuzz.ratio(part, ct) for ct in candidate_parts) / 100.0
+    for ct in candidate_parts:
+        if Levenshtein.distance(part, ct) <= 1 or part in ct:
+            return 1.0
+        # vowels drift most between spellings (Poudel / Paudyal)
+        a, b = _consonants(part), _consonants(ct)
+        if len(a) >= 3 and Levenshtein.distance(a, b) <= 1 and fuzz.ratio(part, ct) >= 60:
+            best = max(best, MIN_NAME_PART)
+    return best
 
 
 def label(script):
@@ -150,11 +182,30 @@ def norm_sex(value):
     return SEX_WORDS.get(str(value).strip().lower().rstrip("."))
 
 
+# common short or old forms of place names (lower case, Latin)
+PLACE_ALIASES = {
+    "trichy": "tiruchirappalli tiruchi", "tiruchi": "tiruchirappalli", "tiruchy": "tiruchirappalli tiruchi",
+    "trichi": "tiruchirappalli tiruchi",
+    "tiruchirappalli": "tiruchi trichy", "tiruchirapalli": "tiruchi trichy",
+    "ktm": "kathmandu", "kathmandu valley": "kathmandu",
+    "madras": "chennai", "chennai": "madras", "bezawada": "vijayawada", "rajahmundry": "rajamahendravaram",
+    "banaras": "varanasi", "benares": "varanasi", "varanasi": "banaras",
+}
+
+
+def expand_place(text):
+    t = (text or "").strip().lower()
+    for short, full in PLACE_ALIASES.items():
+        if short in t:
+            t = t + " " + full
+    return t
+
+
 def place_similarity(query, candidate):
     if not query or not candidate:
         return None
-    q = key(query)
-    c = key(candidate)
+    q = key(expand_place(query))
+    c = key(expand_place(candidate))
     if not q or not c:
         return None
     # best agreement between any one place word typed and any one on the list
@@ -165,6 +216,13 @@ def place_similarity(query, candidate):
 WEIGHTS = {"name": 0.6, "age": 0.15, "sex": 0.1, "place": 0.15}
 THRESHOLD = 0.7
 MIN_NAME = 0.7
+# Below this, one typed name part (often the given name) has no partner on the list.
+MIN_NAME_PART = 0.7
+# Below this the home area only loosely agrees. Place text varies too much
+# (a ward on one list, only the state on another) to count as a clear conflict.
+PLACE_LOOSE = 0.6
+# Score given to a match that has a conflict or no support: shown nowhere, never alerted.
+HELD_BACK = 0.65
 
 
 def score(search, record):
@@ -172,17 +230,26 @@ def score(search, record):
 
     Returns (total 0..1, parts) where parts explain each component in terms of
     what the searcher typed, so the explanation itself leaks nothing new.
+
+    A match reaches alert level only if, besides a similar name, at least one
+    other detail the searcher gave agrees with the list and none clearly
+    disagrees. Namesakes are common (Selvam, Pasang Tamang), so a name alone
+    is not enough to tell a family "this may be them".
     """
     parts = []
     total_w = 0.0
     total = 0.0
 
-    ns, notes = name_similarity(search["name"], record["name"])
-    parts.append({"field": "name", "score": round(ns, 2),
-                  "text": f"name sounds {'very ' if ns > 0.9 else ''}similar to what you typed ({round(ns * 100)}%)",
-                  "notes": notes})
+    ns, notes, weakest = _name_match(search["name"], record["name"])
+    name_part = {"field": "name", "score": round(ns, 2),
+                 "text": f"name sounds {'very ' if ns > 0.9 else ''}similar to what you typed ({round(ns * 100)}%)",
+                 "notes": notes}
+    parts.append(name_part)
     total += WEIGHTS["name"] * ns
     total_w += WEIGHTS["name"]
+    conflicts = []
+    if weakest < MIN_NAME_PART:
+        conflicts.append("only part of the name agrees, for example the family name")
 
     sa, ra = parse_age(search.get("age")), parse_age(record.get("age"))
     if sa is not None and ra is not None:
@@ -196,6 +263,8 @@ def score(search, record):
                       "notes": ["ages on lists are often estimates, and digits are the hardest part to read from photos"] if d > 3 else []})
         total += WEIGHTS["age"] * s
         total_w += WEIGHTS["age"]
+        if s == 0.0:
+            conflicts.append("the age is more than 15 years from what you gave")
 
     ss, rs = norm_sex(search.get("sex")), norm_sex(record.get("sex"))
     if ss and rs:
@@ -203,6 +272,8 @@ def score(search, record):
         parts.append({"field": "sex", "score": s, "text": "sex matches" if s else "sex does not match", "notes": []})
         total += WEIGHTS["sex"] * s
         total_w += WEIGHTS["sex"]
+        if not s:
+            conflicts.append("the sex is different from what you gave")
 
     ps = place_similarity(search.get("place"), record.get("place"))
     if ps is not None:
@@ -216,6 +287,18 @@ def score(search, record):
     # a poor name match cannot be rescued by the other fields
     if ns < MIN_NAME:
         final = min(final, ns)
+    # two loose disagreements together count as one clear one
+    loose = [p for p in parts if (p["field"] == "age" and 0 < p["score"] < 0.7)
+             or (p["field"] == "place" and p["score"] < PLACE_LOOSE)]
+    if len(loose) >= 2:
+        conflicts.append("both the age and the home area are some way off from what you gave")
+    # Sex agrees half the time by chance, so it counts as support only when
+    # neither age nor home area could be compared.
+    compared = [p for p in parts if p["field"] in ("age", "place")] or [p for p in parts if p["field"] == "sex"]
+    support = [p for p in compared if p["score"] >= 0.7]
+    if conflicts or not support:
+        final = min(final, HELD_BACK)
+        name_part["notes"] = notes + (conflicts or ["nothing you gave besides the name agrees with the list"])
     return round(final, 3), parts
 
 
