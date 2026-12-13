@@ -81,6 +81,18 @@ Sources 1 to 17 were found and opened by the team on 12 Dec 2026. Sources 18 to 
 56. ICRC, Family Links Network Code of Conduct on Data Protection, version 2.0, 2024. https://www.icrc.org/sites/default/files/2025-08/241972_RFL_Code_of_Conduct_on_Data_Protection_V2_en.pdf
 57. ICRC, Handbook on Data Protection in Humanitarian Action, 2nd ed., 2020. https://www.icrc.org/en/publication/430501-handbook-data-protection-humanitarian-action-second-edition
 
+## Beyond Nepal (checked 13 Dec 2026)
+
+Numbered 44 to 50 on the research page. Used in its "Beyond Nepal" section, to show the same list-joining problem outside Nepal.
+
+58. William Christou, [Syrians turn to social media to find relatives after earthquake](https://www.newarab.com/news/syrians-turn-social-media-find-relatives-earthquake), The New Arab, 14 Feb 2023. Telegram groups swapping photos and lists of names.
+59. [Wayanad landslide: preliminary list of 138 persons compiled](https://www.deccanchronicle.com/nation/wayanad-landslide-preliminary-list-of-138-persons-compiled-1814844), Deccan Chronicle, 7 Aug 2024. Draft list from ration cards and voter lists, minus people in camps, with relatives or in hospital.
+60. [Sudan: the human cost of three years of war](https://www.icrc.org/en/news-release/sudan-human-cost-three-years-war), ICRC, 13 Apr 2026. Over 11,000 missing-person cases, up more than 40% in a year.
+61. [Mexico says a third of 130,000 missing people might be alive](https://wtop.com/world/2026/03/mexico-says-a-third-of-130000-missing-people-might-be-alive-fueling-criticisms-by-families/), AP via WTOP, 27 Mar 2026. 40,367 (about 31%) showed activity in government records; some reported two or three times.
+62. [In limbo: poor identification of the missing](https://www.iom.int/news/limbo-poor-identification-missing-leaves-bereaved-families-mediterranean-migrants), IOM GMDAC, 14 Jun 2019. Net identification about 22% in Italy and Malta, 1990 to 2013; no central place for families to report.
+63. [#everynamecounts](https://arolsen-archives.org/en/participate/everynamecounts/), Arolsen Archives. Handwritten card files that OCR cannot read; each document entered by three volunteers.
+64. [Refugee integration outcomes data linkage pilot](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/methodologies/refugeeintegrationoutcomesriodatalinkagepilot), ONS (UK). Linkage rules built around Arabic naming conventions.
+
 ## Others working on this
 
 See [RELATED_WORK.md](RELATED_WORK.md).
