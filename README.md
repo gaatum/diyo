@@ -265,6 +265,34 @@ needed). Reading test: `eval/score.py`, `eval/run_vision.py`. Matching test:
 * Face-matching tools (NLM ReUnite/FaceMatch, IBM long-way-home): photos of
   people, not lists.
 
+## AI tools we used
+
+We used AI tools while building Diyo, and Diyo uses one when it runs. Here is
+what was used, and where.
+
+**While building**
+
+- **Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic), through Claude Code**
+  helped write the app code, tests, the dataset generator, the evaluation
+  scripts, the docs and the research summaries. We chose the problem, made the
+  design decisions, checked the sources and tested the app ourselves.
+- **Claude vision** read the list images in the reading tests in `eval/`.
+- **Demo video:** cut with ffmpeg (commands written with Claude's help), and
+  voice takes were found with a local Whisper model. The voices are our own.
+
+**Inside the app**
+
+- **Reading list photos:** a Claude vision model (`SCAN_MODEL`, default
+  `claude-opus-5-5`) reads each row as a draft, and a person checks every row
+  before it is published. Without an API key and outside demo mode, Tesseract
+  OCR is the fallback.
+  The public demo runs no model: its two sample lists use stored readings.
+- **Optional second reader:** Google Cloud Vision can read a list a second time
+  so rows where the two readings differ are flagged for the contributor. It is
+  off unless a key and a separate code are set.
+- **Matching names** across scripts and spellings is our own code
+  (`app/match.py`), not an AI model.
+
 ## License
 
 License: MIT. See [LICENSE](LICENSE).
