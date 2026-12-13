@@ -282,9 +282,15 @@ button.secondary:disabled,button.secondary:disabled:hover{background:var(--surfa
 .hero{background:var(--soot);color:var(--on-soot);overflow-x:clip}
 .hero-inner{max-width:60rem;margin:0 auto;padding:var(--s6) var(--s4) clamp(56px,8vw,96px);text-align:center}
 .hero-lamp{position:relative;width:clamp(120px,15vw,190px);margin:0 auto var(--s4)}
-.hero-lamp::before{content:"";position:absolute;left:50%;top:42%;width:240%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--gold) 32%,transparent) 0%,color-mix(in oklab,var(--gold) 10%,transparent) 45%,transparent 100%);animation:lamp-up 500ms var(--ease) both;pointer-events:none}
+.hero-lamp::before{content:"";position:absolute;left:50%;top:42%;width:240%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--gold) 32%,transparent) 0%,color-mix(in oklab,var(--gold) 10%,transparent) 45%,transparent 100%);animation:lamp-up 500ms var(--ease) both,lamp-breathe 3.2s ease-in-out 500ms infinite alternate;pointer-events:none}
 .hero-lamp svg{position:relative;display:block;width:100%;height:auto}
-@keyframes lamp-up{from{opacity:0}to{opacity:1}} /* the light comes up once; it never flickers */
+@keyframes lamp-up{from{opacity:0}to{opacity:1}} /* the light comes up once */
+@keyframes lamp-breathe{from{opacity:1;scale:1}to{opacity:.45;scale:1.14}} /* then breathes slowly; never flickers */
+
+/* Landing only: a small warm light follows the pointer over the dark top of the page (site.js).
+   Fine pointers only; off with reduced motion. */
+.cursor-light{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50;mix-blend-mode:screen}
+@media(hover:none),(pointer:coarse){.cursor-light{display:none}}
 .eyebrow{color:var(--on-soot-muted);font-size:var(--fs-small);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:0}
 .hero h1{color:var(--on-soot);font-size:clamp(2.3rem,5.2vw,4.1rem);line-height:1.04;letter-spacing:-.015em;margin:var(--s3) auto var(--s4);max-width:20ch}
 .hero-lead{color:var(--on-soot-muted);font-size:clamp(1.06rem,1.4vw,1.2rem);max-width:38rem;margin:0 auto}

@@ -128,13 +128,14 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
 
 ## Motion
 
-Quick, once, and only where it says something. Nothing loops.
+Quick, once, and only where it says something. The only loops are two slow, faint ones in the landing hero (below); nothing else loops.
 
 | What | How | Time |
 |---|---|---|
 | Hover and press colors | color, background, border | 150ms |
 | Landing sections entering view | opacity and 8px rise, once (`site.js` IntersectionObserver), 60ms stagger | 250ms |
-| The hero lamp's light | fades up once on load | 500ms |
+| The hero lamp's light | fades up once on load, then breathes (opacity 1 to 0.45, scale 1 to 1.14) | 500ms, then 3.2s each way |
+| Pointer light (landing hero and header) | a small flame drawn on a canvas follows a mouse over the dark top of the page. Its base is pulled to the pointer by a damped spring, so it trails, overshoots slightly and leans when moved. Soft particles leave the base, rise, drift, cool from yellow to red and fade, over a wide, faint warm glow that flickers only gently, so the light stays soft rather than bright. Hidden over the search box, on touch screens and with reduced motion; the loop stops when the flame has faded | about 1s fade in and out |
 | Match cards | fade and 6px rise, 60ms stagger | 200ms |
 | Confidence meter | fills from the left (`transform: scaleX`) | 300ms |
 | The revealed row crop | unrolls like a paper slip (`clip-path`) | 300ms |
@@ -142,7 +143,7 @@ Quick, once, and only where it says something. Nothing loops.
 - Easing: `cubic-bezier(0.2, 0, 0, 1)` (ease-out) throughout.
 - Content is never hidden without JS: the hidden-until-revealed state only applies once `site.js` has added `js-reveal` to `<html>`.
 - `prefers-reduced-motion: reduce` turns all of it off, including smooth scrolling.
-- The flame itself never flickers or moves.
+- The flame itself never flickers or moves. It sits on the wick, in front of the bowl's rim.
 
 ## Iconography
 
@@ -207,6 +208,7 @@ Adapter: plain CSS custom properties in `app/static/style.css` (no build step, m
 
 ## Changelog
 
+- 2026-12-13: The hero flame now sits in front of the bowl's rim (it read as behind it). The hero lamp's light breathes slowly, and a small pulsing light follows the mouse over the dark top of the landing page, at the user's request; both are off with reduced motion.
 - 2026-12-13 (round 3): Search-first redesign. The landing hero is now a centred lamp, title and one search bar that runs the search on `search.html`; How it works became a path ending in the flame; the facts moved into a soot panel and privacy and related work into cards on one paper sheet laid over the hero. The search page moved its form into a soot band at the top with results in one column below. Match cards got a confidence ring and ticked reasons. Phones got a bottom tab bar. The focus ring got a dark outline for contrast on paper.
 - 2026-12-12 (round 2): A short landing page with the "Lamplit evening" hero and a button straight to the app; search moved to `search.html`. Split layouts on wide screens for search, watch, volunteer and about, because one narrow column left laptops mostly empty. Paper grain, sand and terracotta bands, and quick one-time motion. Gold rule extended to the hero lamp only.
 - 2026-12-12: First version. "Clay, not flame" chosen over the festive red/orange/gold diya palette, a notice-board look and a cool slate look, because it keeps the diya meaning without reading as a celebration.
