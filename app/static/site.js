@@ -108,6 +108,9 @@
           target.classList.add('coach-target');
           tipText.textContent = step.text;
           tip.classList.remove('nudge'); void tip.offsetWidth; tip.classList.add('nudge');
+          // Dim the rest of the page for a moment when a new click is asked for, then let it go.
+          spot.classList.remove('flash');
+          if (!step.hold) { void spot.offsetWidth; spot.classList.add('flash'); }
           var r0 = target.getBoundingClientRect();
           if (r0.top < 0 || r0.bottom > window.innerHeight) target.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
         }

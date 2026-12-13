@@ -617,3 +617,6 @@ button.secondary:disabled,button.secondary:disabled:hover{background:var(--surfa
 @media(prefers-reduced-motion:reduce){.coach-tip.nudge{animation:none}.coach-spot{transition:none;animation:none}}
 .bulk-check{flex-basis:100%;margin:6px 0 0;display:flex;gap:8px;flex-wrap:wrap}
 .bulk-check button{font-size:.9rem;padding:6px 12px;min-height:0}
+.coach-spot.flash{animation:coach-dim 1.4s ease-in-out}
+@keyframes coach-dim{0%{box-shadow:0 0 0 200vmax rgba(15,10,8,0)}20%,65%{box-shadow:0 0 0 200vmax rgba(15,10,8,.6)}100%{box-shadow:0 0 0 200vmax rgba(15,10,8,0)}}
+@media(prefers-reduced-motion:reduce){.coach-spot.flash{animation:none}}
