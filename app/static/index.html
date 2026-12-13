@@ -12,43 +12,39 @@
       <h1 id="hero-h">Find someone named on a posted list</h1>
       <p class="hero-lead">Volunteers photograph the paper lists taped to hospital, camp and ward walls. Families search them in Nepali, Tamil, Telugu or English, safely, long after the news crews have gone.</p>
       <div class="hero-actions">
-        <a class="btn btn-lamp" href="search.html">Search for someone</a>
-        <a class="btn btn-ghost" href="scan.html">I'm a volunteer</a>
+        <a class="btn" href="search.html">Search for someone</a>
+        <a class="btn secondary" href="scan.html">I'm a volunteer</a>
       </div>
       <p id="demo-counts" class="hero-counts" hidden><span id="count-postings">0</span> lists · <span id="count-records">0</span> names · <span id="count-sites">0</span> sites, all made up for this demo</p>
     </div>
-    <div class="hero-lamp" aria-hidden="true">
-      <svg viewBox="0 0 200 165" focusable="false">
-        <path d="M100 14C114 36 124 52 124 70a24 24 0 0 1-48 0c0-18 10-34 24-56z" fill="#eebc4a"/>
-        <path d="M100 44c7 11 11 18 11 27a11 11 0 0 1-22 0c0-9 4-16 11-27z" fill="#fdedc9"/>
-        <path d="M100 91v9" stroke="#3a2418" stroke-width="3" stroke-linecap="round"/>
-        <path d="M20 100h160c-4 32-38 52-80 52S24 132 20 100z" fill="#a5502f"/>
-        <path d="M40 118q6 6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7d3a20" stroke-width="2" stroke-linecap="round"/>
-        <path d="M58 133h84" stroke="#7d3a20" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 7"/>
-        <ellipse cx="100" cy="100" rx="80" ry="9" fill="#c46b43"/>
-        <ellipse cx="100" cy="100" rx="69" ry="5.5" fill="#2e1d14"/>
-        <path d="M80 151h40l6 9H74z" fill="#8a3f24"/>
-      </svg>
-    </div>
+    <figure class="hero-sheet">
+      <div class="sheet" lang="ne">
+        <p class="sheet-title">वडा कार्यालय — सूचना</p>
+        <div class="sheet-row sheet-head" aria-hidden="true"><span>क्र.सं.</span><span>नाम</span><span>उमेर</span><span>ठेगाना</span></div>
+        <div class="sheet-row sheet-hidden" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="sheet-row sheet-hidden" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="sheet-row sheet-found"><span>५</span><span>छिरिङ तामाङ</span><span>५८</span><span>रसुवा-४</span></div>
+        <div class="sheet-row sheet-hidden" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="sheet-row sheet-hidden" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <figcaption>A made-up ward notice. A family sees only the one matching line, and only after a question only family would know.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section section-sand" aria-labelledby="how-h">
+<section class="section" aria-labelledby="how-h">
   <div class="section-inner">
     <h2 id="how-h" data-reveal>How it works</h2>
     <ol class="steps">
       <li data-reveal>
-        <svg viewBox="0 0 48 48" aria-hidden="true" class="line-art"><rect x="5" y="5" width="24" height="32" rx="1.5"/><path d="M10 12h14M10 17h14M10 22h10M10 27h12"/><rect x="25" y="16" width="18" height="28" rx="3" class="fill-band"/><circle cx="34" cy="25" r="3.5" class="accent"/><path d="M31 39h6"/></svg>
         <h3>A volunteer photographs a list</h3>
         <p>One phone, one photo of the sheet on the wall. A vision model reads each row in the script it was written in, and a volunteer checks it against the photo.</p>
       </li>
       <li data-reveal>
-        <svg viewBox="0 0 48 48" aria-hidden="true" class="line-art"><rect x="6" y="8" width="7" height="7" rx="1.5"/><path d="M17 11.5h25"/><rect x="6" y="20.5" width="7" height="7" rx="1.5"/><path d="M17 24h25"/><rect x="6" y="33" width="7" height="7" rx="1.5"/><path d="M17 36.5h18"/><path d="M7.5 11.5l2 2 3.5-4M7.5 24l2 2 3.5-4" class="accent"/></svg>
         <h3>A person checks every row</h3>
         <p>The volunteer compares each row with the photo and fixes it. Nothing is published until every row is ticked.</p>
       </li>
       <li data-reveal>
-        <svg viewBox="0 0 48 48" aria-hidden="true" class="line-art"><path d="M6 12h22M6 19h16M6 37h20"/><rect x="4" y="24" width="30" height="8" rx="1.5" class="accent"/><path d="M8 28h20" class="accent"/><path class="flame" d="M41 21c2 3 3.5 5 3.5 7a3.5 3.5 0 0 1-7 0c0-2 1.5-4 3.5-7z"/></svg>
         <h3>A family finds the one line</h3>
         <p>Names match across scripts and spellings. A saved search checks every new list, and shows only the matching line, after a question only family would know.</p>
       </li>
@@ -56,7 +52,7 @@
   </div>
 </section>
 
-<section class="section section-clay" aria-labelledby="after-h">
+<section class="section section-facts" aria-labelledby="after-h">
   <div class="section-inner">
     <h2 id="after-h" data-reveal>After the headlines</h2>
     <p class="section-lead" data-reveal>On 2 December 2026 Nepal declared 3,915 missing people dead. It was the last big headline about the flood. For many families the search is not over, and the lists are coming down from the walls.</p>
@@ -69,7 +65,7 @@
   </div>
 </section>
 
-<section class="section section-paper" aria-label="Privacy and related work">
+<section class="section" aria-label="Privacy and related work">
   <div class="section-inner two-col">
     <div data-reveal>
       <h2>Built to protect the people on the lists</h2>
