@@ -2,6 +2,8 @@
 
 Order of engines: cache (known seed image) -> vision model (needs
 ANTHROPIC_API_KEY) -> Tesseract (offline fallback, poor accuracy).
+A new (not cached) photo can also be read by an optional second reader
+(app/second_reader.py); rows where the two disagree are marked unclear.
 """
 import base64
 import csv
@@ -358,7 +360,40 @@ def _tesseract(image_bytes, im, hint_script, extra_warning=None):
 
 # ---------------------------------------------------------------- public
 
-def extract_rows(image_bytes: bytes, hint_script: str | None = None) -> dict:
+def _with_second_reader(out, im, hint_script):
+    from . import second_reader
+    hints = {"tam": ["ta"], "tamil": ["ta"], "tel": ["te"], "telugu": ["te"],
+             "latn": ["en"], "latin": ["en"]}.get((hint_script or "").lower(), ["ne"])
+    try:
+        reading = second_reader.read(im, hints)
+    except second_reader.SecondReaderError as e:
+        out["warnings"].append(str(e))
+        return out
+    n = second_reader.compare(out["rows"], reading)
+    out["second_reader"] = "google-vision"
+    named = sum(1 for r in out["rows"] if "second_agrees" in r)
+    if n:
+        out["warnings"].append(f"A second reader disagreed with the name on {n} of {named} rows; "
+                               "those names are marked unclear. Check them against the photo.")
+    elif named:
+        out["warnings"].append(f"A second reader agreed with all {named} names. "
+                               "Still check every row: both readers can make the same mistake.")
+    return out
+
+
+def _first_reading(image_bytes, im, hint_script):
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        try:
+            return _vision(image_bytes, im, hint_script)
+        except ExtractError as e:
+            if tesseract_available():
+                return _tesseract(image_bytes, im, hint_script, extra_warning=f"{e} Falling back to Tesseract.")
+            raise
+    return _tesseract(image_bytes, im, hint_script, extra_warning="no API key: used Tesseract, expect many errors")
+
+
+def extract_rows(image_bytes: bytes, hint_script: str | None = None, second_reader: bool = False) -> dict:
+    """second_reader: the caller has checked that this request may use it."""
     if not image_bytes:
         raise ExtractError("No photo was received.")
     cached = _cache_lookup(image_bytes)
@@ -369,11 +404,7 @@ def extract_rows(image_bytes: bytes, hint_script: str | None = None) -> dict:
         # small server. Only the sample lists (served from the cache above) work.
         raise ExtractError(DEMO_NO_READER)
     im = _open(image_bytes)
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        try:
-            return _vision(image_bytes, im, hint_script)
-        except ExtractError as e:
-            if tesseract_available():
-                return _tesseract(image_bytes, im, hint_script, extra_warning=f"{e} Falling back to Tesseract.")
-            raise
-    return _tesseract(image_bytes, im, hint_script, extra_warning="no API key: used Tesseract, expect many errors")
+    out = _first_reading(image_bytes, im, hint_script)
+    if second_reader and out["rows"]:
+        out = _with_second_reader(out, im, hint_script)
+    return out

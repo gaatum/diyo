@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps
 
-from . import db, gate, match
+from . import db, gate, match, second_reader
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
@@ -111,7 +111,7 @@ def clean_query(body):
 @app.post("/api/scan")
 def scan(photo: UploadFile = File(...), site: str = Form(...), list_type: str = Form(...),
          photo_date: str = Form(""), hint_script: str = Form(""),
-         x_volunteer_code: str = Header(None)):
+         x_volunteer_code: str = Header(None), x_second_reader_code: str = Header(None)):
     # A plain (not async) route: FastAPI runs it off the event loop, so a slow
     # read never blocks other requests or the health check.
     require_volunteer(x_volunteer_code)
@@ -125,7 +125,8 @@ def scan(photo: UploadFile = File(...), site: str = Form(...), list_type: str = 
     except ImportError:
         raise HTTPException(503, "Extraction is not installed on this server")
     try:
-        result = extract.extract_rows(data, hint_script or None)
+        result = extract.extract_rows(data, hint_script or None,
+                                      second_reader=second_reader.authorised(x_second_reader_code))
     except extract.ExtractError as e:
         raise HTTPException(422, str(e))
     except Exception:  # noqa: BLE001
@@ -141,6 +142,32 @@ def scan(photo: UploadFile = File(...), site: str = Form(...), list_type: str = 
     img.save(path, "JPEG", quality=90)
     db.execute("UPDATE postings SET photo_path=? WHERE id=?", (path, pid))
     return {"posting_id": pid, "extraction": result, "photo_url": f"/api/postings/{pid}/photo"}
+
+
+@app.post("/api/second-reader/read")
+def second_reader_read(request: Request, photo: UploadFile = File(...), hint: str = Form("ne"),
+                       x_second_reader_code: str = Header(None)):
+    """Text from the second reader alone, for testing it. Nothing is stored."""
+    rate_limit(request, "second", 60, 3600)
+    if not second_reader.authorised(x_second_reader_code):
+        raise HTTPException(403, "The second reader is not available")
+    data = photo.file.read(MAX_PHOTO_BYTES + 1)
+    if not data or len(data) > MAX_PHOTO_BYTES:
+        raise HTTPException(400, "Photo missing or larger than 15 MB")
+    from . import extract
+    if extract._cache_lookup(data) is not None:
+        raise HTTPException(400, "This is a stored demo list; it is not read again")
+    try:
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
+        im.load()
+    except Exception:  # noqa: BLE001
+        raise HTTPException(422, "That file could not be read as a photo.")
+    hints = [h for h in hint.split(",") if h.strip()][:3] or ["ne"]
+    try:
+        reading = second_reader.read(im, hints)
+    except second_reader.SecondReaderError as e:
+        raise HTTPException(503, str(e))
+    return {"text": reading["text"], "usage": second_reader.usage()}
 
 
 @app.get("/api/samples")
@@ -264,7 +291,8 @@ def stats():
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "vision": bool(os.environ.get("ANTHROPIC_API_KEY")), "demo": DEMO_MODE}
+    return {"ok": True, "vision": bool(os.environ.get("ANTHROPIC_API_KEY")), "demo": DEMO_MODE,
+            "second_reader": second_reader.configured()}
 
 
 if DEMO_MODE and os.path.isdir(SAMPLES):
