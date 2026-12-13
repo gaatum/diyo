@@ -141,7 +141,15 @@ What it does not do:
   them; a quota set in the Google Cloud console is the limit that holds.
 - Without a box for a row, it only checks that the name appears somewhere in
   the photo's text, which is a much weaker check.
-- How often it catches a wrong row has not been measured yet on real lists.
+- Tested on the same 44 real handwritten Nepali lines as the table above
+  (public dataset, noisy labels, 191 words). Google Vision read about as well
+  as the vision model, not better: character error 35% vs 30%, words found
+  51% vs 47%, whole lines exact 5 vs 6. Used as a check on the vision model's
+  words, a disagreement pointed at a wrong word 38 times and at a right word
+  5 times (88% of flags were real), but it caught only half (38 of 74) of the
+  wrong words. Both readers made some of the same mistakes, for example both
+  read the same wrong first name on one line. 44 lines is a small sample, and
+  it has not been tested on real wall lists.
 
 ## Matching
 
