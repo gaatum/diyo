@@ -29,21 +29,30 @@ the app's demo data is built from them.
 | L03_rescue_camp_typed.png | Rescue camp register | Latin, typed | Uneven typewriter ink, upper case, romanisation drift (VEMULLA, REDY) |
 | L04_teaching_hospital_angled_photo.jpg | Hospital admissions | Devanagari, printed | Phone photo at an angle, taped to a wall, blur and shading |
 | L05_relief_camp_handwritten.jpg | Relief camp arrivals | Devanagari, handwritten style | Handwriting font with jitter, ruled paper, crossed-out marks |
-| L06_tamil_helpline_missing.png | State helpline family reports | Tamil, printed | Initial + given name convention ("க. செல்வம்") |
+| L06_tamil_helpline_missing.png | State helpline family reports | Tamil, printed | Initial + given name convention ("ர. செந்தில்") |
 | L07_telugu_association_handwritten.jpg | Community association family reports | Telugu, handwritten style | Family-name-first order, handwriting font |
 | L08_ward_declaration_notice.png | Ward notice before the death declaration, 3-day objection window | Devanagari, printed | Body text above the table |
 
 ## Demo story
 
-* P001 "K. Selvam", 63, a pilgrim from Tiruchirappalli. His daughter searches
-  in Tamil for "செல்வம்" (query Q001). His family's own report is on L06 and
-  L09. He appears as a sighting only on the handwritten camp list L05, row 10:
-  "के. सेल्भम ६३ पु तिरुची, तमिलनाडु". Scanning L05 triggers the alert.
-* P002 "R. Selvam", 31, from Salem, is the near-namesake that must not rank
-  first.
+The story follows the 26 August 2026 Bhotekoshi flood in Rasuwa. All of it
+is made up.
+
+* P001 "Chhiring Tamang", 58, from Rasuwa ward 4. His daughter reported him
+  missing, and in October he is on the ward office's notice of people to be
+  sent for the death declaration (L08, row 5, "छिरिङ तामाङ ५८", reported by
+  "छोरी", daughter). She searches in English letters the way she spells his
+  name, "Tsering Tamang" (query Q001). He was in fact written down on 31
+  August on a handwritten relief-camp arrivals list that nobody typed up
+  (L05, row 10: "छिरीङ तामाङ्ग ६० पु रसुवा"). Scanning L05 triggers the
+  alert: a different romanisation, a different script, a different
+  Devanagari spelling and an estimated age.
+* P002 is another "Tsering Tamang", 24, a hydropower worker from Nuwakot,
+  typed on the army camp register L03 exactly as the daughter spells the
+  name. He is the namesake that must not rank first (age far off).
 * P003 and P004 are two "Pasang Tamang" from Rasuwa, aged 44 and 19.
-* P005 is a 12-year-old boy, used to show that children's records are never
-  displayed.
+* P005 is "Sonam Ghale", a 12-year-old boy from Rasuwa, on L03 and L05, used
+  to show that children's records are never displayed.
 
 ## How the spelling drift was modelled, and why it is credible
 
@@ -63,10 +72,11 @@ the app's demo data is built from them.
   सेल्वम becomes सेल्भम; sha written as sa), short and long vowels swapped,
   Telugu family-first order flipped on English lists, Tamil initials, ages
   estimated or left blank, Devanagari and Latin digits mixed.
-* **Measured result.** 45% of named records differ from the person's
-  standard spelling in that script; 110 people appear on two or more lists;
-  54 people are written in two or more scripts; 91 people share a full
-  standard name with someone else; 39 records have no age.
+* **Measured result.** 50% of named records differ from the person's
+  standard spelling in that script (ignoring upper and lower case); 100
+  people appear on two or more lists; 48 people are written in two or more
+  scripts; 94 people share a full standard name with someone else; 27
+  records have no age.
 * **Limits.** The drift rules are our own model, not measured from real
   lists. Handwriting is a font with jitter, which is easier than real
   handwriting. The Nepali text has not been checked by a native speaker.

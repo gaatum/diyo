@@ -20,15 +20,19 @@ pinned: false
 
 ### Try it in two minutes
 
-1. On the home page, tap "Search for someone" (or open `/search.html`), then search for `செல்வம்` (Tamil for Selvam), age `62`, sex
-   Male. Tap "Watch for new lists" and keep the private link it gives you.
+1. On the home page, tap "Search for someone" (or open `/search.html`), then
+   search for `Tsering Tamang`, age `58`, sex Male. You find him on a ward
+   notice of people about to be declared dead, written in Nepali as
+   "छिरिङ तामाङ". A 24-year-old with exactly the same spelling is held back.
+   Tap "Watch for new lists" and keep the private link it gives you.
 2. Open **Volunteer** in the menu (`/scan.html`), enter the code `demo`, tap
-   "Use sample list L05", then "Read list". In this public demo, "Read list"
-   shows a stored reading of this made-up sample list; no model runs (see
-   below).
+   "Use sample list L05" (a handwritten relief-camp list from 31 August),
+   then "Read list". In this public demo, "Read list" shows a stored reading
+   of this made-up sample list; no model runs (see below).
 3. Tick "Checked against photo" on all 12 rows and tap "Publish".
-4. Open your private link: a new possible match. Answer the home-town
-   question with `Trichy` to see the one row from the photo.
+4. Open your private link: a new possible match, row 10, "छिरीङ तामाङ्ग".
+   Answer the home-town question with `Rasuwa` to see the one row from the
+   photo.
 
 The free server sleeps after about 15 idle minutes, so the first visit can
 take up to a minute. When it sleeps or restarts, everything resets to the demo
@@ -153,8 +157,9 @@ read 100% of names on 120 rows and 94% on 48 very poor rows
 kinder than real handwriting.
 
 Matching: on 91 made-up family searches for listed people, the right person
-ranked first 89 times (`python eval/match_eval.py`). Namesakes are common:
-8 of 20 searches for people on no list still find a possible match; see
+ranked first 87 times (`python eval/match_eval.py`). Namesakes are common:
+4 of 20 searches for people on no list still find a possible match (28 of
+160 on 8 fresh made-up datasets); see
 [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Run it

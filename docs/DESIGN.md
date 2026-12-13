@@ -66,16 +66,18 @@ Rasuwa, Nepal, and uses only made-up people.
    [LIMITATIONS.md](LIMITATIONS.md). Still to do: real handwritten name
    lists, Telugu handwriting, and a run through the app's own pipeline.
 4. Done in part: false alarms for people on no list cut from 16 of 20 to 8
-   of 20 (and to 33 of 160 on fresh made-up data), without losing the right
-   person; see [LIMITATIONS.md](LIMITATIONS.md#matching).
+   of 20 on the earlier version of the demo data (now 4 of 20 on the
+   current data, and 28 of 160 on fresh made-up data), without losing the
+   right person; see [LIMITATIONS.md](LIMITATIONS.md#matching).
 5. Record the demo video from [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 
 ### Rules for any change
 
 * The demo story must keep working end to end: the saved search for
-  "செல்வம்" fires when the handwritten camp list L05 is published, the check
-  question asks for his home town, "Trichy" passes, and only row 10 is shown.
-  The near-namesake (R. Selvam, 31, Salem) must not rank first.
+  "Tsering Tamang" (58, male) fires when the handwritten camp list L05 is
+  published, the check question asks for his home town, "Rasuwa" passes,
+  and only row 10 ("छिरीङ तामाङ्ग") is shown. The namesake typed as
+  "TSERING TAMANG" (24, Nuwakot) must not rank first.
 * The privacy gate must not get weaker: no list view or export, a name plus
   one more detail to search, the check question before any reveal, three
   tries, one row per reveal, and no reveal for children.
@@ -202,7 +204,8 @@ transliterate Devanagari, Tamil or Telugu to Latin, lower-case, fold
 aspirated and retroflex consonants and long vowels together, collapse
 doubled letters, and handle common spelling variants (sh/s, v/w/bh, ph/f).
 Keys are compared with fuzzy token similarity, so "Shrestha", "श्रेष्ठ" and
-"Sresta" land close together, and so do "Selvam", "செல்வம்" and "सेल्भम".
+"Sresta" land close together, and so do "Tsering", "Chhiring", "छिरिङ" and
+"छिरीङ", or "Selvam", "செல்வம்" and "सेल्भम".
 
 * Tamil initials (`க.`, `K.`) are ignored.
 * Age nudges the score and tolerates differences of several years, because
@@ -247,7 +250,7 @@ Names are the hard part. Work on Indian datasets shows that one Devanagari
 name becomes several Latin spellings ("Bhairoo", "Bheru") and that standard
 fuzzy matching built for Latin script gives many false matches on them
 [55]. That is why Diyo compares sound keys after transliteration rather
-than raw strings, and why it reports false alarms (8 of 20 searches for
+than raw strings, and why it reports false alarms (4 of 20 searches for
 people on no list still show a possible match) instead of only the demo
 that works.
 

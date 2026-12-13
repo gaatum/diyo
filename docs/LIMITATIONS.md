@@ -163,22 +163,27 @@ and nothing clearly disagrees (age more than 15 years off, a different sex,
 a typed name part with no partner on the list such as a different given
 name with the same family name, or age and home area both loosely off).
 
-| Measure | Before this rule | Now | Now, on 8 fresh made-up datasets |
-|---|---|---|---|
-| Searches for a listed person where that person ranks first | 89 of 91 (98%) | 89 of 91 (98%) | 708 of 728 (97%) |
-| ... where that person reaches alert level | 90 of 91 (99%) | 90 of 91 (99%) | 725 of 728 (99.6%) |
-| Searches for someone on no list with a false alarm (alert-level match) | 16 of 20 (80%) | 8 of 20 (40%) | 33 of 160 (21%) |
-| ... where the false alarm is "strong" | 7 of 20 (35%) | 5 of 20 (25%) | 29 of 160 (18%) |
+| Measure | Before this rule (earlier demo data) | Now (earlier demo data) | Now (current demo data) | Now, on 8 fresh made-up datasets |
+|---|---|---|---|---|
+| Searches for a listed person where that person ranks first | 89 of 91 (98%) | 89 of 91 (98%) | 87 of 91 (96%) | 707 of 728 (97%) |
+| ... where that person reaches alert level | 90 of 91 (99%) | 90 of 91 (99%) | 91 of 91 (100%) | 720 of 728 (99%) |
+| Searches for someone on no list with a false alarm (alert-level match) | 16 of 20 (80%) | 8 of 20 (40%) | 4 of 20 (20%) | 28 of 160 (18%) |
+| ... where the false alarm is "strong" | 7 of 20 (35%) | 5 of 20 (25%) | 3 of 20 (15%) | 20 of 160 (13%) |
 
-Before the rule, the fresh datasets gave 726 of 728 at alert level and 122
-of 160 false alarms. The fresh datasets come from the same generator with
-seeds 11 to 18 (`python dataset/scripts/make_dataset.py /tmp/d11 11`, then
-`python eval/match_eval.py /tmp/d11`). The rule was tuned while looking at
-the main set and seeds 11 to 13; we then checked seeds 14 to 18, saw three
-spelling cases it wrongly held back (Poudel/पौड्याल, Singh/सिंह), and fixed
-those. So no set is fully unseen.
+The demo data was rebuilt when the demo story changed to a Nepali family
+(see [dataset/README.md](../dataset/README.md)). The matcher did not change;
+the searches did, because the generator draws a new set. The drop from 8 to
+4 false alarms comes from the new searches, not from a better matcher, and
+the fresh-dataset column is the fairer guide. Before the rule, the fresh
+datasets (older version of the generator) gave 726 of 728 at alert level
+and 122 of 160 false alarms. The fresh datasets come from the same
+generator with seeds 11 to 18 (`python dataset/scripts/make_dataset.py
+/tmp/d11 11`, then `python eval/match_eval.py /tmp/d11`). The rule was
+tuned while looking at the main set and seeds 11 to 13; we then checked
+seeds 14 to 18, saw three spelling cases it wrongly held back
+(Poudel/पौड्याल, Singh/सिंह), and fixed those. So no set is fully unseen.
 
-**False alarms are still common.** About 1 in 5 to 2 in 5 searches for
+**False alarms are still common.** About 1 in 5 searches for
 someone on no list still get an alert, almost always a true namesake: same
 given and family name, similar age, same sex, and often the same district.
 No matcher can tell those apart from names and ages alone, which is why
