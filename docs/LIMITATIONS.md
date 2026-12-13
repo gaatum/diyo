@@ -246,6 +246,19 @@ by a native speaker.
 * Three wrong answers lock a listed person for an hour, counted across all
   searches. The flip side: a stranger guessing wrong can also lock out the
   real family for that hour. They can still go to a Red Cross or police desk.
+* A search needs at least two name parts, so a family name alone ("Tamang")
+  cannot be used to list everyone who shares it. When a list gives a ward
+  number, the home-area answer must include it. When a list gives only the
+  district, the district is accepted, and in a disaster centred on one
+  district that is easy to guess: the gate is weakest on exactly those rows.
+* Rate limits trust the address the host's proxy reports. The server accepts
+  forwarded-address headers from any source, so a determined person can spread
+  searches across made-up addresses. The per-person lock above still holds.
+* The rule that every row is checked against the photo is enforced by the
+  volunteer screen, not by the server.
+* In the demo, only the two lists not yet published can be opened as whole
+  photos (to try the volunteer screen). Published lists are shown only as one
+  row, after the check.
 * Records of children are never revealed, but they are still stored. A match
   is treated as a child when the list gives an age under 18 or when the
   searcher typed an age under 18. A child on a list with no age, searched for

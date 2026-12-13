@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from collections import defaultdict, deque
@@ -101,6 +102,8 @@ def clean_query(body):
     q = {k: str(body.get(k) or "").strip()[:120] for k in ("name", "age", "sex", "place")}
     if not q["name"]:
         raise HTTPException(400, "Type the name you are looking for.")
+    if len([t for t in re.split(r"[\s.,;:/-]+", q["name"]) if t]) < 2:
+        raise HTTPException(400, "Type the full name, with both the given name and the family name.")
     if not any(q[k] for k in ("age", "sex", "place")):
         raise HTTPException(400, "Add at least one more detail: age, sex or home area.")
     return q
@@ -303,7 +306,24 @@ def health():
             "second_reader": second_reader.configured()}
 
 
-if DEMO_MODE and os.path.isdir(SAMPLES):
-    app.mount("/samples", StaticFiles(directory=SAMPLES), name="samples")
+def _sample_files():
+    """File names of the demo lists that are not yet published. Published lists are never served whole."""
+    try:
+        from . import seed
+        return {os.path.basename(p["file"]) for p in seed.load_postings() if not p.get("publish")}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+@app.get("/samples/{name}")
+def sample_file(name: str):
+    if not DEMO_MODE or name not in _sample_files():
+        raise HTTPException(404)
+    path = os.path.join(SAMPLES, name)
+    if not os.path.isfile(path):
+        raise HTTPException(404)
+    return FileResponse(path)
+
+
 if os.path.isdir(STATIC):
     app.mount("/", StaticFiles(directory=STATIC, html=True), name="static")
