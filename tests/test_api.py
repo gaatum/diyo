@@ -69,7 +69,7 @@ def test_gate_reveal_and_crop(client):
     publish(client)
     mid = client.post("/api/search", json={"name": "Meena Adhikari", "age": "28"}).json()["matches"][0]["match_id"]
     assert client.get(f"/api/match/{mid}/crop").status_code == 403
-    r = client.post(f"/api/match/{mid}/check", json={"answer": "Pokhara"}).json()
+    r = client.post(f"/api/match/{mid}/check", json={"answer": "Pokhara 12"}).json()
     assert r["ok"] is True
     assert r["reveal"]["site"].startswith("Teaching")
     assert client.get(r["reveal"]["crop_url"]).status_code == 200
@@ -80,7 +80,7 @@ def test_gate_locks_after_three(client):
     mid = client.post("/api/search", json={"name": "Meena Adhikari", "age": "28"}).json()["matches"][0]["match_id"]
     for _ in range(3):
         assert client.post(f"/api/match/{mid}/check", json={"answer": "Biratnagar"}).json()["ok"] is False
-    r = client.post(f"/api/match/{mid}/check", json={"answer": "Pokhara"}).json()
+    r = client.post(f"/api/match/{mid}/check", json={"answer": "Pokhara 12"}).json()
     assert r["ok"] is False and r.get("locked")
 
 
@@ -143,7 +143,7 @@ def test_lock_survives_a_new_search(client):
         client.post(f"/api/match/{mid}/check", json={"answer": "Biratnagar"})
     again = client.post("/api/search", json=q).json()["matches"][0]
     assert again["match_id"] != mid and again["locked"] is True
-    r = client.post(f"/api/match/{again['match_id']}/check", json={"answer": "Pokhara"}).json()
+    r = client.post(f"/api/match/{again['match_id']}/check", json={"answer": "Pokhara 12"}).json()
     assert r["ok"] is False and r["locked"] is True
 
 
@@ -175,3 +175,21 @@ def test_demo_sample_published_twice_is_not_duplicated(client, monkeypatch):
     assert r2["records"] == 3 and r2["alerts_created"] == 1
     assert client.get("/api/stats").json() == before
     assert len(client.get(f"/api/watch/{tok}").json()["alerts"]) == 1
+
+
+def test_place_answer_needs_ward_when_list_has_one(client):
+    publish(client)
+    mid = client.post("/api/search", json={"name": "Meena Adhikari", "age": "28"}).json()["matches"][0]["match_id"]
+    assert client.post(f"/api/match/{mid}/check", json={"answer": "Pokhara"}).json()["ok"] is False
+    assert client.post(f"/api/match/{mid}/check", json={"answer": "Pokhara-12"}).json()["ok"] is True
+
+
+def test_typed_district_alone_still_asks_question(client):
+    publish(client)
+    m = client.post("/api/search", json={"name": "Meena Adhikari", "age": "28", "place": "Pokhara"}).json()["matches"][0]
+    assert m["check_question"] is not None
+
+
+def test_single_name_part_refused(client):
+    assert client.post("/api/search", json={"name": "Adhikari", "sex": "F"}).status_code == 400
+    assert client.post("/api/watch", json={"name": "Tamang", "place": "Rasuwa"}).status_code == 400

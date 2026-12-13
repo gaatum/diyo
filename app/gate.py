@@ -6,6 +6,7 @@ not give: the site, list type, date and a crop of that one row. Children are
 never revealed here; the family is sent to a protection desk instead.
 """
 import json
+import re
 import secrets
 import time
 from datetime import date
@@ -35,20 +36,42 @@ NEXT_STEP = {
 }
 
 QUESTIONS = {
-    "place": "What is their home village, town or ward?",
+    "place": "What is their home village, town or ward? Include the ward number if you know it.",
     "age": "About how old are they?",
     "sex": "Are they male or female?",
 }
 
 
-def _given(query, field):
-    return bool(str(query.get(field) or "").strip())
+def _given(query, field, rec=None):
+    """True if the searcher already typed this detail.
+
+    A typed home area counts only if it also carries the ward number the list
+    holds: the district alone is shared by everyone from the affected area."""
+    typed = str(query.get(field) or "").strip()
+    if not typed:
+        return False
+    if field == "place" and rec is not None and _ward_numbers(rec["r_place"]):
+        return place_ok(typed, rec["r_place"])
+    return True
+
+
+def _ward_numbers(text):
+    return set(re.findall(r"\d+", str(text or "").translate(match.DIGITS)))
+
+
+def place_ok(answer, listed):
+    """The home area agrees, and if the list gives a ward number, the answer gives the same one."""
+    s = match.place_similarity(answer, listed)
+    if s is None or s < 0.75:
+        return False
+    wards = _ward_numbers(listed)
+    return not wards or bool(wards & _ward_numbers(answer))
 
 
 def check_field(query, rec):
     """Pick a detail the searcher has not typed yet and the list does hold."""
     for field, rec_key in (("place", "r_place"), ("age", "r_age"), ("sex", "r_sex")):
-        if not _given(query, field) and str(rec[rec_key] or "").strip():
+        if not _given(query, field, rec) and str(rec[rec_key] or "").strip():
             return field
     return None  # searcher already gave everything the list holds
 
@@ -133,8 +156,7 @@ def answer_ok(field, answer, row):
     if field is None:
         return True
     if field == "place":
-        s = match.place_similarity(answer, row["r_place"])
-        return s is not None and s >= 0.75
+        return place_ok(answer, row["r_place"])
     if field == "age":
         a, b = match.parse_age(answer), match.parse_age(row["r_age"])
         return a is not None and b is not None and abs(a - b) <= 5

@@ -97,11 +97,11 @@ and whose body is waiting to be named is often a sheet of paper taped to a
 wall. Families go from site to site reading them.
 
 * After the 26 Aug 2026 Bhotekoshi flood in Rasuwa, Nepal, families fanned out
-  across at least six districts. At Kathmandu's Teaching Hospital, "thousands
-  of photographs" were pasted on the walls and lists of the injured were posted
-  on hospital walls; photos of 102 unidentified bodies were shown only in
-  Pokhara ([Kathmandu Post, 27 Aug][kp27], [Kathmandu Post, 31 Aug][kp31]).
-  One relative said: "I have no idea who prepared the list, what it represents
+  across at least six districts. Photographs of the missing were posted at Bir
+  Hospital and the Teaching Hospital in Kathmandu, and lists of the injured on
+  hospital walls; photos of unidentified bodies were shown in Pokhara and on a
+  screen in Chitwan ([Kathmandu Post, 27 Aug][kp27], [Kathmandu Post, 31 Aug][kp31]).
+  One man, sent a list naming his brother, said: "I have no idea who prepared the list, what it represents
   or whether being on it means my brother is missing or dead"
   ([The New Arab, 8 Sep][na]).
 * The same thing happened after the 2011 tsunami in Japan, the 2023 earthquake
@@ -147,7 +147,7 @@ saved search checks it.
    of list and the date. A vision model reads every row (name, age, sex,
    address) in the original script.
 2. **Check every row.** The volunteer compares each row with the photo and
-   fixes it. Nothing is published until every row is ticked.
+   fixes it. The screen does not publish until every row is ticked.
 3. **Search across scripts.** A family types a name in Nepali, Tamil, Telugu or
    English. "Shrestha", "श्रेष्ठ" and "Sresta" match each other.
 4. **Why this matched.** Each result shows a confidence score and the reasons,

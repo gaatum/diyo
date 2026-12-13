@@ -175,7 +175,7 @@
   function watchBox() {
     var box = el('section', { class: 'card', 'aria-labelledby': 'watch-h' });
     box.appendChild(el('h2', { id: 'watch-h', text: 'Keep watching for new lists' }));
-    box.appendChild(el('p', { text: 'New lists are posted every day. We can keep this search and tell you on a private page if a new list holds a possible match.' }));
+    box.appendChild(el('p', { text: 'New lists can appear at any time. We can keep this search and tell you on a private page if a new list holds a possible match.' }));
     var out = el('div');
     var contactId = 'contact';
     var contact = el('input', { id: contactId, type: 'text', autocomplete: 'off' });

@@ -287,7 +287,7 @@ list photo from 30 Aug 2026. This is a possible match, not a confirmation."
 
 1. No endpoint lists records or postings to the public, and there is no bulk
    export.
-2. A search needs a name plus at least one more detail.
+2. A search needs a full name (at least two name parts) plus at least one more detail. When the list gives a ward number, the home-area answer must include it; the district alone is shared by everyone from the affected area.
 3. Before revealing where a match was posted, the app asks for a detail the
    searcher did not give (home place first, then age, then sex). A correct
    answer is a close place match or an age within 5 years. Three wrong
