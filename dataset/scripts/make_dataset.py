@@ -8,7 +8,7 @@ Outputs (in OUT_DIR):
   queries.csv  family searches with the expected answer, for measuring recall
 
 Everything is fictional: names are random combinations of common name
-elements, ages and places are random. Run: python make_dataset.py OUT_DIR
+elements, ages and places are random. Run: python make_dataset.py OUT_DIR [SEED]
 """
 import csv
 import json
@@ -20,7 +20,7 @@ from lexicon import (NP_GIVEN_M, NP_GIVEN_F, NP_SURNAME, TA_GIVEN_M, TA_GIVEN_F,
                      TA_INITIAL, TE_GIVEN_M, TE_GIVEN_F, TE_FAMILY, TE_SUFFIX,
                      HI_GIVEN_M, HI_GIVEN_F, HI_SURNAME, PLACES, STATE_LABEL)
 
-SEED = 2026
+SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 2026  # other seeds make fresh test sets
 rng = random.Random(SEED)
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "data")
 OUT.mkdir(parents=True, exist_ok=True)

@@ -5,6 +5,11 @@ Each search in dataset/data/queries.csv has a known answer: the person it should
 scored against every row in seed/src/records.csv (375 rows on 12 lists).
 
 Run from the repo root: python eval/match_eval.py
+
+To test on fresh made-up data the matcher was not tuned on, make a dataset
+with another seed and pass its folder:
+    python dataset/scripts/make_dataset.py /tmp/d11 11
+    python eval/match_eval.py /tmp/d11
 """
 import csv
 import sys
@@ -14,8 +19,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from app.match import score, THRESHOLD  # noqa: E402
 
-records = list(csv.DictReader(open(ROOT / "seed/src/records.csv", encoding="utf-8")))
-queries = list(csv.DictReader(open(ROOT / "dataset/data/queries.csv", encoding="utf-8")))
+if len(sys.argv) > 1:
+    DATA = Path(sys.argv[1])
+    RECORDS, QUERIES = DATA / "records.csv", DATA / "queries.csv"
+else:
+    RECORDS, QUERIES = ROOT / "seed/src/records.csv", ROOT / "dataset/data/queries.csv"
+records = list(csv.DictReader(open(RECORDS, encoding="utf-8")))
+queries = list(csv.DictReader(open(QUERIES, encoding="utf-8")))
 
 top1 = top3 = listed = above = 0
 none_ok = none_total = none_strong = 0
