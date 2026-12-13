@@ -44,13 +44,16 @@
   WF.renderMatch = function (m, index) {
     var pct = Math.round((m.confidence || 0) * 100);
     var card = el('article', { class: 'card match', 'aria-label': 'Possible match ' + (index + 1) });
-    card.appendChild(el('span', { class: 'band ' + (m.band || ''), text: BAND[m.band] || (m.band || 'Possible match') }));
-    card.appendChild(el('h3', { text: 'Confidence ' + pct + '%' }));
-    var meter = el('div', { class: 'meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct), 'aria-label': 'Confidence ' + pct + ' percent' }, [el('span')]);
-    meter.firstChild.style.width = pct + '%';
-    card.appendChild(meter);
-    if (m.list_kind) card.appendChild(el('p', { class: 'small', text: 'This person appears on ' + m.list_kind + '.' }));
-    if (m.minor) card.appendChild(el('div', { class: 'msg info', text: m.protection || 'This may be a child. For their safety, details are shared only through the Red Cross or police desk.' }));
+    var ring = el('div', { class: 'ring', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct), 'aria-label': 'Confidence ' + pct + ' percent' },
+      [el('span', { class: 'ring-num', 'aria-hidden': 'true', text: String(pct) }), el('span', { class: 'ring-unit', 'aria-hidden': 'true', text: '%' })]);
+    ring.style.setProperty('--p', pct);
+    var title = el('div', { class: 'match-title' }, [
+      el('span', { class: 'band ' + (m.band || ''), text: BAND[m.band] || (m.band || 'Possible match') }),
+      el('h3', { text: 'Confidence ' + pct + '%' }),
+      m.list_kind ? el('p', { class: 'small kind', text: 'This person appears on ' + m.list_kind + '.' }) : null
+    ]);
+    card.appendChild(el('div', { class: 'match-head' }, [ring, title]));
+    if (m.minor) card.appendChild(el('div', { class: 'msg info protect', text: m.protection || 'This may be a child. For their safety, details are shared only through the Red Cross or police desk.' }));
 
     card.appendChild(el('h4', { text: 'Why this matched' }));
     var ul = el('ul', { class: 'why' });
@@ -60,7 +63,7 @@
       ul.appendChild(li);
     });
     card.appendChild(ul);
-    card.appendChild(el('p', { class: 'small', text: 'This is a guess based on how similar the details are. It is not a confirmation.' }));
+    card.appendChild(el('p', { class: 'small guess', text: 'This is a guess based on how similar the details are. It is not a confirmation.' }));
 
     var slot = el('div', { class: 'check' });
     card.appendChild(slot);
@@ -141,6 +144,13 @@
   var results = document.getElementById('results');
   var status = document.getElementById('form-status');
   var lastBody = null;
+
+  // The landing page sends name, age and sex here; fill them in and search straight away.
+  var q = new URLSearchParams(location.search);
+  if (q.get('name')) {
+    ['name', 'age', 'sex', 'place'].forEach(function (k) { if (q.get(k) && form.elements[k]) form.elements[k].value = q.get(k); });
+    setTimeout(function () { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); }, 0);
+  }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
