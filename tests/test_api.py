@@ -157,3 +157,21 @@ def test_scan_in_demo_mode_without_key_refuses_unknown_photo(client, monkeypatch
                     data={"site": "Somewhere", "list_type": "injured"})
     assert r.status_code == 422 and "sample" in r.json()["detail"]
     assert client.get("/api/stats").status_code == 200
+
+
+def test_demo_sample_published_twice_is_not_duplicated(client, monkeypatch):
+    # The public demo is shared: a second visitor publishing the same sample list
+    # must not add its rows again, and must be told about the existing alerts.
+    monkeypatch.setattr(main, "DEMO_MODE", True)
+    tok = client.post("/api/watch", json={"name": "Ram Thapa", "place": "Rasuwa"}).json()["token"]
+    ext = {"rows": ROWS, "engine": "cache", "sample": "L99"}
+    first = db.create_posting("Camp (demo)", "rescued", "2026-08-31", None, ext)
+    second = db.create_posting("Camp (demo)", "rescued", "2026-08-31", None, ext)
+    r1 = client.post(f"/api/postings/{first}/publish", json={"rows": ROWS}, headers=V).json()
+    assert r1["alerts_created"] == 1 and "already" not in r1
+    before = client.get("/api/stats").json()
+    r2 = client.post(f"/api/postings/{second}/publish", json={"rows": ROWS}, headers=V).json()
+    assert r2["already"] is True and r2["published"] == first
+    assert r2["records"] == 3 and r2["alerts_created"] == 1
+    assert client.get("/api/stats").json() == before
+    assert len(client.get(f"/api/watch/{tok}").json()["alerts"]) == 1

@@ -220,6 +220,7 @@ def _cache_lookup(image_bytes):
         if p.get("sha256") == h and p.get("extraction"):
             out = json.loads(json.dumps(p["extraction"]))
             out["engine"] = "cache"
+            out["sample"] = p.get("list_id") or h[:12]
             out.setdefault("warnings", [])
             return out
     return None

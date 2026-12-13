@@ -47,7 +47,16 @@
       $('samples').appendChild(el('button', { type: 'button', class: 'secondary', text: 'Use sample list ' + s.id, on: { click: function () { useSample(s); } } }));
     });
     show($('sample-box'), true);
+    // The home page's demo guide links here with ?sample=L05: pick that list and fill in the public demo code.
+    var want = new URLSearchParams(location.search).get('sample');
+    var pick = want && list.filter(function (s) { return s.id === want; })[0];
+    if (pick) {
+      tour = true;
+      if (!code()) { $('code').value = 'demo'; try { localStorage.setItem('wf_code', 'demo'); } catch (e) {} }
+      useSample(pick);
+    }
   }).catch(function () {});
+  var tour = false;
 
   function useSample(s) {
     showErr('scan-err', '');
@@ -250,8 +259,13 @@
   function finish(j) {
     ['s-review', 'progress', 'cards', 'review-actions'].forEach(function (id) { show($(id), false); });
     var a = j.alerts_created || 0, n = j.records || 0;
-    $('done-text').textContent = n + ' record' + (n === 1 ? '' : 's') + ' published. ' +
-      (a ? a + ' family search' + (a === 1 ? '' : 'es') + ' now ' + (a === 1 ? 'has' : 'have') + ' an alert.' : 'No saved searches matched.');
+    var searches = a + ' family search' + (a === 1 ? '' : 'es');
+    $('done-text').textContent = j.already
+      ? 'Another visitor already published this sample list, so it was not added twice. Its ' + n + ' records are live' +
+        (a ? ', and ' + searches + ' ' + (a === 1 ? 'has' : 'have') + ' an alert from it.' : '.')
+      : n + ' record' + (n === 1 ? '' : 's') + ' published. ' +
+        (a ? searches + ' now ' + (a === 1 ? 'has' : 'have') + ' an alert.' : 'No saved searches matched.');
+    show($('tour-next'), tour);
     show($('s-done'), true); $('s-done').focus();
   }
 
