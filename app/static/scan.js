@@ -47,13 +47,16 @@
       $('samples').appendChild(el('button', { type: 'button', class: 'secondary', text: 'Use sample list ' + s.id, on: { click: function () { useSample(s); } } }));
     });
     show($('sample-box'), true);
+    // The demo cannot read new photos, so offer only the sample lists.
+    show($('photo-box'), false);
     // The home page's demo guide links here with ?sample=L05: pick that list and fill in the public demo code.
     var want = new URLSearchParams(location.search).get('sample');
     var pick = want && list.filter(function (s) { return s.id === want; })[0];
     if (pick) {
       tour = true;
       if (!code()) { $('code').value = 'demo'; try { localStorage.setItem('wf_code', 'demo'); } catch (e) {} }
-      useSample(pick);
+      // In the guided demo the visitor picks the list themselves.
+      if (!new URLSearchParams(location.search).get('tour')) useSample(pick);
     }
   }).catch(function () {});
   var tour = false;

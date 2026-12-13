@@ -33,13 +33,15 @@
   <h2 id="h-photo"><span class="step-no" aria-hidden="true">2</span><span class="sr">Step 2: </span>Photo of the list</h2>
   <form id="scan-form" novalidate>
     <div id="sample-box" hidden>
-      <p class="hint">This demo can read only its sample lists (it has no photo-reading service for new photos). Pick one to scan:</p>
+      <p class="hint">Demo: only these two sample lists can be read. Pick one:</p>
       <div id="samples" class="samples"></div>
       <div id="sample-chosen" class="hint" role="status" hidden></div>
     </div>
+    <div id="photo-box">
     <label for="photo">Take or choose a photo</label>
     <input id="photo" type="file" accept="image/*" capture="environment">
     <p class="hint">Hold the phone square to the paper, in good light, with the whole sheet in view.</p>
+    </div>
     <img id="preview" class="preview" alt="Preview of the chosen photo" hidden>
     <label for="site">Where is the list posted?</label>
     <input id="site" type="text" placeholder="e.g. Teaching Hospital, Maharajgunj" autocomplete="off">
