@@ -149,24 +149,22 @@ def fixed(pid, group, sex, age, parts, order, home, ward, occ, outcome):
     people[idx] = {"person_id": pid, "group": group, "sex": sex, "age": age, "parts": parts,
                    "order": order, "home": home, "ward": ward, "occupation": occ, "outcome": outcome}
 
-K = ("K.", "के.", "க.", "కె.")
-R = ("R.", "आर.", "ர.", "ఆర్.")
-SELVAM = el(TA_GIVEN_M[7])
-ini = lambda t: {"lat": [t[0]], "dev": [t[1]], "ta": t[2], "te": t[3]}
-# Hero: K. Selvam, 63, pilgrim from Tiruchirappalli. Reported missing by his
-# daughter; later appears on a handwritten relief-camp list in Chitwan.
-fixed("P001", "ta", "M", 63, [("initial", ini(K)), ("given", SELVAM)], "initial_given",
-      "Tiruchirappalli", "", "pilgrim", "rescued")
-# Near-namesake (hard negative): R. Selvam, 31, Salem.
-fixed("P002", "ta", "M", 31, [("initial", ini(R)), ("given", SELVAM)], "initial_given",
-      "Salem", "", "pilgrim", "missing")
+CHH, TAM = el(NP_GIVEN_M[9]), el(NP_SURNAME[0][0])
+# Hero: Chhiring Tamang, 58, from Rasuwa. On the ward's missing list before the
+# death declaration; also on a handwritten relief-camp arrivals list from August
+# that nobody typed up. His daughter searches in English letters as "Tsering Tamang".
+fixed("P001", "np_local", "M", 58, [("given", CHH), ("family", TAM)], "given_family",
+      "Rasuwa", 4, "porter", "rescued")
+# Near-namesake (hard negative): a 24-year-old Tsering Tamang from Nuwakot.
+fixed("P002", "np_local", "M", 24, [("given", CHH), ("family", TAM)], "given_family",
+      "Nuwakot", 2, "hydropower worker", "rescued")
 # Two "Pasang Tamang" from Rasuwa with different ages (hard negatives for each other).
-PAS, TAM = el(NP_GIVEN_M[12]), el(NP_SURNAME[0][0])
+PAS = el(NP_GIVEN_M[12])
 fixed("P003", "np_local", "M", 44, [("given", PAS), ("family", TAM)], "given_family", "Rasuwa", 5, "porter", "missing")
 fixed("P004", "np_local", "M", 19, [("given", PAS), ("family", TAM)], "given_family", "Rasuwa", 2, "hotel worker", "injured")
-# A child (privacy gate demo): Telugu boy, 12, from Hyderabad.
-fixed("P005", "te", "M", 12, [("family", el(TE_FAMILY[2])), ("given", el(TE_GIVEN_M[1]))], "family_given",
-      "Hyderabad", "", "pilgrim", "rescued")
+# A child (privacy gate demo): Sonam Ghale, 12, from Rasuwa, on the same camp list.
+fixed("P005", "np_local", "M", 12, [("given", el(NP_GIVEN_M[10])), ("family", el(NP_SURNAME[1][0]))], "given_family",
+      "Rasuwa", 3, "student", "rescued")
 
 for p in people:
     p["minor"] = p["age"] < 18
@@ -206,11 +204,9 @@ ELIGIBLE = {
     "L11": lambda p: p["group"] in ("np_local", "np_migrant") and p["outcome"] in ("missing", "unidentified_body", "dead_identified", "rescued", "injured"),
     "L12": lambda p: p["outcome"] == "injured",
 }
-FORCE = {"L05": ["P001", "P005"], "L06": ["P001", "P002"], "L09": ["P001", "P002", "P005"],
-         "L07": ["P005"], "L11": ["P003", "P004"], "L08": ["P003"], "L04": ["P004"], "L03": ["P002"]}
-NEVER = {"P001": {"L03", "L01", "L04", "L12"}, "P002": {"L05"}}
-# P002 appears on L03 deliberately (rescued) -> fix outcome so data is consistent
-people[1]["outcome"] = "rescued"
+FORCE = {"L05": ["P001", "P005"], "L08": ["P001", "P003"], "L11": ["P001", "P003", "P004", "P005"],
+         "L04": ["P004"], "L03": ["P002"]}
+NEVER = {"P001": {"L03", "L01", "L04", "L10", "L12"}, "P002": {"L05", "L08", "L11"}}
 
 # ---------------- Spelling drift when a list's writer writes a name ----------------
 DEV_SWAPS = [("व", "भ", 0.25), ("श", "स", 0.2), ("ी", "ि", 0.15), ("ू", "ु", 0.15), ("ङ", "ङ्ग", 0.1)]
@@ -339,12 +335,17 @@ for (lid, site, dist, date, ltype, script, style, img, n_rows) in LISTS:
 # Hero's handwritten entry is fixed so the demo is repeatable
 for r in records:
     if r["person_id"] == "P001" and r["list_id"] == "L05":
-        r.update(name_as_written="के. सेल्भम", age_as_written="६३", sex_as_written="पु",
-                 address_as_written="तिरुची, तमिलनाडु")
-    if r["person_id"] == "P001" and r["list_id"] == "L06":
-        r.update(name_as_written="க. செல்வம்", age_as_written="63", address_as_written="திருச்சி")
+        r.update(name_as_written="छिरीङ तामाङ्ग", age_as_written="६०", sex_as_written="पु",
+                 address_as_written="रसुवा")
+    if r["person_id"] == "P001" and r["list_id"] == "L08":
+        r.update(name_as_written="छिरिङ तामाङ", age_as_written="५८", sex_as_written="पु",
+                 address_as_written="रसुवा-४")
     if r["person_id"] == "P002" and r["list_id"] == "L03":
-        r.update(name_as_written="R. SELVEM", age_as_written="31", address_as_written="Salem, TN")
+        r.update(name_as_written="TSERING TAMANG", age_as_written="24", sex_as_written="M",
+                 address_as_written="NUWAKOT-2")
+    if r["person_id"] == "P005" and r["list_id"] == "L05":
+        r.update(name_as_written="सोनम घले", age_as_written="१२", sex_as_written="पु",
+                 address_as_written="रसुवा-३")
 
 # Devanagari digits on Nepali lists for ages
 nums = str.maketrans("0123456789", "०१२३४५६७८९")
@@ -376,13 +377,13 @@ def add_q(p, script, note, expect):
                     "note": note})
 
 
-# Hero query (Tamil, given name only), exactly as in the demo
+# Hero query (English letters, her own romanisation), exactly as in the demo
 qn += 1
-queries.append({"query_id": f"Q{qn:03d}", "searcher_script": "ta", "query_name": "செல்வம்",
-                "age_min": 58, "age_max": 68, "sex": "M", "home": "Tiruchirappalli",
+queries.append({"query_id": f"Q{qn:03d}", "searcher_script": "lat", "query_name": "Tsering Tamang",
+                "age_min": 53, "age_max": 63, "sex": "M", "home": "Rasuwa",
                 "expected_person_id": "P001",
                 "expected_records": ";".join(r["record_id"] for r in listed["P001"]),
-                "note": "demo hero: daughter searches in Tamil; must NOT rank R. Selvam (31, Salem) first"})
+                "note": "demo hero: daughter types English letters; must NOT rank the 24-year-old TSERING TAMANG first"})
 SCRIPT_FOR_GROUP = {"np_local": ["dev", "lat"], "np_migrant": ["dev", "lat"], "ta": ["ta", "lat"],
                     "te": ["te", "lat"], "hi": ["dev", "lat"]}
 cands = [p for p in people if p["person_id"] in listed and p["person_id"] != "P001"

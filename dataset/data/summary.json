@@ -2,13 +2,13 @@
   "people": 300,
   "records": 375,
   "queries": 111,
-  "people_on_no_list": 66,
+  "people_on_no_list": 62,
   "minors": 33,
   "groups": {
-    "np_local": 109,
+    "np_local": 112,
     "np_migrant": 82,
-    "ta": 35,
-    "te": 48,
+    "ta": 33,
+    "te": 47,
     "hi": 26
   },
   "outcomes": {

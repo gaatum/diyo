@@ -52,11 +52,14 @@ def main():
             p["notice"] = "declaration"
         out.append(p)
     (HERE / "postings.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    # home town is left out of each search, so the check question asks for it
     watches = [
-        {"token": "w_demo_selvam", "note": "daughter of K. Selvam (63, Tiruchirappalli); fires when L05 is published",
-         "search": {"name": "செல்வம்", "age": "62", "sex": "M", "place": "Tiruchirappalli"}, "contact": None},
-        {"token": "w_demo_ramesh", "note": "family of Pothula Ramesh Rao (69, Hyderabad); fires when L04 is published",
-         "search": {"name": "Pothula Ramesh Rao", "age": "70", "sex": "M", "place": "Hyderabad"}, "contact": None},
+        {"token": "w_demo_tsering", "note": "daughter of Chhiring Tamang (58, Rasuwa), who types his name as Tsering; "
+         "fires when L05 is published; home town is left out so the check question asks for it",
+         "search": {"name": "Tsering Tamang", "age": "58", "sex": "M"}, "contact": None},
+        {"token": "w_demo_mingmar", "note": "family of Mingmar Tamang (45, Rasuwa); fires when L04 is published; "
+         "home town is left out so the check question asks for it",
+         "search": {"name": "Mingmar Tamang", "age": "45", "sex": "M"}, "contact": None},
     ]
     (HERE / "watches.json").write_text(json.dumps(watches, indent=1, ensure_ascii=False), encoding="utf-8")
     print(len(out), "postings,", sum(len(p["extraction"]["rows"]) for p in out), "rows")

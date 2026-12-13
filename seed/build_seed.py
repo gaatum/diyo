@@ -152,6 +152,12 @@ def _age(r):
     return int(a) if a.isdigit() else 99
 
 
+def reporter(r, rel):
+    """Who reported the person missing. The demo hero (P001) was reported by his daughter."""
+    who = rng.choice(["आमा", "बुबा"]) if _age(r) < 18 else rng.choice(rel)
+    return "छोरी" if r["person_id"] == "P001" else who
+
+
 def l08():
     global CUR
     CUR = "L08"
@@ -177,7 +183,7 @@ def l08():
             ("स्थायी ठेगाना", 300), ("निवेदक नाता", 230)]
     rel = ["छोरा", "छोरी", "श्रीमती", "श्रीमान्", "दाजु", "आमा", "बुबा", "वडाध्यक्ष"]
     table(d, 60, y, cols, [[dev_num(r["row"]), r["name_as_written"], r["age_as_written"], r["sex_as_written"],
-                            r["address_as_written"], (rng.choice(["आमा", "बुबा"]) if _age(r) < 18 else rng.choice(rel))] for r in rows], font(DEV, 30), font(DEV, 28))
+                            r["address_as_written"], reporter(r, rel)] for r in rows], font(DEV, 30), font(DEV, 28))
     d.text((W - 380, h - 120), "वडा सचिव (नमूना)", font=font(DEV, 28), fill=0)
     footer(img, "dev")
     img.save(OUT / lists["L08"]["image"])

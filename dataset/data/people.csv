@@ -1,9 +1,9 @@
 person_id,group,sex,age,minor,home,ward,occupation,outcome,name_lat,name_dev,name_ta,name_te,order
-P001,ta,M,63,False,Tiruchirappalli,,pilgrim,rescued,K. Selvam,के. सेल्वम,க. செல்வம்,కె. సెల్వం,initial_given
-P002,ta,M,31,False,Salem,,pilgrim,rescued,R. Selvam,आर. सेल्वम,ர. செல்வம்,ఆర్. సెల్వం,initial_given
+P001,np_local,M,58,False,Rasuwa,4,porter,rescued,Chhiring Tamang,छिरिङ तामाङ,சிரிங் தமாங்,ఛిరింగ్ తమాంగ్,given_family
+P002,np_local,M,24,False,Nuwakot,2,hydropower worker,rescued,Chhiring Tamang,छिरिङ तामाङ,சிரிங் தமாங்,ఛిరింగ్ తమాంగ్,given_family
 P003,np_local,M,44,False,Rasuwa,5,porter,missing,Pasang Tamang,पासाङ तामाङ,பாசாங் தமாங்,పాసాంగ్ తమాంగ్,given_family
 P004,np_local,M,19,False,Rasuwa,2,hotel worker,injured,Pasang Tamang,पासाङ तामाङ,பாசாங் தமாங்,పాసాంగ్ తమాంగ్,given_family
-P005,te,M,12,True,Hyderabad,,pilgrim,rescued,Vemula Srinivas,वेमुला श्रीनिवास,வேமுலா ஸ்ரீனிவாஸ்,వేముల శ్రీనివాస్,family_given
+P005,np_local,M,12,True,Rasuwa,3,student,rescued,Sonam Ghale,सोनाम घले,சோனம் கலே,సోనమ్ ఘలే,given_family
 P006,np_migrant,M,35,False,Solukhumbu,7,daily-wage worker,missing,Nabin Sherpa,नवीन शेर्पा,நவீன் ஷெர்பா,నవీన్ షెర్పా,given_family
 P007,np_migrant,F,22,False,Nuwakot,4,truck driver,missing,Kalpana Adhikari,कल्पना अधिकारी,கல்பனா அதிகாரி,కల్పన అధికారి,given_family
 P008,np_migrant,M,33,False,Dang,3,bus driver,missing,Dipak Chaudhary,दीपक चौधरी,தீபக் சௌத்ரி,దీపక్ చౌదరి,given_family

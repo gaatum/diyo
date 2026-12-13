@@ -1,112 +1,112 @@
 query_id,searcher_script,query_name,age_min,age_max,sex,home,expected_person_id,expected_records,note
-Q001,ta,செல்வம்,58,68,M,Tiruchirappalli,P001,R0071;R0077;R0116,"demo hero: daughter searches in Tamil; must NOT rank R. Selvam (31, Salem) first"
-Q002,lat,dolma lama,31,41,F,Rasuwa,P127,R0106;R0214;R0249,listed person
-Q003,lat,krishna bhandari,25,35,M,Nuwakot,P167,R0045,listed person
-Q004,dev,विकास श्रेष्ठ,32,42,M,Kathmandu,P023,R0178,listed person
-Q005,dev,छिरिङ गुरुङ,22,32,M,Nuwakot,P166,R0228,listed person
-Q006,dev,बलबहादुर चौधरी,62,72,M,Sarlahi,P095,R0316,listed person
-Q007,lat,Pooja Singh,57,67,F,Gorakhpur,P165,R0142,listed person
-Q008,lat,Murugan,54,64,M,Chennai,P135,R0074;R0141,listed person
-Q009,dev,पेम्बा लामा,30,40,M,Nuwakot,P264,R0184,listed person
-Q010,dev,पूजा कुशवाहा,27,37,F,Patna,P269,R0344,listed person
-Q011,lat,dipak yadav,19,29,M,Sarlahi,P014,R0066;R0244,listed person
-Q012,dev,राम तामाङ,31,41,M,Sindhupalchok,P174,R0216,listed person
-Q013,lat,Kamala Tamang,54,64,F,Rasuwa,P074,R0281,listed person
-Q014,dev,पेम्बा गुरुङ,60,70,M,Nuwakot,P088,R0237,listed person
-Q015,ta,லட்சுமி,52,62,F,Madurai,P220,R0078,listed person
-Q016,dev,फुर्बा गुरुङ,33,43,F,Rasuwa,P062,R0332,listed person
-Q017,lat,chintala padma,30,40,F,Warangal,P171,R0166,listed person
-Q018,dev,पूजा यादव,64,74,F,Varanasi,P211,R0144;R0365,listed person
-Q019,dev,सावित्री कार्की,25,35,F,Kavre,P045,R0340,listed person
-Q020,ta,மாலதி,23,33,F,Madurai,P010,R0154,listed person
-Q021,lat,Gollapudi Anitha,33,43,F,Vijayawada,P085,R0130,listed person
-Q022,dev,नवीन कार्की,19,29,M,Okhaldhunga,P041,R0005;R0260;R0343,listed person
-Q023,dev,नवीन अधिकारी,44,54,M,Nuwakot,P255,R0072;R0225,listed person
-Q024,lat,selvi,45,55,F,Madurai,P091,R0152,listed person
-Q025,dev,राम परियार,33,43,M,Rasuwa,P151,R0207;R0286,listed person
-Q026,lat,bandaru nagaraju,34,44,M,Vijayawada,P207,R0157,listed person
-Q027,lat,Sunita Mishra,42,52,F,Gorakhpur,P029,R0147,listed person
-Q028,lat,Lhamu Tamang,63,73,F,Rasuwa,P231,R0105;R0210;R0301,listed person
-Q029,dev,विमला न्यौपाने,53,63,F,Nuwakot,P098,R0191,listed person
-Q030,dev,सुमन लामा,15,25,M,Sindhupalchok,P083,R0002;R0055;R0371,listed person
-Q031,lat,Krishna Magar,53,63,M,Rasuwa,P281,R0100;R0195;R0320,listed person
-Q032,dev,कल्पना भुजेल,34,44,F,Nuwakot,P208,R0325,listed person
-Q033,lat,Gollapudi Suresh Reddy,35,45,M,Guntur,P288,R0001;R0030;R0059;R0355,listed person
-Q034,lat,Kalpana Magar,0,8,F,Nuwakot,P175,R0287,listed person
-Q035,dev,सावित्री पौडेल,30,40,F,Rasuwa,P060,R0194,listed person
-Q036,lat,Dolma Ghale,8,18,F,Nuwakot,P110,R0236;R0314,listed person
-Q037,dev,सङ्गीता राई,53,63,F,Okhaldhunga,P180,R0015;R0256,listed person
-Q038,lat,savitri singh,31,41,F,Gorakhpur,P100,R0165,listed person
-Q039,dev,गणेश लामा,26,36,M,Rasuwa,P261,R0196,listed person
-Q040,lat,Santosh Chaudhary,23,33,M,Siraha,P131,R0258,listed person
-Q041,lat,anita rai,17,27,F,Jhapa,P087,R0254;R0339,listed person
-Q042,dev,रेखा गुरुङ,60,70,F,Rasuwa,P115,R0212;R0263,listed person
-Q043,ta,ஆறுமுகம்,33,43,M,Coimbatore,P279,R0160,listed person
-Q044,lat,Pema Gurung,12,22,F,Rasuwa,P019,R0107,listed person
-Q045,ta,ர. செந்தில்,48,58,M,Madurai,P106,R0079;R0159,listed person
-Q046,ta,ரேவதி,24,34,F,Madurai,P290,R0083,listed person
-Q047,lat,Karma Tamang,31,41,M,Rasuwa,P229,R0063;R0250,listed person
-Q048,dev,पेमा लामा,0,9,F,Rasuwa,P024,R0115;R0289,listed person
-Q049,lat,Dil Kumar Pariyar,36,46,M,Rasuwa,P300,R0270;R0354,listed person
-Q050,dev,पेम्बा शेर्पा,56,66,M,Solukhumbu,P108,R0292,listed person
-Q051,dev,लक्ष्मी कार्की,45,55,F,Okhaldhunga,P190,R0179;R0284,listed person
-Q052,lat,Sonam Lama,12,22,M,Rasuwa,P256,R0052;R0374,listed person
-Q053,dev,हरि तामाङ,38,48,M,Rasuwa,P292,R0110;R0243;R0252,listed person
-Q054,lat,Bishnu Magar,16,26,M,Rolpa,P015,R0103;R0209;R0264,listed person
-Q055,dev,छिरिङ तामाङ,60,70,M,Rasuwa,P217,R0239;R0302,listed person
-Q056,dev,मानबहादुर थापा,52,62,M,Rolpa,P270,R0220,listed person
-Q057,lat,pothula ramesh rao,64,74,M,Hyderabad,P129,R0049,listed person
-Q058,lat,Shyam Mishra,55,65,M,Gorakhpur,P037,R0041,listed person
-Q059,lat,Pasang Tamang,26,36,M,Rasuwa,P044,R0176;R0324,listed person
-Q060,lat,anita bk,42,52,F,Dang,P101,R0333;R0357,listed person
-Q061,dev,मीना तामाङ,28,38,F,Dhading,P038,R0203;R0290,listed person
-Q062,dev,राजेश कुशवाहा,41,51,M,Varanasi,P077,R0143,listed person
-Q063,te,వేముల సురేష్ రెడ్డి,54,64,M,Guntur,P227,R0134,listed person
-Q064,dev,पासाङ तामाङ,39,49,M,Rasuwa,P003,R0102;R0246,listed person
-Q065,te,బండారు వెంకటేష్,32,42,M,Vijayawada,P163,R0128,listed person
-Q066,te,పోతుల శ్రావణి,44,54,F,Hyderabad,P187,R0161,listed person
-Q067,dev,ल्हामु लामा,31,41,F,Sindhupalchok,P251,R0039;R0068,listed person
-Q068,te,పోతుల స్వాతి,38,48,F,Guntur,P244,R0046;R0099;R0121;R0353,listed person
-Q069,dev,सावित्री तामाङ,11,21,F,Rasuwa,P134,R0109;R0271,listed person
-Q070,te,చింతల రవి,23,33,M,Nellore,P203,R0145,listed person
-Q071,lat,sangita bk,48,58,F,Dhading,P210,R0288,listed person
-Q072,lat,Bal Bahadur Rai,55,65,M,Jhapa,P206,R0235;R0328,listed person
-Q073,dev,ल्हामु तामाङ,45,55,F,Sindhupalchok,P160,R0242,listed person
-Q074,dev,मानबहादुर भण्डारी,43,53,M,Nuwakot,P213,R0204,listed person
-Q075,lat,chintala suresh chowdary,11,21,M,Guntur,P172,R0135,listed person
-Q076,lat,Suman Pariyar,50,60,M,Gorkha,P263,R0040;R0233,listed person
-Q077,lat,manoj gupta,25,35,M,Varanasi,P242,R0064;R0140,listed person
-Q078,lat,sunita chaudhary,59,69,F,Dang,P080,R0298,listed person
-Q079,lat,Kalpana Rai,62,72,F,Okhaldhunga,P144,R0300;R0349,listed person
-Q080,lat,Tashi Lama,33,43,M,Rasuwa,P112,R0044;R0257;R0345,listed person
-Q081,lat,kalpana tamang,46,56,F,Rasuwa,P027,R0033;R0053,listed person
-Q082,dev,सरिता तामाङ,61,71,F,Rasuwa,P245,R0296,listed person
-Q083,ta,மீனாட்சி,64,74,F,Tiruchirappalli,P138,R0006;R0048;R0076;R0156;R0369,listed person
-Q084,dev,सन्तोष गुरुङ,28,38,M,Rasuwa,P052,R0012;R0057,listed person
-Q085,lat,hari yadav,62,72,M,Siraha,P049,R0181,listed person
-Q086,te,గొల్లపూడి శ్రావణి,56,66,F,Nellore,P233,R0054;R0352,listed person
-Q087,lat,chhiring gurung,57,67,M,Gorkha,P146,R0007;R0255;R0370,listed person
-Q088,dev,गीता भण्डारी,23,33,F,Nuwakot,P069,R0310,listed person
-Q089,dev,सन्तोष वि.क.,35,45,M,Dhading,P159,R0304,listed person
-Q090,lat,prakash tamang,55,65,M,Nuwakot,P139,R0217;R0311,listed person
-Q091,ta,ப. மீனாட்சி,44,54,F,Coimbatore,P297,R0038;R0170,listed person
-Q092,dev,नवीन शेर्पा,30,40,M,Solukhumbu,,,not on any list: expect no confident match
-Q093,dev,सावित्री मिश्रा,31,41,F,Varanasi,,,not on any list: expect no confident match
-Q094,dev,दीपक परियार,63,73,M,Rasuwa,,,not on any list: expect no confident match
-Q095,lat,Dipak Ghale,40,50,M,Gorkha,,,not on any list: expect no confident match
-Q096,lat,Kumar,31,41,M,Chennai,,,not on any list: expect no confident match
-Q097,dev,डोल्मा लामा,27,37,F,Sindhupalchok,,,not on any list: expect no confident match
-Q098,lat,Nabin Neupane,36,46,M,Dhading,,,not on any list: expect no confident match
-Q099,dev,कल्पना पौडेल,9,19,F,Rasuwa,,,not on any list: expect no confident match
-Q100,lat,selvi,9,19,F,Madurai,,,not on any list: expect no confident match
-Q101,dev,मीना परियार,54,64,F,Gorkha,,,not on any list: expect no confident match
-Q102,lat,Santosh Tamang,30,40,M,Nuwakot,,,not on any list: expect no confident match
-Q103,ta,பிரியா,66,76,F,Tiruchirappalli,,,not on any list: expect no confident match
-Q104,te,వేముల రవి చౌదరి,59,69,M,Vijayawada,,,not on any list: expect no confident match
-Q105,lat,sonam ghale,57,67,M,Nuwakot,,,not on any list: expect no confident match
-Q106,dev,मीना पौडेल,18,28,F,Gorkha,,,not on any list: expect no confident match
-Q107,lat,bandaru nagaraju,36,46,M,Warangal,,,not on any list: expect no confident match
-Q108,ta,கார்த்திக்,31,41,M,Chennai,,,not on any list: expect no confident match
-Q109,dev,मिङमार तामाङ,19,29,M,Rasuwa,,,not on any list: expect no confident match
-Q110,lat,Hari Adhikari,58,68,M,Rasuwa,,,not on any list: expect no confident match
-Q111,lat,Revathi,8,18,F,Coimbatore,,,not on any list: expect no confident match
+Q001,lat,Tsering Tamang,53,63,M,Rasuwa,P001,R0071;R0104;R0246,demo hero: daughter types English letters; must NOT rank the 24-year-old TSERING TAMANG first
+Q002,lat,Manoj Gupta,25,35,M,Varanasi,P242,R0064;R0121,listed person
+Q003,dev,सावित्री पौडेल,10,20,F,Nuwakot,P235,R0034;R0373,listed person
+Q004,lat,chintala anil,68,78,M,Warangal,P141,R0168,listed person
+Q005,dev,छिरिङ गुरुङ,22,32,M,Nuwakot,P166,R0191;R0334,listed person
+Q006,dev,सरिता लामा,35,45,F,Nuwakot,P200,R0205,listed person
+Q007,lat,sangita rai,53,63,F,Okhaldhunga,P180,R0015;R0375,listed person
+Q008,dev,डोल्मा लामा,60,70,F,Rasuwa,P209,R0058,listed person
+Q009,lat,savitri singh,27,37,F,Patna,P238,R0128,listed person
+Q010,lat,Dorje Tamang,49,59,M,Nuwakot,P090,R0181;R0289,listed person
+Q011,lat,kalpana tamang,3,13,F,Rasuwa,P156,R0110;R0197,listed person
+Q012,ta,முருகன்,58,68,M,Salem,P272,R0085;R0126,listed person
+Q013,lat,Dolma Tamang,49,59,F,Nuwakot,P128,R0338,listed person
+Q014,lat,ram adhikari,48,58,M,Kavre,P089,R0014;R0319;R0353,listed person
+Q015,dev,कल्पना तामाङ,46,56,F,Rasuwa,P027,R0033;R0053;R0340,listed person
+Q016,te,వేముల భవాని,35,45,F,Vijayawada,P039,R0152;R0345,listed person
+Q017,lat,Ram Neupane,49,59,M,Rasuwa,P086,R0107;R0238,listed person
+Q018,lat,Prakash Shrestha,8,18,M,Rasuwa,P249,R0330,listed person
+Q019,lat,Sonam Gurung,32,42,M,Gorkha,P132,R0003;R0051;R0318;R0362,listed person
+Q020,dev,सावित्री गुरुङ,53,63,F,Gorkha,P243,R0232,listed person
+Q021,dev,पेमा गुरुङ,12,22,F,Rasuwa,P019,R0111,listed person
+Q022,lat,sabitri karki,25,35,F,Kavre,P045,R0355,listed person
+Q023,ta,செல்வி,45,55,F,Madurai,P091,R0119,listed person
+Q024,te,కందుల స్వాతి,55,65,F,Hyderabad,P262,R0136,listed person
+Q025,dev,गीता भण्डारी,23,33,F,Nuwakot,P069,R0210,listed person
+Q026,lat,nabin chaudhary,41,51,M,Sarlahi,P102,R0180;R0332,listed person
+Q027,lat,meenakshi,64,74,F,Tiruchirappalli,P138,R0006;R0048;R0172;R0342,listed person
+Q028,dev,पेम्बा गुरुङ,60,70,M,Nuwakot,P088,R0203,listed person
+Q029,lat,P. Malathi,29,39,F,Tiruchirappalli,P012,R0075,listed person
+Q030,dev,सुनीता मिश्रा,42,52,F,Gorakhpur,P029,R0144,listed person
+Q031,ta,ச. குமார்,56,66,M,Salem,P147,R0130,listed person
+Q032,lat,dipak pariyar,63,73,M,Rasuwa,P018,R0314,listed person
+Q033,lat,R. Senthil,48,58,M,Madurai,P106,R0074;R0165,listed person
+Q034,te,చింతల సురేష్ చౌదరి,11,21,M,Guntur,P172,R0127,listed person
+Q035,lat,kalpana poudel,9,19,F,Rasuwa,P035,R0215,listed person
+Q036,lat,Gollapudi Anitha,33,43,F,Vijayawada,P085,R0095;R0129,listed person
+Q037,lat,Bandaru Nagaraju,36,46,M,Warangal,P064,R0090,listed person
+Q038,dev,लक्ष्मी वि.क.,19,29,F,Rolpa,P155,R0206,listed person
+Q039,dev,सावित्री सिंह,31,41,F,Gorakhpur,P100,R0132,listed person
+Q040,lat,Gita Lama,54,64,F,Rasuwa,P179,R0185,listed person
+Q041,dev,मानबहादुर भण्डारी,43,53,M,Nuwakot,P213,R0207,listed person
+Q042,lat,Bikash Gurung,57,67,M,Nuwakot,P178,R0239,listed person
+Q043,lat,Dolma Gurung,43,53,F,Kaski,P250,R0354,listed person
+Q044,dev,सन्तोष चौधरी,23,33,M,Siraha,P131,R0280;R0371,listed person
+Q045,lat,Ganesh Pariyar,44,54,M,Nuwakot,P248,R0192;R0251,listed person
+Q046,dev,सुनिता न्यौपाने,52,62,F,Rasuwa,P116,R0223;R0328,listed person
+Q047,lat,vemula padma,7,17,F,Warangal,P119,R0134,listed person
+Q048,dev,सन्तोष पौडेल,32,42,M,Chitwan,P258,R0115,listed person
+Q049,lat,Pasang Tamang,39,49,M,Rasuwa,P003,R0100;R0182;R0247,listed person
+Q050,lat,pothula srinivas,68,78,M,Guntur,P170,R0099,listed person
+Q051,dev,बलबहादुर तामाङ,32,42,M,Makwanpur,P183,R0326,listed person
+Q052,dev,मीना श्रेष्ठ,8,18,F,Rasuwa,P222,R0234,listed person
+Q053,lat,Shyam Mishra,55,65,M,Gorakhpur,P037,R0041;R0369,listed person
+Q054,lat,Chhiring Gurung,57,67,M,Gorkha,P146,R0007;R0339,listed person
+Q055,dev,कल्पना मगर,0,8,F,Nuwakot,P175,R0278,listed person
+Q056,dev,सोनाम तामाङ,24,34,M,Nuwakot,P195,R0222,listed person
+Q057,te,గొల్లపూడి స్వాతి,65,75,F,Hyderabad,P056,R0098;R0161;R0374,listed person
+Q058,lat,Revathi,8,18,F,Coimbatore,P081,R0081,listed person
+Q059,lat,Nabin Karki,19,29,M,Okhaldhunga,P041,R0005,listed person
+Q060,te,వేముల శ్రావణి,33,43,F,Warangal,P126,R0043;R0125,listed person
+Q061,dev,विकास श्रेष्ठ,32,42,M,Kathmandu,P023,R0254,listed person
+Q062,lat,Gollapudi Suresh Reddy,35,45,M,Guntur,P288,R0001;R0030;R0059;R0148,listed person
+Q063,dev,पासाङ तामाङ,18,28,M,Rasuwa,P079,R0315,listed person
+Q064,lat,Hari Pariyar,19,29,M,Rasuwa,P196,R0352,listed person
+Q065,dev,कल्पना राई,62,72,F,Okhaldhunga,P144,R0356,listed person
+Q066,dev,डोल्मा तामाङ,43,53,F,Nuwakot,P061,R0032;R0243,listed person
+Q067,lat,meenakshi,44,54,F,Coimbatore,P297,R0038;R0078;R0158,listed person
+Q068,lat,Pooja Kushwaha,27,37,F,Patna,P269,R0118;R0341,listed person
+Q069,lat,dolma tamang,42,52,F,Rasuwa,P123,R0211,listed person
+Q070,dev,छिरिङ तामाङ,60,70,M,Rasuwa,P217,R0282,listed person
+Q071,te,బండారు రవి రావు,30,40,M,Nellore,P161,R0094,listed person
+Q072,te,చింతల రవి,23,33,M,Nellore,P203,R0131,listed person
+Q073,te,పోతుల అనిత,64,74,F,Warangal,P013,R0157,listed person
+Q074,te,బండారు సుజాత,60,70,F,Warangal,P221,R0097;R0139,listed person
+Q075,dev,कृष्ण भण्डारी,25,35,M,Nuwakot,P167,R0045,listed person
+Q076,dev,कमला श्रेष्ठ,15,25,F,Nuwakot,P078,R0262,listed person
+Q077,dev,पासाङ तामाङ,26,36,M,Rasuwa,P044,R0109,listed person
+Q078,dev,गणेश श्रेष्ठ,34,44,M,Rasuwa,P065,R0010;R0047;R0346,listed person
+Q079,dev,गणेश लामा,26,36,M,Rasuwa,P261,R0227;R0290,listed person
+Q080,lat,pothula srinivas reddy,30,40,M,Warangal,P289,R0088,listed person
+Q081,lat,Ganesh Bhujel,17,27,M,Nuwakot,P197,R0179,listed person
+Q082,dev,बलबहादुर चौधरी,62,72,M,Sarlahi,P095,R0312,listed person
+Q083,dev,दीपक चौधरी,28,38,M,Dang,P008,R0237;R0299,listed person
+Q084,lat,nabin neupane,36,46,M,Dhading,P031,R0293,listed person
+Q085,lat,Santosh Tamang,7,17,M,Nuwakot,P284,R0272,listed person
+Q086,lat,vemula sujatha,67,77,F,Nellore,P057,R0089;R0169,listed person
+Q087,lat,vemula padma,55,65,F,Nellore,P254,R0167,listed person
+Q088,lat,Prakash Neupane,14,24,M,Rasuwa,P296,R0245,listed person
+Q089,lat,M. Priya,66,76,F,Tiruchirappalli,P048,R0122,listed person
+Q090,lat,pothula swathi,38,48,F,Guntur,P244,R0046;R0143;R0357,listed person
+Q091,dev,दीपक यादव,30,40,M,Sarlahi,P282,R0188,listed person
+Q092,dev,कल्पना अधिकारी,17,27,F,Nuwakot,,,not on any list: expect no confident match
+Q093,ta,மாலதி,23,33,F,Madurai,,,not on any list: expect no confident match
+Q094,te,బండారు లక్ష్మి,39,49,F,Warangal,,,not on any list: expect no confident match
+Q095,lat,savitri mishra,31,41,F,Varanasi,,,not on any list: expect no confident match
+Q096,dev,दीपक घले,40,50,M,Gorkha,,,not on any list: expect no confident match
+Q097,lat,kumar,31,41,M,Chennai,,,not on any list: expect no confident match
+Q098,dev,डोल्मा लामा,27,37,F,Sindhupalchok,,,not on any list: expect no confident match
+Q099,dev,मीना तामाङ,28,38,F,Dhading,,,not on any list: expect no confident match
+Q100,lat,vemula ravi chowdary,59,69,M,Vijayawada,,,not on any list: expect no confident match
+Q101,dev,सोनाम घले,57,67,M,Nuwakot,,,not on any list: expect no confident match
+Q102,ta,ப. கார்த்திக்,31,41,M,Chennai,,,not on any list: expect no confident match
+Q103,te,వేముల లక్ష్మి,57,67,F,Vijayawada,,,not on any list: expect no confident match
+Q104,dev,सावित्री पौडेल,49,59,F,Dhading,,,not on any list: expect no confident match
+Q105,lat,Santosh Pariyar,34,44,M,Nuwakot,,,not on any list: expect no confident match
+Q106,lat,Rajesh Kushwaha,41,51,M,Varanasi,,,not on any list: expect no confident match
+Q107,te,గొల్లపూడి అనిల్,52,62,M,Vijayawada,,,not on any list: expect no confident match
+Q108,dev,सुनिता भण्डारी,14,24,F,Nuwakot,,,not on any list: expect no confident match
+Q109,lat,Pema Tamang,15,25,F,Dhading,,,not on any list: expect no confident match
+Q110,dev,गीता मगर,58,68,F,Nuwakot,,,not on any list: expect no confident match
+Q111,lat,kandula prasad chowdary,49,59,M,Guntur,,,not on any list: expect no confident match
