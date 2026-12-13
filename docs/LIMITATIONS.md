@@ -120,6 +120,29 @@ real-handwriting numbers, not these.
    neither internet nor a key; offline capture with later reading is not
    built.
 
+### Second reader (optional, off in the public demo)
+
+A site can add Google Cloud Vision as a second reader (`GOOGLE_VISION_API_KEY`
+plus a separate `SECOND_READER_CODE`). When a volunteer sends that code with a
+new photo, Vision reads the photo too. For each row, if the name the first
+reader gave is not found in Vision's text for that row, the row says so and
+the name is marked unclear for the volunteer.
+
+What it does not do:
+
+- It never changes a reading or picks the "better" one. It only adds a flag.
+  The volunteer still checks every row.
+- Agreement is not proof. Both readers can make the same mistake, and a
+  name that both "correct" to a common name will pass.
+- It is not used for the stored demo lists, in the keyless public demo, for
+  anyone without the second reader code, or once its daily (default 50) or
+  monthly (default 500) call limit is reached. The counts are kept on the
+  server's disk, so a free host that wipes its disk on restart also resets
+  them; a quota set in the Google Cloud console is the limit that holds.
+- Without a box for a row, it only checks that the name appears somewhere in
+  the photo's text, which is a much weaker check.
+- How often it catches a wrong row has not been measured yet on real lists.
+
 ## Matching
 
 Run `python eval/match_eval.py` (made-up searches in `dataset/data/queries.csv`
