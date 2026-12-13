@@ -165,7 +165,7 @@
       var ms = res.matches || [];
       var h = el('h2', { id: 'results-h', tabindex: '-1', text: ms.length ? ms.length + (ms.length === 1 ? ' possible match' : ' possible matches') : 'No match yet' });
       results.appendChild(h);
-      if (!ms.length) results.appendChild(el('p', { text: 'Nothing on the lists we have so far looks like this person. Lists are added as volunteers photograph them, so you can keep watching below.' }));
+      if (!ms.length) results.appendChild(el('p', { text: 'Nothing on the lists we have so far looks like this person. Lists are added as contributors photograph them, so you can keep watching below.' }));
       ms.forEach(function (m, i) { results.appendChild(WF.renderMatch(m, i)); });
       results.appendChild(watchBox());
       h.focus();

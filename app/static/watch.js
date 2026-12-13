@@ -48,7 +48,7 @@
     if ('Notification' in window && Notification.permission === 'default') { side.appendChild(nb); nb.addEventListener('click', function () { Notification.requestPermission().then(function () { nb.remove(); }); }); }
     side.appendChild(el('p', { class: 'small', text: 'Keep the link to this page private.' }));
     list.appendChild(el('h2', { text: alerts.length ? 'Alerts' : 'No alerts yet' }));
-    if (!alerts.length) list.appendChild(el('p', { text: 'When a volunteer posts a new list that holds a possible match, it will appear here.' }));
+    if (!alerts.length) list.appendChild(el('p', { text: 'When a contributor posts a new list that holds a possible match, it will appear here.' }));
     alerts.forEach(function (a, i) {
       var c = WF.renderMatch(a, i); c.dataset.id = a.match_id;
       if (a.found_at) c.insertBefore(el('p', { class: 'small', text: 'Found ' + a.found_at + (a.seen ? '' : ' - new') }), c.firstChild.nextSibling);

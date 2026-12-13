@@ -1,4 +1,4 @@
-/* Shared page behaviour: quick reveal-on-scroll, live demo counts, volunteer photo open on wide screens.
+/* Shared page behaviour: quick reveal-on-scroll, live demo counts, contributor photo open on wide screens.
    Everything here is optional: without it, every page still shows all its content. */
 (function () {
   'use strict';
@@ -159,7 +159,7 @@
     }, { passive: true });
   }
 
-  // Volunteer page: on wide screens the whole photo sits beside the rows, so open it.
+  // Contributor page: on wide screens the whole photo sits beside the rows, so open it.
   var photo = document.querySelector('.fullphoto');
   if (photo && window.matchMedia('(min-width: 960px)').matches) photo.open = true;
 })();

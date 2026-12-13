@@ -23,7 +23,7 @@
   function showErr(id, msg) { var n = $(id); n.textContent = msg; show(n, !!msg); }
   function code() { return $('code').value.trim(); }
 
-  // ---- volunteer code, kept in localStorage
+  // ---- contributor code, kept in localStorage
   try { $('code').value = localStorage.getItem('wf_code') || ''; } catch (e) {}
   $('code').addEventListener('change', function () {
     try { localStorage.setItem('wf_code', code()); } catch (e) {}
@@ -79,7 +79,7 @@
     ev.preventDefault();
     showErr('scan-err', '');
     var f = $('photo').files[0] || sampleFile;
-    if (!code()) return showErr('scan-err', 'Enter the volunteer code first.');
+    if (!code()) return showErr('scan-err', 'Enter the contributor code first.');
     if (!f) return showErr('scan-err', 'Take or choose a photo of the list.');
     if (!$('site').value.trim()) return showErr('scan-err', 'Say where the list is posted.');
     try { localStorage.setItem('wf_code', code()); } catch (e) {}
@@ -96,7 +96,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (res) {
         if (!res.ok) {
-          var m = res.status === 401 || res.status === 403 ? 'That volunteer code was not accepted.' :
+          var m = res.status === 401 || res.status === 403 ? 'That contributor code was not accepted.' :
             (res.j && (res.j.detail || res.j.error)) || 'The list could not be read (error ' + res.status + '). Try a clearer photo.';
           throw new Error(typeof m === 'string' ? m : JSON.stringify(m));
         }
@@ -106,7 +106,7 @@
       .then(function () { $('read-btn').disabled = false; show($('scan-busy'), false); });
   });
 
-  // photo needs the volunteer header, so fetch as a blob
+  // photo needs the contributor header, so fetch as a blob
   function loadPhoto(url) {
     return fetch(url, { headers: { 'X-Volunteer-Code': code() } })
       .then(function (r) { if (!r.ok) throw new Error('photo'); return r.blob(); })
