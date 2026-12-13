@@ -86,7 +86,7 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
   - Gold is never used for buttons, links, headings or decoration. If a screen has no match on it, it has no gold except the logo flame and the focus ring.
   - The child-protection notice is neutral (soot border on surface), never error red. It is a safeguard, not a failure.
   - Paper areas carry a fine grain (an inline SVG `feTurbulence` tile, `--grain`, about 7% alpha), so the paper reads as paper and not flat fill.
-  - Landing bands alternate: soot hero, sand, terracotta, paper, soot footer. Terracotta is used as a full band once, for the facts, never behind interactive controls other than links.
+  - Landing: a soot hero, then one sheet of paper with rounded top corners laid over it. The facts sit in a rounded soot panel inside the paper, where the three figures are the only gold text on the site outside a match (they are the reason the lamp is lit). Privacy and related work are two surface cards.
   - The demo banner uses `--sunk` with a dashed rule, not yellow. It must stay readable and present on every page.
   - Errors always say what went wrong in text. Color is never the only signal.
 - **Dark mode:** out of scope for this build.
@@ -100,8 +100,10 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
 ## Layout and composition
 
 - **Shell:** content width `--wide: 72rem`; reading text stays within `--col: 42rem`. Header and footer are full-bleed soot bands whose content aligns with the shell.
-- **Landing (`index.html`):** kept short. A soot hero with the lamp, the title, one lead line, live demo counts and the button "Search for someone" above the fold; then How it works (sand), After the headlines (terracotta), privacy and related work (paper, two columns), and a closing button. It describes, then hands off to the app.
-- **App screens split at 960px and wider:** search (`search.html`: sticky form left, results right, a dashed empty state before the first search); watch (who is being watched left, alerts right); volunteer (once a list is read: photo and steps left, sticky and scrollable, row cards right; before that one 46rem column); about (sticky contents list left, reading column right). Below 960px every screen is one column.
+- **Landing (`index.html`): search first.** The hero is centred: the large lamp with its glow, the title, one lead line, and a single search bar (name, age, sex, Search button) that opens `search.html` with those values and runs the search straight away. Below it: How it works as a path of three numbered nodes joined by a dashed line, the last node lit with the flame; After the headlines in a soot panel; privacy and related work as two cards; a closing button.
+- **Search (`search.html`):** the same soot band as the hero at the top, holding the title and the search bar (name, age, sex, place, button in one row from 960px, two columns below). Results sit in one 50rem column on paper underneath.
+- **Other app screens split at 960px and wider:** watch (who is being watched left, alerts right); volunteer (once a list is read: photo and steps left, sticky and scrollable, row cards right; before that one 46rem column, with each step headed by a numbered node like the landing path); about (sticky contents list left, reading column right). Below 960px every screen is one column.
+- **Phones (640px and narrower):** the main nav becomes a fixed tab bar at the bottom (Search, My watches, Volunteer, About), each with a 1.7px line icon and its label, the current tab marked by a gold top edge.
 - **Signature layout move:** evening above, paper below. The hero and header are soot like dusk, the working pages are paper, and possible matches are the only lit things on that paper.
 - **Density:** airy for families (one task per screen); balanced for the volunteer review (many rows, but each row is one card).
 - **Responsive:** mobile first. Works at 360px. Two-column field rows collapse to one below 480px; landing grids collapse below 860px, with the lamp moving above the title at 120px wide.
@@ -116,8 +118,8 @@ Both families cover all four scripts the app shows (Latin, Devanagari, Tamil, Te
   - Loading: the button is disabled and a text status sits beside it ("Searching..."). No spinner inside buttons. The volunteer reading step keeps its single spinner, ochre on sunk.
   - Every button and input is at least 48px tall.
 - **Inputs:** visible label above, hint inline after the label in muted text. 1.5px `--border-strong` boundary, `--surface` fill. Errors appear in a `.msg.error` block under the form and keep what was typed.
-- **Focus ring:** 3px `--gold` outline with a 2px offset, on every focusable element. Gold is allowed here because it marks where your attention is, and its contrast against soot and paper is high.
-- **Match card (`.card.match`):** surface card with a 4px gold top rule. Band label pill with a small flame before the text. A strong match uses the `--glow` background, and its band pill is soot with gold text and flame: a lit lamp in the dark. Confidence is shown as "Confidence 86%" text, an ochre meter, and the band words.
+- **Focus ring:** 3px `--fg` outline with a 2px offset and a 2px `--gold` band filling the gap, on every focusable element; on soot areas the outline is `--on-soot`. Gold alone is about 1.6:1 on paper, so the outline carries the contrast and the gold keeps it reading as light. The landing search bar shows one gold ring around the whole bar instead of around each field.
+- **Match card (`.card.match`):** surface card, 14px radius, with a 4px gold top rule. Its head is a confidence ring (a conic ochre arc on sunk, gold on a strong match, the number in Tiro) beside the band pill and the kind of list. "Confidence N%" stays as a visually hidden heading for screen readers, and the ring is a `role=meter`. Band pill has a small flame before the text; a strong match uses the `--glow` background and a soot pill with gold text and flame. The reasons are a list with small tick discs, and the "see where" button spans the card.
 - **Reveal (`.reveal`):** "Answer accepted" line, a definition list, the listed name in Tiro at h2 size, and the row crop in the slip frame (dashed top and bottom border, `--sunk` padding).
 - **Messages (`.msg`):** info uses a `--sunk` background; ok and error use the success and error pairs. All of them are text first.
 - **Badge (`.badge`, "2 new"):** gold pill with `--fg` text. It counts as match light, so gold is correct here.
@@ -144,7 +146,7 @@ Quick, once, and only where it says something. Nothing loops.
 
 ## Iconography
 
-- No icon library. Pictorial marks: the diya logo and the small flame on match bands (bowl and teardrop shapes, `favicon.svg`), the large hero lamp, and three "how it works" line drawings.
+- No icon library. Pictorial marks: the diya logo and the small flame on match bands (bowl and teardrop shapes, `favicon.svg`), the large hero lamp, the lit node at the end of the How it works path, and the four line icons of the phone tab bar.
 - Line drawings: inline SVG on a 48px grid, `stroke-width: 1.5`, round caps and joins, `--fg` stroke with one `--clay` accent; gold only for a flame that marks a match. No people.
 
 ## Imagery
@@ -205,5 +207,6 @@ Adapter: plain CSS custom properties in `app/static/style.css` (no build step, m
 
 ## Changelog
 
+- 2026-12-13 (round 3): Search-first redesign. The landing hero is now a centred lamp, title and one search bar that runs the search on `search.html`; How it works became a path ending in the flame; the facts moved into a soot panel and privacy and related work into cards on one paper sheet laid over the hero. The search page moved its form into a soot band at the top with results in one column below. Match cards got a confidence ring and ticked reasons. Phones got a bottom tab bar. The focus ring got a dark outline for contrast on paper.
 - 2026-12-12 (round 2): A short landing page with the "Lamplit evening" hero and a button straight to the app; search moved to `search.html`. Split layouts on wide screens for search, watch, volunteer and about, because one narrow column left laptops mostly empty. Paper grain, sand and terracotta bands, and quick one-time motion. Gold rule extended to the hero lamp only.
 - 2026-12-12: First version. "Clay, not flame" chosen over the festive red/orange/gold diya palette, a notice-board look and a cool slate look, because it keeps the diya meaning without reading as a celebration.
